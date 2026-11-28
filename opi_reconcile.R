@@ -571,13 +571,31 @@ close_opi_lost_twins <- function(current, previous) {
 # A link to a board posting any archive flags as a stale ad (`Stale_Reason`,
 # 2026-11-24) is dropped: the current rule wouldn't make it, so when the old
 # ad finally comes down it says nothing about the OPI posting.
-opi_links_from_archives <- function(paths, crosswalk, registry) {
+# The stored IDs are read under the current identity rule: each archive's rows
+# get the ID `identity` gives them now, and both columns are mapped through
+# that archive's stored -> current map (one-to-one in every MT archive), carried
+# forward for a link to a board posting not in its own archive. So a change of
+# rule (edjobs k12_posting_identity(), gap 2) leaves the links pointing at the
+# same postings; under an unchanged rule the map is the identity (2026-11-28:
+# 1 of ~26,000 stored IDs since 08-01 differs, no link to it).
+opi_links_from_archives <- function(paths, crosswalk, registry, identity = add_k12_posting_identity) {
   stale_ids <- character(0)
+  id_map <- character(0)   # stored -> current, across archives (a later archive's entry wins)
+  current_ids <- function(a) {
+    fields <- c("title", "location", "date_posted", "url", "District")
+    if (!all(fields %in% names(a))) return(a$Posting_ID)          # no posting fields: the stored IDs as they are
+    identity(a[, setdiff(names(a), c("X", "Posting_ID", "Posting_Identity_Method")), drop = FALSE])$Posting_ID
+  }
+  translate <- function(x) { hit <- !is.na(x) & x %in% names(id_map); x[hit] <- unname(id_map[x[hit]]); x }
   links <- lapply(paths, function(p) {
     a <- utils::read.csv(p, colClasses = "character")
     if (!"Posting_ID" %in% names(a)) return(NULL)
-    if ("Stale_Reason" %in% names(a)) stale_ids <<- c(stale_ids, a$Posting_ID[edjobs::is_stale_flagged(a$Stale_Reason)])
+    now <- current_ids(a)
+    id_map[a$Posting_ID] <<- now
     if (!"OPI_Matched_Posting_ID" %in% names(a)) a$OPI_Matched_Posting_ID <- opi_matched_board_ids(a, crosswalk, registry)
+    a$OPI_Matched_Posting_ID <- translate(a$OPI_Matched_Posting_ID)
+    a$Posting_ID <- now
+    if ("Stale_Reason" %in% names(a)) stale_ids <<- c(stale_ids, a$Posting_ID[edjobs::is_stale_flagged(a$Stale_Reason)])
     a <- a[!is.na(a$OPI_Matched_Posting_ID) & nzchar(a$OPI_Matched_Posting_ID), c("Posting_ID", "OPI_Matched_Posting_ID"), drop = FALSE]
     if (nrow(a)) a else NULL
   })

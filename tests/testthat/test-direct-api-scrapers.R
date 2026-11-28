@@ -23,8 +23,8 @@ test_that("AppliTrack postings get their own per-posting link and closing date",
     title = c("Paraprofessional", "Paraprofessional"), location = "District Wide",
     date_posted = "2026-10-01", url = applitrack_posting_url("mcpsmt", c("1", "2")),
     District = "Missoula County Public Schools", Posting_Source = "AppliTrack (direct district board)"))
-  expect_equal(ids$Posting_Identity_Method, rep("Stable per-posting URL", 2))
-  expect_equal(ids$Posting_ID[1], paste0("url:", tolower(applitrack_posting_url("mcpsmt", "1"))))
+  expect_equal(ids$Posting_Identity_Method, rep("Stable per-posting ID", 2))
+  expect_equal(ids$Posting_ID[1], "applitrack:mcpsmt:1")
 })
 
 test_that("St. Labre's board puts each posting under its school by town and drops volunteer openings", {

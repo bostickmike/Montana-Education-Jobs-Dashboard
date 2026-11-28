@@ -435,9 +435,15 @@ test_that("links from every earlier archive: a run without the link doesn't reop
   xw <- read.csv(here::here("Mt_Ed_Jobs", "mt_district_crosswalk.csv"), stringsAsFactors = FALSE, colClasses = c(LEAID = "character"))
   reg <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
   arch <- function(d) here::here("Archivek12_Data", paste0("combined_", d, ".csv"))
-  cur <- read.csv(arch("2026-11-17"), colClasses = "character")
+  # An archive's stored IDs read under the current rule, as the weekly run's rows carry them (gap 2, 2026-11-28).
+  current_rule <- function(a) {
+    ids <- add_k12_posting_identity(a[, setdiff(names(a), c("Posting_ID", "Posting_Identity_Method")), drop = FALSE])$Posting_ID
+    m <- stats::setNames(ids, a$Posting_ID); l <- a$OPI_Matched_Posting_ID
+    hit <- !is.na(l) & l %in% names(m); a$OPI_Matched_Posting_ID[hit] <- unname(m[l[hit]]); a$Posting_ID <- ids; a
+  }
+  cur <- current_rule(read.csv(arch("2026-11-17"), colClasses = "character"))
   cur$OPI_Counted <- cur$OPI_Counted == "TRUE"
-  only_last <- read.csv(arch("2026-11-10"), colClasses = "character")
+  only_last <- current_rule(read.csv(arch("2026-11-10"), colClasses = "character"))
   only_last$OPI_Matched_Posting_ID <- opi_matched_board_ids(only_last, xw, reg)
   expect_equal(attr(close_opi_lost_twins(cur, only_last), "opi_twins_closed"), 0)
   links <- opi_links_from_archives(c(arch("2026-10-27"), arch("2026-11-03"), arch("2026-11-10")), xw, reg)
@@ -618,7 +624,8 @@ test_that("a stale ad is read back as not counted, kept for the spells, and its 
   # The 11-23 archive links Lame Deer's OPI principal to the 2024 board ad; once that ad is flagged the link is gone.
   links_before <- opi_links_from_archives(here::here("Archivek12_Data", "combined_2026-11-23.csv"), xw, reg)
   links_after <- opi_links_from_archives(file.path(tmp, "combined_2026-11-23.csv"), xw, reg)
-  stale_ids <- fl$Posting_ID[edjobs::is_stale_flagged(fl$Stale_Reason)]
+  stale_ids <- add_k12_posting_identity(fl[, setdiff(names(fl), c("Posting_ID", "Posting_Identity_Method")), drop = FALSE])$Posting_ID[
+    edjobs::is_stale_flagged(fl$Stale_Reason)]   # the links come back under the current rule's IDs (gap 2)
   expect_true(any(links_before$OPI_Matched_Posting_ID %in% stale_ids))
   expect_false(any(links_after$OPI_Matched_Posting_ID %in% stale_ids))
   expect_equal(nrow(links_before) - nrow(links_after), sum(links_before$OPI_Matched_Posting_ID %in% stale_ids))
@@ -688,4 +695,18 @@ test_that("an OPI posting on the filled record is dropped with its reason; a lat
   expect_false(any(grepl("Music", r$qc$Title[grepl("2026-10-25", r$qc$Date_Posted)])))
   # Without the record, all three count.
   expect_equal(nrow(reconcile_opi_with_direct(opi, dir, xw, reg, today = as.Date("2026-11-03"))$opi_keep), 3)
+})
+
+test_that("stored OPI links follow a change of posting-ID rule (gap 2, 2026-11-28)", {
+  # opi_links_from_archives() reads each archive's stored IDs under the current rule, so a new rule leaves every link
+  # naming the same board posting. Here the "new rule" relabels every ID; the links must come back relabeled, same rows.
+  xw <- read.csv(here::here("Mt_Ed_Jobs", "mt_district_crosswalk.csv"), stringsAsFactors = FALSE, colClasses = c(LEAID = "character"))
+  reg <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
+  arch <- here::here("Archivek12_Data", paste0("combined_", c("2026-11-10", "2026-11-17"), ".csv"))
+  relabel <- function(d) { x <- add_k12_posting_identity(d); x$Posting_ID <- paste0("new:", x$Posting_ID); x }
+  today <- opi_links_from_archives(arch, xw, reg)
+  moved <- opi_links_from_archives(arch, xw, reg, identity = relabel)
+  expect_gt(nrow(today), 50)
+  expect_equal(moved$Posting_ID, paste0("new:", today$Posting_ID))
+  expect_equal(moved$OPI_Matched_Posting_ID, paste0("new:", today$OPI_Matched_Posting_ID))
 })

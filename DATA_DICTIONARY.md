@@ -62,7 +62,7 @@ To support seamless merges with federal, state, and academic datasets, the follo
 | `url` | URL | Job posting (district job board or OPI Jobs for Teachers) | Direct link to the job posting or district applicant tracking portal. |
 | `District` | String | This dashboard: district and college list | Canonical public school district name. OPI statewide rows: the name of the district whose board this dashboard reads, when that board came back empty that week, else the district not read directly (one name per town, e.g. "Box Elder Elem / Box Elder H S"), else OPI's employer name (private and tribal schools, co-ops); raw city only where the posting's district couldn't be identified. See `opi_reconcile.R`. |
 | `Posting_Source` | String | This dashboard: posting tracking | Original job feed source (direct district ATS board vs OPI Jobs for Teachers feed). |
-| `Posting_Identity_Method` | String | This dashboard: posting tracking | Durable identity fingerprint method used (Stable per-posting URL vs Source fallback). |
+| `Posting_Identity_Method` | String | This dashboard: posting tracking | How Posting_ID was made: 'Stable per-posting ID' (the posting's own job number or page) or 'Source fallback: district + board + title + posted date' (numbered when alike). |
 | `Posting_ID` | String | This dashboard: posting tracking | Durable unique posting identifier used to track openings across updates. |
 | `Feed_District` | String | OPI Jobs for Teachers | For OPI statewide rows, the employer's district as the posting's detail page names it, in OPI's naming ("Lockwood K-12", "Richey Elem"), which is NCES CCD's district name; NA for direct-board rows and where the detail page could not be read. Used to decide whether the posting counts (`opi_reconcile.R`). |
 | `Also_On_Feed` | Logical | This dashboard: posting tracking | TRUE for a direct-board posting that OPI Jobs for Teachers also lists as the same opening (`opi_matcher.R`). Counted once, from the direct board; OPI postings a district's board doesn't list are counted from OPI. |
@@ -93,7 +93,7 @@ To support seamless merges with federal, state, and academic datasets, the follo
 | `url` | URL | Job posting (district job board or OPI Jobs for Teachers) | Direct URL link to the official job vacancy listing or district portal. |
 | `District` | String | This dashboard: district and college list | Canonical public school district name. |
 | `Posting_Source` | String | This dashboard: posting tracking | Original job feed source (direct district ATS board vs OPI statewide feed). |
-| `Posting_Identity_Method` | String | This dashboard: posting tracking | Durable identity fingerprint method used (Stable per-posting URL vs Source fallback). |
+| `Posting_Identity_Method` | String | This dashboard: posting tracking | How Posting_ID was made: 'Stable per-posting ID' (the posting's own job number or page) or 'Source fallback: district + board + title + posted date' (numbered when alike). |
 | `Posting_ID` | String | This dashboard: posting tracking | Durable unique posting identifier, the same for a posting in every update it appears in. |
 | `Category` | String | This dashboard: job title classification | Fine-grained subject specialization or departmental role assignment. |
 | `Broad_Category` | Categorical | This dashboard: job title classification | Clustered high-level category grouping (Elementary, STEM, Special Education, Humanities, etc.). |

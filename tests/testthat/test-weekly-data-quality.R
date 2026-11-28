@@ -246,7 +246,7 @@ test_that("Posting_Identity_Method values all describe a known method", {
   m <- m[!is.na(m) & nzchar(m)]
   # every method string should mention a URL, an OPI fallback, or a
   # source/title fallback -- not be some new un-audited scheme
-  known <- grepl("URL|url|OPI fallback|Source fallback|title \\+", m)
+  known <- grepl("URL|url|OPI fallback|Source fallback|title \\+|Stable per-posting ID", m)
   expect_true(all(known), info = paste("un-audited Posting_Identity_Method:",
                                        paste(m[!known], collapse = " | ")))
 })
