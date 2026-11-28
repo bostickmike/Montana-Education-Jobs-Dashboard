@@ -2013,6 +2013,21 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] K-12 posting IDs through edjobs `k12_posting_identity()`, history restated (Utah phase 0, gap 2; branch
+  `posting-identity`; edjobs 0.115.0-0.118.0, bostickmike/edjobs#121-#124; Mike's decisions 1 and 2, 2026-11-28;
+  `claude-notes/2026-11-28_gap2-mt-weekly/`). `add_k12_posting_identity()` keeps MT's `Posting_Source` fill and takes
+  the ID from the package: the job-number link, else the fetcher's ID, else the posting's own page or file
+  (`url:<link>`, decision 2: MT's 423 such rows since 08-01 keep their exact IDs), else district + board + title +
+  posted date, numbered (it replaced source label + district + title + location + posted date). The stored OPI
+  links are read under the current rule (`opi_links_from_archives(identity =)`): main's links byte-identical (142);
+  replayed under the new rule, the same 4 twins closed on 11-17/11-19/11-23 (0 without the translation). History
+  restated by the rebuild: weekly totals unchanged in all 21 updates, k12jobanalysis 8,671 rows (8,606 IDs change
+  form), job_duration_spells unchanged; `k12_recent_postings.csv` rebuilt (11-19's rows the restated 1,333). Run
+  expectation `posting_ids_package_rule`. Pin 0.118.0. Rehearsed 2026-11-28
+  (`claude-notes/logs/2026-11-28_rehearsal-mt-posting-identity.log`): every step ok, parity 11 of 11, suites 3694
+  passed, 0 failed; 1,527 raw rows -> combinedclean 1,328 (IDs unique, printable, none of the old form; 669 stable,
+  659 fallback); 6 OPI twins closed through the translated links; "new this week" vs 11-19 87, of whose 28 fallback
+  IDs none is an ID change (no title + district listed on 11-19).
 - [x] Board rows through edjobs `k12_raw_rows()` (Utah phase 0, gap 1; branch `raw-rows`; edjobs 0.114.0). The five
   platform-board blocks in the Rmd (AppliTrack, SchoolSpring, Tyler Portico, TedK12, Red Rover; 168 lines removed)
   become one helper, `mt_board_rows()`: each registry row's fetch under `safe_scrape()`, mapped by `k12_raw_rows()`,
