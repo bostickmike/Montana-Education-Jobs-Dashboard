@@ -110,7 +110,9 @@ MT_HE_CONFIG <- he_config(
   frame_order = c("peopleadmin", "jazzhr", "paycom", "milescc", "dawsoncc", "isolvedhire", "neogov", "interfolio",
                   "cssboard", "adp", "stonechild", "ancollege", "cdkc"),
   campus_departments = "he_campus_departments.csv",
-  canonicalize = function(x) canonicalize_he_institution(x))
+  canonicalize = function(x) canonicalize_he_institution(x),
+  # No IPEDS unitid of its own: reported inside the University of Montana's figures (ipeds_unitids.R).
+  ipeds_gaps = "Missoula College")
 
 set_state_config(state_config(
   state = "Montana", fips = "30", app_dir = "Mt_Ed_Jobs", he = MT_HE_CONFIG,
