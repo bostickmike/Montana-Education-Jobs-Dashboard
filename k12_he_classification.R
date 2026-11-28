@@ -45,12 +45,10 @@ is_stable_posting_url <- function(url) {
 }
 
 # Builds the one K-12 identity contract used by current counts, historical
-# aggregates, trends, and week-over-week matching. Direct structured listings
-# use their stable per-posting URL. Sources without one (including OPI's
-# WebForms feed) get an explicit, count-preserving fallback. Equal fallback
-# records receive an occurrence suffix so they are not silently collapsed;
-# that suffix is deterministic within a source snapshot, not a claim that OPI
-# supplies a stable posting ID.
+# aggregates, trends, and week-over-week matching (edjobs k12_posting_identity()
+# since 2026-11-28, below). Equal fallback records receive an occurrence suffix
+# so they are not silently collapsed; that suffix is deterministic within a
+# source snapshot, not a claim that OPI supplies a stable posting ID.
 add_k12_posting_identity <- function(df) {
   required <- c("title", "location", "date_posted", "url", "District")
   missing <- setdiff(required, names(df))
@@ -83,52 +81,17 @@ add_k12_posting_identity <- function(df) {
     source <- url_based_source
   }
 
-  title <- normalize_posting_identity_component(df$title)
-  location <- normalize_posting_identity_component(df$location)
-  posted <- normalize_posting_identity_component(df$date_posted)
-  district <- normalize_posting_identity_component(df$District)
-  url <- normalize_posting_text(df$url)
-  is_opi <- is_opi_statewide_posting(url) |
-    source == "OPI Jobs for Teachers (statewide)"
-  stable_url <- !is_opi & !is.na(url) & nzchar(url) & is_stable_posting_url(url)
-
-  fallback_base <- paste(
-    ifelse(is_opi, "opi-fallback", "source-fallback"),
-    normalize_posting_identity_component(source),
-    district,
-    title,
-    location,
-    posted,
-    sep = "\u001f"
-  )
-  fallback_occurrence_group <- fallback_base
-  if ("Archive_Date" %in% names(df)) {
-    fallback_occurrence_group <- paste(
-      fallback_base,
-      normalize_posting_identity_component(df$Archive_Date),
-      sep = "\u001f"
-    )
-  }
-  fallback_occurrence <- ave(
-    seq_along(fallback_base),
-    fallback_occurrence_group,
-    FUN = seq_along
-  )
-
-  posting_id <- paste0("fallback:", fallback_base, "#", fallback_occurrence)
-  posting_id[stable_url] <- paste0("url:", tolower(url[stable_url]))
-
+  # The ID itself is edjobs k12_posting_identity() (gap 2, Mike 2026-11-28, the rule for every state): the posting's
+  # own job-number link, else its own page or file ("url:<link>", decision 2: MT's stable-URL rows keep their IDs),
+  # else district + board + title + posted date, numbered within the run (Archive_Date when the rows carry it).
+  # It replaced MT's source label + district + title + location + posted date: the place and the label moved
+  # whenever the pipeline improved them (towns filled, a label renamed), giving the same posting a new ID.
+  # OPI's rows link OPI's listing page, so they always take the fallback. claude-notes/2026-11-28_gap2-mt-weekly/.
   df$Posting_Source <- source
-  df$Posting_Identity_Method <- ifelse(
-    stable_url,
-    "Stable per-posting URL",
-    ifelse(
-      is_opi,
-      "OPI fallback: title + raw location + posted date (not a stable OPI ID)",
-      "Source fallback: title + location + posted date (no stable posting URL)"
-    )
-  )
-  df$Posting_ID <- posting_id
+  run <- if ("Archive_Date" %in% names(df)) as.character(df$Archive_Date) else NULL
+  ids <- edjobs::k12_posting_identity(df, run = run)   # a fetcher posting_id (archives from 2026-11-30) after the link
+  df$Posting_ID <- ids$Posting_ID
+  df$Posting_Identity_Method <- ids$Posting_Identity_Method
   df
 }
 

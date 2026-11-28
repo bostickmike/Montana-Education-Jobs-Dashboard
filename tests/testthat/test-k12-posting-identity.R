@@ -32,7 +32,8 @@ test_that("K-12 posting identities retain distinct postings and collapse stable 
 
   expect_equal(n_distinct(rows$Posting_ID), 2)
   expect_equal(rows$Posting_ID[1], rows$Posting_ID[3])
-  expect_true(all(rows$Posting_Identity_Method == "Stable per-posting URL"))
+  expect_true(all(rows$Posting_Identity_Method == "Stable per-posting ID"))
+  expect_equal(rows$Posting_ID[1], "schoolspring:101")   # edjobs k12_posting_identity() (gap 2, 2026-11-28)
 })
 
 test_that("OPI fallback identities keep indistinguishable observed rows explicit", {
@@ -48,8 +49,9 @@ test_that("OPI fallback identities keep indistinguishable observed rows explicit
     add_k12_posting_identity()
 
   expect_equal(n_distinct(rows$Posting_ID), 2)
-  expect_true(all(grepl("^fallback:opi-fallback", rows$Posting_ID)))
-  expect_true(all(grepl("^OPI fallback:", rows$Posting_Identity_Method)))
+  # OPI links its listing page, so its rows take the package's fallback, numbered: two rows, two IDs.
+  expect_true(all(grepl("^fb \\| example city \\| apps.opi.mt.gov \\| elementary teacher \\| 2026-08-11#[12]$", rows$Posting_ID)))
+  expect_true(all(rows$Posting_Identity_Method == "Source fallback: district + board + title + posted date"))
 })
 
 test_that("K-12 aggregates and New This Week use posting identity", {
@@ -93,4 +95,15 @@ test_that("numeric HTML entities in titles are decoded, hex forms included", {
   # Not a valid code point: left as written. Named entities still work.
   expect_equal(normalize_posting_text("Coach &#xD800; &amp; Aide"), "Coach &#xD800; & Aide")
   expect_equal(normalize_posting_text(c(NA, "Plain Title")), c(NA, "Plain Title"))
+})
+
+test_that("a posting's own PDF or Trakstar page keeps MT's url: ID; the place no longer moves an ID (gap 2)", {
+  # Real links from the 2026-11-26 archive: St. Labre's Trakstar posting and a Park County Edlio PDF.
+  rows <- data.frame(title = c("Para", "Para"), location = c("park high school", "livingston"), date_posted = "2026-11-02",
+                     url = c("https://stlabre.hire.trakstar.com/jobs/fk0pace/", "https://example.edlio.example/apply"),
+                     District = c("St. Labre", "Park County"), Posting_Source = "District site (direct board)", stringsAsFactors = FALSE)
+  out <- add_k12_posting_identity(rows)
+  expect_equal(out$Posting_ID[1], "url:https://stlabre.hire.trakstar.com/jobs/fk0pace/")
+  moved <- add_k12_posting_identity(transform(rows, location = c("x", "bigfork"), Posting_Source = "renamed label"))
+  expect_equal(moved$Posting_ID, out$Posting_ID)
 })

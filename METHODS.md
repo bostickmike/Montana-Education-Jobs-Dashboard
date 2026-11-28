@@ -22,10 +22,13 @@ covers the choices behind them and their limits.
 
 Each posting gets a `Posting_ID` that stays the same in every update it appears in, so counts, "new this week" and
 listing durations follow the posting rather than the row. Where a board gives each posting its own address or job
-number (AppliTrack, SchoolSpring, Tyler Portico, TedK12), the ID is built from that. Where it doesn't, the ID is
-built from the board, district, title, location and posted date (`Posting_Identity_Method` says which). OPI's board
-gives no per-posting address, so its postings are identified by title, location and posted date; two OPI postings
-identical in all three are kept as two rows, not merged.
+number (AppliTrack, SchoolSpring, Tyler Portico, TedK12), the ID is built from that; where a posting has its own
+page or file (a PDF, a Trakstar posting), that link is the ID. Otherwise (OPI, most district websites) the ID is
+built from the district, the board (the link's site), the title and the posted date (`Posting_Identity_Method` says
+which); two postings alike in all four are kept as two rows, numbered in the order the board lists them. The place
+and the source's name are left out because the dashboard's own improvements to them (towns filled from the district,
+a source renamed) would otherwise give the same posting a new ID; the posted date is kept, so a re-dated ad counts as
+a new posting. This is the rule the Wyoming dashboard uses too, and it applies to the whole history.
 
 ## Where a K-12 posting is placed
 
