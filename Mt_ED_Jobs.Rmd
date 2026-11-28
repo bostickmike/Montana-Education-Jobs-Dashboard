@@ -32,62 +32,23 @@ source("misc_district_scrapers.R")
 
 registry <- read_k12_registry()
 
-# The platform boards (AppliTrack, SchoolSpring, Tyler Portico, TedK12, Red Rover): each registry row's fetch under
-# safe_scrape(), then one raw row per posting (edjobs k12_raw_rows(), 0.114.0; Utah phase 0 gap 1), the mapping
-# every state uses: AppliTrack's url is the posting's own page from its job ID (the board URL only without one), the
-# board's own position is kept (AppliTrack's was dropped here before; the published tables recompute it from the
-# title), a blank place takes the registry's City (Red Rover's rule here before; Mike, 2026-11-28, every platform),
-# Close_Date is the board's as written, posted pay is the board's. `keep`: the columns each platform's frame had
-# before, so the raw archive's layout doesn't change (k12_raw_rows()'s posting_id waits for the posting-identity step).
-mt_board_rows <- function(platform, fetch, expected_cols, keep, prep = NULL, extra = character(0)) {
-  rows <- registry[registry$Platform == platform, , drop = FALSE]
-  parts <- lapply(seq_len(nrow(rows)), function(i) {
-    row <- rows[i, , drop = FALSE]
-    df <- safe_scrape(row$District, scrape_fn = function() fetch(row), expected_cols = expected_cols)
-    if (nrow(df) > 0 && is.function(prep)) df <- prep(df)
-    k12_raw_rows(df, row, extra = extra)
-  })
-  out <- bind_rows(parts)
-  if (nrow(out) == 0) {
-    text_cols <- setdiff(keep, POSTED_PAY_COLUMNS)
-    return(as.data.frame(setNames(rep(list(character(0)), length(text_cols)), text_cols), stringsAsFactors = FALSE))
-  }
-  out[keep]
-}
-K12_BOARD_COLS <- c("title", "date_posted", "position", "location", "url", "District", "Posting_Source")
-
-applitrack_df <- mt_board_rows(
-  "AppliTrack", function(row) fetch_applitrack_postings(row$Platform_Key),
-  expected_cols = c("title", "position", "position2", "date_posted", "location", "closing_date"),
-  keep = c(K12_BOARD_COLS, "Close_Date", POSTED_PAY_COLUMNS))
-
-# Each SchoolSpring posting's own record adds Close_Date (the deadline applicants see; NA for "Posted until
-# filled"), Job_Status (raw archive only) and posted pay (add_schoolspring_details()). A failed detail request
-# leaves only that posting's fields NA.
-schoolspring_df <- mt_board_rows(
-  "SchoolSpring", function(row) fetch_schoolspring_postings(row$Platform_Key),
-  expected_cols = c("Title", "Location", "Posted_Date", "Link"),
-  keep = c(K12_BOARD_COLS, "Close_Date", "Job_Status", POSTED_PAY_COLUMNS),
-  prep = function(df) if ("Link" %in% names(df)) add_schoolspring_details(df) else df)
-
-# Tyler Portico: Close_Date is a real end date only; Job_Code is the OPI matching key (raw archive only).
-tylerportico_df <- mt_board_rows(
-  "TylerPortico", function(row) fetch_tylerportico_postings(row$Platform_Key, row$District),
-  expected_cols = c("Title", "Location", "Posted_Date", "Link"),
-  keep = c(K12_BOARD_COLS, "Close_Date", "Job_Code"), extra = "Job_Code")
-
-tedk12_df <- mt_board_rows(
-  "TedK12", function(row) fetch_tedk12_postings(row$Platform_Key),
-  expected_cols = c("title", "date_posted", "position", "location", "url"),
-  keep = K12_BOARD_COLS)
-
-# Red Rover (St. Ignatius, Hamilton, Columbia Falls): the GraphQL API Red Rover's own board calls
-# (edjobs::fetch_redrover_postings(), 0.14.0). Platform_Key is the board's numeric org ID; the link slug comes from
-# Job_Link. Every row carries its own /opening/<n> page and the board's posted pay.
-redrover_df <- mt_board_rows(
-  "RedRoverK12", function(row) fetch_redrover_postings(row$Platform_Key, redrover_org_slug(row$Job_Link)),
-  expected_cols = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
-  keep = c(K12_BOARD_COLS, POSTED_PAY_COLUMNS))
+# The platform boards (AppliTrack, SchoolSpring, Tyler Portico, TedK12, Red Rover) through edjobs scrape_k12()
+# (0.121.0, gap 3 slice 2, 2026-11-28) with state_config.R's MT_K12_CONFIG: each registry row's fetch with its
+# platform's scraper spec under safe_scrape(), then one raw row per posting (k12_raw_rows(), gap 1): AppliTrack's url
+# is the posting's own page from its job ID, the board's own position is kept, a blank place takes the registry's
+# City, Close_Date is the board's as written, posted pay is the board's. SchoolSpring: each posting's own record adds
+# Close_Date (NA for "Posted until filled"), Job_Status (raw archive only) and posted pay (add_schoolspring_details());
+# a failed detail request leaves only that posting's fields NA. Tyler Portico: Close_Date is a real end date only;
+# Job_Code is the OPI matching key (raw archive only). Red Rover (St. Ignatius, Hamilton, Columbia Falls): the GraphQL
+# API Red Rover's own board calls; Platform_Key is the numeric org ID, the link slug comes from Job_Link. Each
+# platform keeps the columns its frame had before (MT_K12_CONFIG's keep), so the raw archive's layout doesn't change;
+# k12_raw_rows()'s posting_id is not kept.
+k12_boards <- scrape_k12(registry = registry)
+applitrack_df <- k12_boards$applitrack
+schoolspring_df <- k12_boards$schoolspring
+tylerportico_df <- k12_boards$tylerportico
+tedk12_df <- k12_boards$tedk12
+redrover_df <- k12_boards$redrover
 
 # St. Labre Indian School's Trakstar board (fetch_st_labre_postings(), direct_api_scrapers.R; 2026-11-23): three
 # private Catholic schools (St. Labre, Ashland; St. Charles Mission, Pryor; Pretty Eagle Catholic Academy, Saint

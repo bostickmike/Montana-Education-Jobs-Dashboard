@@ -89,7 +89,7 @@ add_k12_posting_identity <- function(df) {
   # OPI's rows link OPI's listing page, so they always take the fallback. claude-notes/2026-11-28_gap2-mt-weekly/.
   df$Posting_Source <- source
   run <- if ("Archive_Date" %in% names(df)) as.character(df$Archive_Date) else NULL
-  ids <- edjobs::k12_posting_identity(df, run = run)   # a fetcher posting_id (archives from 2026-11-30) after the link
+  ids <- edjobs::k12_posting_identity(df, run = run)   # a fetcher posting_id after the link, when rows carry one (MT's board frames leave it out)
   df$Posting_ID <- ids$Posting_ID
   df$Posting_Identity_Method <- ids$Posting_Identity_Method
   df
