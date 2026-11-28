@@ -662,55 +662,19 @@ source("misc_college_scrapers.R")
 
 he_registry <- read_he_registry()
 
-# Every college board with a registry platform, read by edjobs::scrape_registry_platforms() (edjobs 0.94.0; review
-# step 5 slice B, 2026-11-24) as the K-12 chunk reads its boards: each registry row is scraped with its scraper_spec()
-# from state_config.R, one group per platform in MT_HE_PLATFORMS's order. `shape = "raw"` keeps each scraper's own
-# columns (dates are parsed in the munge chunk) and adds Institution, except where the scraper set it: JazzHR's
-# parser attributes each posting to its real institution (Montana Tech or Highlands College, 2026-08-07). NEOGOV's
-# board "ummissoula" also carries Helena College, Missoula College and UM Western (SharesBoard registry rows), so
-# its postings are given their own institution by Location_Pattern (assign_shared_board_institutions()).
-he_board_dfs <- scrape_registry_platforms(
-  he_registry, MT_HE_PLATFORMS, source = "he_institution_registry.csv", shape = "raw",
-  session_factory = function() ChromoteSession$new(),
-  expected_cols = list(JazzHR = c("Title", "Location", "Posted_Date", "Link", "Institution")),
-  after = list(Neogov = function(df, row) assign_shared_board_institutions(df, row$Feed_URL, he_registry))
-)
-
-# University of Montana's faculty jobs are on Interfolio (tenant 53871), not
-# NEOGOV: every UM and Missoula College faculty search (UM HR's faculty
-# hiring page, 2026-11-21; direct_api_scrapers.R). A second source for UM's
-# registry row, logged under its own name; the coverage calendar below lists
-# it in extra_sources, so UM counts as healthy only when both scrapes are. A
-# posting whose unit is one of the UM-board campuses (registry SharesBoard
-# rows on "ummissoula": Missoula College, Helena College, UM Western) goes to
-# that institution by the same Location_Pattern, read against its unit.
-UM_INTERFOLIO_TENANT <- "53871"
-UM_INTERFOLIO_SOURCE <- "University of Montana (Interfolio faculty)"
-interfolio_df <- safe_scrape(
-  UM_INTERFOLIO_SOURCE,
-  scrape_fn = function() fetch_interfolio_postings(UM_INTERFOLIO_TENANT),
-  expected_cols = c("Title", "Location", "Posted_Date", "Link")
-)
-if (nrow(interfolio_df) > 0) {
-  interfolio_df$Institution <- "University of Montana"
-  interfolio_df <- assign_shared_board_institutions(interfolio_df, "ummissoula", he_registry, location_col = "Unit")
-  interfolio_df$Unit <- NULL
-}
-
-standardize_he_df_date <- function(df) {
-  if (is.null(df)) return(NULL)
-  if ("Posted_Date" %in% names(df)) {
-    df$Posted_Date <- as.character(df$Posted_Date)
-  }
-  df
-}
-
-# In the old blocks' order, with Interfolio (UM faculty, read above) after NEOGOV.
-he_dfs <- c(he_board_dfs[c("peopleadmin", "jazzhr", "paycom", "milescc", "dawsoncc", "isolvedhire", "neogov")],
-            list(interfolio = interfolio_df),
-            he_board_dfs[c("cssboard", "adp", "stonechild", "ancollege", "cdkc")])
-he_dfs <- lapply(he_dfs, standardize_he_df_date)
-hedata_raw <- bind_rows(he_dfs)
+# Every college board with a registry platform, read by edjobs::scrape_he() (edjobs 0.119.0; gap 3 slice 1a,
+# 2026-11-28) with state_config.R's MT_HE_CONFIG: each registry row is scraped with its scraper_spec(), one group per
+# platform in MT_HE_PLATFORMS's order. `shape = "raw"` keeps each scraper's own columns and adds Institution, except
+# where the scraper set it: JazzHR's parser attributes each posting to its real institution (Montana Tech or
+# Highlands College, 2026-08-07). NEOGOV's board "ummissoula" also carries Helena College, Missoula College and UM
+# Western (SharesBoard registry rows), so its postings get their own institution by Location_Pattern
+# (assign_shared_board_institutions()). University of Montana's faculty jobs are on Interfolio (tenant 53871), not
+# NEOGOV (UM HR's faculty hiring page, 2026-11-21): a second source for UM's registry row (MT_HE_CONFIG's extra
+# source, mt_interfolio_frame()), logged under its own name; the coverage calendar below lists it in extra_sources,
+# so UM counts as healthy only when both scrapes are. The frames are bound in the old blocks' order, Interfolio
+# after NEOGOV.
+he_frames <- scrape_he(registry = he_registry, session_factory = function() ChromoteSession$new())
+hedata_raw <- dplyr::bind_rows(he_frames)
 ```
 
 ### Combine all HE data, classify, archive, and accumulate history
@@ -718,32 +682,17 @@ hedata_raw <- bind_rows(he_dfs)
 library(dplyr)
 library(writexl)
 
-# Pay_* is the pay the posting states (PeopleAdmin, isolved Hire, Paycom and
-# UM's NEOGOV board carry it; every other HE source is NA). It's kept in
-# hedata.xlsx and the raw archive, but not in the accumulated facultydata.csv
-# below.
-# Close_Date: PeopleAdmin's own close date (or "Open Until Filled") and NEOGOV's stated closing
-# date (each posting's page; edjobs 0.11.0); NA for other HE sources.
-hedata <- combine_he_frames(hedata_raw)
-
-# Where each posting goes on the map (edjobs place_he_postings(), 2026-11-16):
-# a posting is placed at another MT town only when the posting itself names
-# that town: its Location (FVCC's "Libby, MT"), a title marker ("*Havre, MT*"),
-# its department when that is a fixed site (he_campus_departments.csv: MSU's
-# research centers, each with its source), or an explicit sentence on its
-# PeopleAdmin page (Page_Places: "This position is located in Joliet, Montana";
-# edjobs 0.34.0). Towns come from places.csv (every Census place in the state,
-# its point and county). Anything else (the main campus town, a department,
-# "United States", several towns, another state) stays at the main campus;
-# Place_Basis says which, for the map's note. Page_Places is dropped there.
-hedata <- place_he_postings(hedata, he_registry, read_state_places("places.csv"), "MT",
-                            campus_departments = read.csv("he_campus_departments.csv", stringsAsFactors = FALSE))
-
-if (!dir.exists("Archived_HE_Data")) dir.create("Archived_HE_Data")
-if (!dir.exists("Mt_Ed_Jobs")) dir.create("Mt_Ed_Jobs")
-
-file_name <- paste0("hedata_", Sys.Date(), ".xlsx")
-write_xlsx(hedata, path = file.path("Archived_HE_Data", file_name))
+# The college run (edjobs run_he(), 0.119.0): the frames as one table (combine_he_frames(): Pay_* is the pay the
+# posting states, kept in hedata.xlsx and the raw archive, not in facultydata.csv; Close_Date is PeopleAdmin's or
+# NEOGOV's stated close date), each posting on the map (place_he_postings(): placed at another MT town only when the
+# posting itself names it: its Location, a title marker, a fixed-site department in he_campus_departments.csv, or a
+# sentence on its PeopleAdmin page; otherwise the main campus; Place_Basis says which), the raw archive
+# Archived_HE_Data/hedata_<date>.xlsx as scraped, then the dashboard's rows (finish_he_rows(): non-postings out,
+# implausible pay blanked, IPEDS staff estimates for postings that state no pay) in Mt_Ed_Jobs/hedata.xlsx, and the
+# history files with canonical institution names (write_he_history(); scripts/rebuild_he_history_from_archive.R
+# builds them with the same build_he_history()).
+he_run <- run_he(he_frames, registry = he_registry)
+hedata <- he_run$hedata
 
 # Posting status (posting_status.R; closing-date audit 2026-11-05): every
 # posting with a checkable page (AppliTrack, TalentEd, Red Rover, NEOGOV,
@@ -764,7 +713,7 @@ tryCatch(refresh_coverage_calendar(
   "coverage_calendar.csv", "scrape_log.csv",
   k12_entities = read_k12_registry()$District,
   he_entities = read_he_registry()$Institution,
-  data_k12 = unique(combined_all$District), data_he = unique(hedata$Institution),
+  data_k12 = unique(combined_all$District), data_he = unique(he_run$archived$Institution),
   feeds = c("OPI statewide feed" = "^OPI Jobs for Teachers",
             "Apptegy browser session (all Apptegy districts)" = "^Apptegy/chromote K-12 districts"),
   # No board of their own: their postings come from the parent's board.
@@ -775,22 +724,6 @@ tryCatch(refresh_coverage_calendar(
   # boards it shares are healthy only when both ran fine (edjobs 0.72.0).
   extra_sources = list("University of Montana" = UM_INTERFOLIO_SOURCE)),
   error = function(e) message("Coverage calendar not updated: ", conditionMessage(e)))
-# Non-postings ("Job Title" headers, "No Jobs" notices) stay in the raw archive above but are dropped from
-# everything shown or counted, implausible posted pay is blanked, and staff postings that state no pay get the
-# institution's IPEDS average for their staff category (ipeds_staff_salaries.csv from the previous run), added
-# after the raw archive write (edjobs finish_he_rows()).
-hedata <- finish_he_rows(hedata, "Mt_Ed_Jobs", canonicalize_he_institution)
-write_xlsx(hedata, path = file.path("Mt_Ed_Jobs", "hedata.xlsx"))
-
-# Fix historical institution-name typos before anything downstream keys off
-# Institution -- applied AFTER the xlsx archive writes above, so the
-# archived raw snapshot keeps whatever spelling the scraper actually
-# produced that week.
-hedata <- hedata %>% mutate(Institution = canonicalize_he_institution(Institution))
-
-# The higher-ed history files (faculty rows, institution and job-type weekly totals, allsum_he, allnow_he), appended
-# in one call (edjobs 0.97.0); scripts/rebuild_he_history_from_archive.R builds them with the same build_he_history().
-write_he_history(hedata, "Mt_Ed_Jobs")
 ```
 
 ### HE faculty salary, enrollment, and Pell Grant recipient share (IPEDS via Urban Institute)

@@ -86,8 +86,34 @@ mt_text_board_rules <- function() {
   text_board_rules(if (file.exists(file)) file else here::here(file))
 }
 
+# The college run's settings (edjobs run_he(), gap 3 slice 1a, 2026-11-28; Mike's option A): the registry's platform
+# groups, JazzHR's columns, the Neogov board shared by several colleges, UM's Interfolio faculty board (not a
+# registry row), the order the frames are bound (the archive's row order, Interfolio after Neogov), the campus
+# departments that place a posting, and the name corrections.
+UM_INTERFOLIO_TENANT <- "53871"
+UM_INTERFOLIO_SOURCE <- "University of Montana (Interfolio faculty)"
+mt_interfolio_frame <- function(registry, scrape = safe_scrape) {
+  df <- scrape(UM_INTERFOLIO_SOURCE, scrape_fn = function() fetch_interfolio_postings(UM_INTERFOLIO_TENANT),
+                    expected_cols = c("Title", "Location", "Posted_Date", "Link"))
+  if (nrow(df) > 0) {
+    df$Institution <- "University of Montana"
+    df <- assign_shared_board_institutions(df, "ummissoula", registry, location_col = "Unit")
+    df$Unit <- NULL
+  }
+  df
+}
+MT_HE_CONFIG <- he_config(
+  platforms = MT_HE_PLATFORMS,
+  expected_cols = list(JazzHR = c("Title", "Location", "Posted_Date", "Link", "Institution")),
+  after = list(Neogov = function(df, row) assign_shared_board_institutions(df, row$Feed_URL, read_he_registry())),
+  extra_sources = list(interfolio = mt_interfolio_frame),
+  frame_order = c("peopleadmin", "jazzhr", "paycom", "milescc", "dawsoncc", "isolvedhire", "neogov", "interfolio",
+                  "cssboard", "adp", "stonechild", "ancollege", "cdkc"),
+  campus_departments = "he_campus_departments.csv",
+  canonicalize = function(x) canonicalize_he_institution(x))
+
 set_state_config(state_config(
-  state = "Montana", fips = "30", app_dir = "Mt_Ed_Jobs",
+  state = "Montana", fips = "30", app_dir = "Mt_Ed_Jobs", he = MT_HE_CONFIG,
   feed = list(short_name = "OPI", label = "OPI Jobs for Teachers (statewide)",
               url = "https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx",
               discrepancy_file = "mt_discrepancy_report.csv",
