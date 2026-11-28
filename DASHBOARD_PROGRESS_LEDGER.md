@@ -2013,6 +2013,15 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] College run through edjobs `scrape_he()` / `run_he()` (Utah phase 0, gap 3 slice 1a; branch `run-he`; edjobs
+  0.119.0, bostickmike/edjobs#125; Mike's option A 2026-11-28: the state's differences as `state_config(he =
+  he_config(...))` data and hooks). `MT_HE_CONFIG`: MT_HE_PLATFORMS, JazzHR's columns, the Neogov shared-board hook,
+  UM's Interfolio board as an extra source (`mt_interfolio_frame()`), the frame order, he_campus_departments.csv, the
+  name corrections. Posting status and the coverage calendar run after it (they read the K-12 side too). Checked on
+  one live scrape (`claude-notes/2026-11-28_gap3-plan/run_he_equivalence.R`): raw archive, hedata.xlsx and the four
+  history files identical to the old chunk (394 postings, 13 frames). Pin 0.119.0. Rehearsed 2026-11-28
+  (`claude-notes/logs/2026-11-28_rehearsal-mt-run-he.log`): every step ok, parity 11 of 11, suites 3694 passed, 0
+  failed; 394 college postings archived (Interfolio 21), 20 institutions.
 - [x] K-12 posting IDs through edjobs `k12_posting_identity()`, history restated (Utah phase 0, gap 2; branch
   `posting-identity`; edjobs 0.115.0-0.118.0, bostickmike/edjobs#121-#124; Mike's decisions 1 and 2, 2026-11-28;
   `claude-notes/2026-11-28_gap2-mt-weekly/`). `add_k12_posting_identity()` keeps MT's `Posting_Source` fill and takes
