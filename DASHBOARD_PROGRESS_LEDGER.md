@@ -2013,6 +2013,14 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] College context through edjobs `refresh_he_context()` (Utah phase 0, gap 3 slice 1b; branch `he-context`; edjobs
+  0.120.0, bostickmike/edjobs#126). One call for IPEDS staff pay, salarymap.csv's rows and fixed columns, IPEDS
+  salaries, enrollment and its trend, Pell and county context, same log labels. Mike's call 2026-11-28: the college
+  registry is salarymap.csv's list (a new college gets a row, a removed one goes, both named), plus a message naming a
+  college with no IPEDS unitid, less `ipeds_gaps = "Missoula College"` (reports inside UM's figures). Pin 0.120.0.
+  Rehearsed 2026-11-28 (`claude-notes/logs/2026-11-28_rehearsal-mt-he-context.log`): every step ok, parity 11 of 11,
+  suites 3694 passed, 0 failed; salarymap.csv identical in every cell to the same day's old-code rehearsal (23 rows);
+  every context fetch ok.
 - [x] College run through edjobs `scrape_he()` / `run_he()` (Utah phase 0, gap 3 slice 1a; branch `run-he`; edjobs
   0.119.0, bostickmike/edjobs#125; Mike's option A 2026-11-28: the state's differences as `state_config(he =
   he_config(...))` data and hooks). `MT_HE_CONFIG`: MT_HE_PLATFORMS, JazzHR's columns, the Neogov shared-board hook,
