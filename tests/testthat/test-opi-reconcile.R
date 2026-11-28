@@ -689,3 +689,17 @@ test_that("an OPI posting on the filled record is dropped with its reason; a lat
   # Without the record, all three count.
   expect_equal(nrow(reconcile_opi_with_direct(opi, dir, xw, reg, today = as.Date("2026-11-03"))$opi_keep), 3)
 })
+
+test_that("stored OPI links follow a change of posting-ID rule (gap 2, 2026-11-28)", {
+  # opi_links_from_archives() reads each archive's stored IDs under the current rule, so a new rule leaves every link
+  # naming the same board posting. Here the "new rule" relabels every ID; the links must come back relabeled, same rows.
+  xw <- read.csv(here::here("Mt_Ed_Jobs", "mt_district_crosswalk.csv"), stringsAsFactors = FALSE, colClasses = c(LEAID = "character"))
+  reg <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
+  arch <- here::here("Archivek12_Data", paste0("combined_", c("2026-11-10", "2026-11-17"), ".csv"))
+  relabel <- function(d) { x <- add_k12_posting_identity(d); x$Posting_ID <- paste0("new:", x$Posting_ID); x }
+  today <- opi_links_from_archives(arch, xw, reg)
+  moved <- opi_links_from_archives(arch, xw, reg, identity = relabel)
+  expect_gt(nrow(today), 50)
+  expect_equal(moved$Posting_ID, paste0("new:", today$Posting_ID))
+  expect_equal(moved$OPI_Matched_Posting_ID, paste0("new:", today$OPI_Matched_Posting_ID))
+})
