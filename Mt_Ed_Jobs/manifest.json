@@ -1026,16 +1026,16 @@
         "RemoteUsername": "bostickmike",
         "RemotePkgRef": "bostickmike/edjobs@v0.123.0",
         "RemoteRef": "v0.123.0",
-        "RemoteSha": "c14fdb8aa3d2ef6b1777915d32c3866641e2e0b8",
+        "RemoteSha": "003de95f6136a225cef9acf7eafce5257acb10b8",
         "GithubRepo": "edjobs",
         "GithubUsername": "bostickmike",
-        "GithubRef": "v0.114.0",
-        "GithubSHA1": "c14fdb8aa3d2ef6b1777915d32c3866641e2e0b8",
+        "GithubRef": "v0.123.0",
+        "GithubSHA1": "003de95f6136a225cef9acf7eafce5257acb10b8",
         "NeedsCompilation": "no",
-        "Packaged": "2026-11-28 16:39:30 UTC; mikebostick",
+        "Packaged": "2026-11-29 07:32:26 UTC; mikebostick",
         "Author": "Mike Bostick [aut, cre]",
         "Maintainer": "Mike Bostick <michael.bostick@montana.edu>",
-        "Built": "R 4.6.2; ; 2026-11-28 16:39:32 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-11-29 07:32:27 UTC; unix"
       }
     },
     "evaluate": {
