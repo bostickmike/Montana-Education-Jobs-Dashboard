@@ -2013,6 +2013,11 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] salarymap2.csv's fixed columns through edjobs `k12_salarymap2_rows()` (Utah phase 0, gap 3 slice 3; branch
+  `salarymap2-rows`; edjobs 0.122.0, bostickmike/edjobs#128): replaces the salary chunk's `right_join()` with the registry; the list (registry) is
+  the list, additions and removals named. Pin 0.122.0. Rehearsed 2026-11-29
+  (`claude-notes/logs/2026-11-29_rehearsal-mt-salarymap2-rows.log`): every step ok, parity 11 of 11, suites 3694
+  passed, 0 failed; salarymap2.csv identical in every cell and column order to the previous rehearsal's (200 rows).
 - [x] Board platforms through edjobs `scrape_k12()` (Utah phase 0, gap 3 slice 2; branch `scrape-k12`; edjobs 0.121.0,
   bostickmike/edjobs#127). `MT_K12_CONFIG`: the five board platforms, their expected and kept columns (as
   `mt_board_rows()` had them), SchoolSpring's details, Tyler Portico's Job_Code; the Rmd's helper and five calls are
