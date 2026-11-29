@@ -417,20 +417,12 @@ teacher_salary <- safe_scrape(
 # salary/staffing chunk in this pipeline has (see Wyoming's equivalent
 # chunks) -- so salarymap2.csv is read back first (if it exists) rather
 # than rebuilt fresh from the registry every run.
-registry <- read_k12_registry() %>%
-  select(District, any_of("NCES_LEAID"), County, Latitude, Longitude, Job_Link)
-
+# The fixed columns (NCES_LEAID, County, Latitude, Longitude, Job_Link) from the registry, which is the list of
+# districts (edjobs k12_salarymap2_rows(), 0.122.0, 2026-11-29: a new registry district gets a row, a removed one goes,
+# each named; it replaced this chunk's right_join()).
 salarymap2_path <- file.path("Mt_Ed_Jobs", "salarymap2.csv")
-salarymap2 <- if (file.exists(salarymap2_path)) {
-  read.csv(salarymap2_path, fileEncoding = "UTF-8") %>%
-    # NCES_LEAID comes from the registry too; keeping last run's copy here made
-    # the join emit NCES_LEAID.x/.y (and a third copy the run after).
-    select(-any_of(c("County", "Latitude", "Longitude", "Job_Link")), -starts_with("NCES_LEAID")) %>%
-    right_join(registry, by = "District") %>%
-    select(District, any_of("NCES_LEAID"), County, Latitude, Longitude, Job_Link, everything())
-} else {
-  registry
-}
+salarymap2 <- k12_salarymap2_rows(if (file.exists(salarymap2_path)) read.csv(salarymap2_path, fileEncoding = "UTF-8"),
+                                  read_k12_registry())
 
 if (nrow(teacher_salary) > 0) {
   salarymap2 <- salarymap2 %>%
