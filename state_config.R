@@ -86,6 +86,26 @@ mt_text_board_rules <- function() {
   text_board_rules(if (file.exists(file)) file else here::here(file))
 }
 
+# The K-12 board scrape's settings (edjobs scrape_k12(), gap 3 slice 2, 2026-11-28): the five board platforms in the
+# order the Rmd bound them, each with its expected columns and the columns it keeps (as mt_board_rows() had them),
+# SchoolSpring's per-posting details after its fetch, and Tyler Portico's Job_Code.
+MT_K12_BOARD_COLS <- c("title", "date_posted", "position", "location", "url", "District", "Posting_Source")
+MT_K12_CONFIG <- k12_config(
+  platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico",
+                   tedk12 = "TedK12", redrover = "RedRoverK12"),
+  expected_cols = list(AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
+                       SchoolSpring = c("Title", "Location", "Posted_Date", "Link"),
+                       TylerPortico = c("Title", "Location", "Posted_Date", "Link"),
+                       TedK12 = c("title", "date_posted", "position", "location", "url"),
+                       RedRoverK12 = c("Title", "Location", "Posted_Date", "Posting_ID", "Link")),
+  after = list(SchoolSpring = function(df, row) if ("Link" %in% names(df)) add_schoolspring_details(df) else df),
+  extra = list(TylerPortico = "Job_Code"),
+  keep = list(AppliTrack = c(MT_K12_BOARD_COLS, "Close_Date", POSTED_PAY_COLUMNS),
+              SchoolSpring = c(MT_K12_BOARD_COLS, "Close_Date", "Job_Status", POSTED_PAY_COLUMNS),
+              TylerPortico = c(MT_K12_BOARD_COLS, "Close_Date", "Job_Code"),
+              TedK12 = MT_K12_BOARD_COLS,
+              RedRoverK12 = c(MT_K12_BOARD_COLS, POSTED_PAY_COLUMNS)))
+
 # The college run's settings (edjobs run_he(), gap 3 slice 1a, 2026-11-28; Mike's option A): the registry's platform
 # groups, JazzHR's columns, the Neogov board shared by several colleges, UM's Interfolio faculty board (not a
 # registry row), the order the frames are bound (the archive's row order, Interfolio after Neogov), the campus
@@ -115,7 +135,7 @@ MT_HE_CONFIG <- he_config(
   ipeds_gaps = "Missoula College")
 
 set_state_config(state_config(
-  state = "Montana", fips = "30", app_dir = "Mt_Ed_Jobs", he = MT_HE_CONFIG,
+  state = "Montana", fips = "30", app_dir = "Mt_Ed_Jobs", he = MT_HE_CONFIG, k12 = MT_K12_CONFIG,
   feed = list(short_name = "OPI", label = "OPI Jobs for Teachers (statewide)",
               url = "https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx",
               discrepancy_file = "mt_discrepancy_report.csv",

@@ -2013,6 +2013,14 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] Board platforms through edjobs `scrape_k12()` (Utah phase 0, gap 3 slice 2; branch `scrape-k12`; edjobs 0.121.0,
+  bostickmike/edjobs#127). `MT_K12_CONFIG`: the five board platforms, their expected and kept columns (as
+  `mt_board_rows()` had them), SchoolSpring's details, Tyler Portico's Job_Code; the Rmd's helper and five calls are
+  one call. Spec arguments equal MT's own calls in all 42 board rows; one live pass replayed through the old blocks
+  (`claude-notes/2026-11-28_gap3-plan/scrape_k12_equivalence_mt.R`): all five frames identical (652 rows). The comment
+  in `add_k12_posting_identity()` about a fetcher posting_id corrected (MT's board frames don't keep it). Pin
+  0.121.0. Rehearsed 2026-11-28 (`claude-notes/logs/2026-11-28_rehearsal-mt-scrape-k12.log`): every step ok, parity
+  11 of 11, suites 3694 passed, 0 failed; raw archive 1,527 rows in the same 25 columns as before.
 - [x] College context through edjobs `refresh_he_context()` (Utah phase 0, gap 3 slice 1b; branch `he-context`; edjobs
   0.120.0, bostickmike/edjobs#126). One call for IPEDS staff pay, salarymap.csv's rows and fixed columns, IPEDS
   salaries, enrollment and its trend, Pell and county context, same log labels. Mike's call 2026-11-28: the college
