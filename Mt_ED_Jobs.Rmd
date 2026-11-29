@@ -229,170 +229,27 @@ district_crosswalk <- read.csv(crosswalk_path, stringsAsFactors = FALSE, colClas
 ```
 
 ```{r combine k12 data, echo=TRUE, warning=FALSE, message=FALSE}
-library(stringr)
 library(dplyr)
-library(lubridate)
-
-# standardize_date() is in edjobs (phase 5 close-out, 2026-11-16).
-
-standardize_df_date <- function(df) {
-  if (is.null(df)) return(NULL)
-  if ("date_posted" %in% names(df)) {
-    if (nrow(df) == 0) {
-      df$date_posted <- as.Date(character(0))
-    } else {
-      df$date_posted <- standardize_date(df$date_posted)
-    }
-  }
-  df
-}
-
-opi_df <- opi_df %>% mutate(date_posted = standardize_date(date_posted))
-
-direct_dfs <- c(
-  list(applitrack_df, schoolspring_df, tylerportico_df, tedk12_df, redrover_df, st_labre_df),
-  direct_board_dfs,   # scrape_registry_platforms(), in MT_DIRECT_BOARD_PLATFORMS's order
-  list(apptegy_df)
-)
-direct_dfs <- lapply(direct_dfs, standardize_df_date)
-direct_df <- bind_rows(direct_dfs)
-# Stale board ads (edjobs flag_stale_board_postings(); Mike, 2026-11-24): a
-# board posting whose posted date, or stated closing date, is before the July 1
-# that began the previous school year is flagged in Stale_Reason and not
-# counted, except standing pools and ongoing roles (bus, para, custodial, food
-# service, athletic coaches). The raw archive keeps it. Flagged here, before the
-# OPI reconcile, so a stale ad can't stand in for a current OPI posting of the
-# job; it stays among the board postings close_opi_lost_twins() checks below.
-direct_df <- flag_stale_board_postings(direct_df, Sys.Date())
-message(sprintf("Stale board ads: %d of %d board posting(s) flagged (not counted).",
-                sum(is_stale_flagged(direct_df$Stale_Reason)), nrow(direct_df)))
-# Postings a public record shows as filled (filled_postings_record.csv, edjobs filled_record(); 2026-11-26): a board
-# can keep an ad up after the hire (Custer's PE and Vo-Ag jobs, hired per its July and August board agendas). The
-# board row is flagged like a stale ad (not counted; the archive and the posting spells keep it), and the OPI copy is
-# dropped in the reconcile below with the same reason.
-filled_rec <- mt_filled_record()
-filled_why <- filled_record_reason(direct_df, filled_rec, Sys.Date())
-direct_df$Stale_Reason <- ifelse(is_stale_flagged(direct_df$Stale_Reason), direct_df$Stale_Reason, filled_why)
-message(sprintf("Filled per public record: %d board posting(s) flagged (not counted).", sum(!is.na(filled_why))))
-# OPI vs. our direct scrapes (opi_reconcile.R), posting by posting: an OPI
-# posting that is the same opening as a posting on its district's board isn't
-# counted (the board posting gets Also_On_OPI); every other OPI posting counts
-# and is listed in the QC report. OPI's repeat listings of one job count once.
-# The raw archive keeps every OPI row (OPI_Counted, OPI_Drop_Reason,
-# OPI_School, OPI_Description).
-opi_rec <- reconcile_opi_with_direct(opi_df, direct_df, district_crosswalk, registry, filled_record = filled_rec)
-write.csv(opi_rec$qc, "mt_discrepancy_report.csv", row.names = FALSE)
-adoption <- opi_rec$adoption
-if (nrow(adoption) > 0) {
-  sites <- opi_rec$opi_keep %>%
-    filter(!is.na(OPI_Website), nzchar(OPI_Website)) %>%
-    distinct(District, OPI_Website) %>%
-    group_by(District) %>%
-    summarize(Website = paste(OPI_Website, collapse = " ; "), .groups = "drop")
-  adoption$Website <- sites$Website[match(adoption$Map_Entity, sites$District)]
-}
-write.csv(adoption, "opi_adoption_candidates.csv", row.names = FALSE)
-direct_df <- opi_rec$direct_df %>% mutate(OPI_Counted = TRUE)
-opi_df <- bind_rows(opi_rec$opi_keep %>% mutate(OPI_Counted = TRUE),
-                    opi_rec$opi_dropped %>% mutate(OPI_Counted = FALSE)) %>%
-  select(-any_of("OPI_Website"))
-
-# The raw archive keeps every OPI posting (OPI_Counted = FALSE for those at a
-# district we scrape) so the drift check still sees OPI's whole feed and the
-# raw record stays complete; everything downstream counts OPI_Counted rows.
-combined_all <- bind_rows(direct_df, opi_df) %>%
-  mutate(Close_Date = if ("Close_Date" %in% names(.)) as.character(Close_Date) else NA_character_,
-    across(c(title, position, location, url, District, Posting_Source), normalize_posting_text),
-    Archive_Date = Sys.Date()
-  )
-# A posting with no place takes its district's town when all the district's schools are in one town (edjobs
-# fill_k12_locations(), CCD towns in Mt_Ed_Jobs/district_towns.csv; as Wyoming since 2026-11-26). A board's or OPI's
-# place is kept: OPI's town is not corrected (measured 2026-11-28: it would rewrite 35 OPI towns, some wrongly).
-# Before the posting identity, which includes the place. claude-notes/2026-11-28_mt-district-towns/README.md.
-district_towns <- refresh_district_towns()
-combined_all <- fill_k12_locations(combined_all, district_towns, setNames(registry$NCES_LEAID, registry$District))
-message(sprintf("Places from district towns: %d filled.", attr(combined_all, "location_changes")[["filled"]]))
-combined_all <- combined_all %>%
-  # Detail a board put in the title (a requirement, the pay, "Open Until
-  # Filled", a file name) is cut off, and fills Posted Pay where the row has
-  # none (edjobs); before the identity, so it's built from
-  # the cleaned title.
-  move_title_detail() %>%
-  add_k12_posting_identity() %>%
-  distinct(Posting_ID, .keep_all = TRUE) %>%
-  attach_opi_matched_ids()
-# An OPI posting whose twin on the district's own board was taken down since
-# the previous run is closed (opi_reconcile.R, close_opi_lost_twins(); Mike,
-# 2026-11-10: a candidate can't apply through the district any more). The
-# link is each OPI posting's latest one in any earlier archive
-# (opi_links_from_archives(); recomputed for archives written before
-# OPI_Matched_Posting_ID existed). A failure leaves this run as matched.
-combined_all <- tryCatch({
-  prev_files <- sort(list.files("Archivek12_Data", pattern = "^combined_\\d{4}-\\d{2}-\\d{2}\\.csv$"))
-  prev_files <- prev_files[prev_files < paste0("combined_", Sys.Date(), ".csv")]
-  if (length(prev_files) == 0) combined_all else {
-    prev <- opi_links_from_archives(file.path("Archivek12_Data", prev_files), district_crosswalk, registry)
-    out <- close_opi_lost_twins(combined_all, prev)
-    n_closed <- attr(out, "opi_twins_closed"); if (is.null(n_closed)) n_closed <- 0L
-    message(sprintf("OPI twins closed: %d OPI posting(s) whose board posting (matched in an earlier run, through %s) is gone are not counted.",
-                    n_closed, sub("^combined_(.*)\\.csv$", "\\1", utils::tail(prev_files, 1))))
-    # The QC report listed them as counted OPI postings; they aren't now.
-    gone <- out[out$OPI_Drop_Reason %in% OPI_TWIN_CLOSED_REASON, , drop = FALSE]
-    if (nrow(gone) > 0 && nrow(opi_rec$qc) > 0) {
-      qkey <- paste(opi_rec$qc$District, opi_rec$qc$Title, opi_rec$qc$Date_Posted)
-      write.csv(opi_rec$qc[!qkey %in% paste(gone$District, gone$title, gone$date_posted), , drop = FALSE],
-                "mt_discrepancy_report.csv", row.names = FALSE)
-    }
-    out
-  }
-}, error = function(e) { message("OPI twin check failed, nothing closed: ", conditionMessage(e)); combined_all })
-combined <- combined_all %>% filter(OPI_Counted, !is_stale_flagged(Stale_Reason))
-
-if (!dir.exists("Archivek12_Data")) dir.create("Archivek12_Data")
-file_name <- paste0("combined_", Sys.Date(), ".csv")
-write.csv(combined_all, file = file.path("Archivek12_Data", file_name), row.names = FALSE)
-
-# How SchoolSpring postings that left the board ended (filled / canceled /
-# review), from each posting's own record; posting-dates plan step 4. Reads
-# the raw archives just written; a failure here never stops the run.
-tryCatch(refresh_schoolspring_endings("Archivek12_Data", "schoolspring_endings.csv"),
-         error = function(e) message("SchoolSpring endings not updated: ", conditionMessage(e)))
-
-# The labeled fallbacks for postings that state no pay (edjobs 0.98.0): BLS OEWS regional pay by role, fetched only
-# when BLS publishes a new year, and QCEW average pay of public school employees by county (the map popup's county
-# context). A failed, partial or implausible refresh keeps the committed file and is logged.
 library(edjobs)
-oews_wages <- refresh_pay_benchmarks()
-district_county <- read_k12_registry()[, c("District", "County")]
+source("opi_reconcile.R")
 source("opi_finance_scraper.R")
-# Each OPI district's county, from OPI's finance workbook, so OPI rows naming
-# their district (OPI_District) get a local OEWS area rather than the
-# statewide one. A failed fetch keeps the committed file.
-opi_counties_path <- file.path("Mt_Ed_Jobs", "opi_district_counties.csv")
-tryCatch(write_reference_file(fetch_opi_district_counties(), opi_counties_path),
-         error = function(e) log_reference_result(opi_counties_path, "error", conditionMessage(e)))
-opi_counties <- read.csv(opi_counties_path, stringsAsFactors = FALSE)
-
-# Placeholder board entries ("Sample Certified Position", account-creation
-# templates) are kept in the raw archive above but never counted as jobs.
-# Pay_* is the pay the posting itself states (extract_posted_pay()); NA where
-# the source states none or the amount is implausible for its unit
-# (drop_implausible_pay(); the raw archive above keeps it as scraped). Est_* is
-# the BLS regional median for the posting's role, matched to its district's
-# county: the registry's, else (OPI rows) the county of the district its
-# detail page names; statewide where neither is known.
-# mt_k12_combinedclean() (history_accumulator.R; edjobs::build_k12_combinedclean()) is shared with
-# scripts/rebuild_k12_history_from_archive.R, so a rebuild reproduces this.
 source("history_accumulator.R")
-combinedclean <- mt_k12_combinedclean(combined, oews_wages, district_county, opi_counties)
 
-if (!dir.exists("Mt_Ed_Jobs")) dir.create("Mt_Ed_Jobs")
-write.csv(combinedclean, file = file.path("Mt_Ed_Jobs", "combinedclean.csv"), row.names = FALSE)
-
-# The K-12 history files (teacher rows, district and job-type weekly totals, allsum, allnow), appended in one
-# call (edjobs 0.96.0); scripts/rebuild_k12_history_from_archive.R builds them with the same build_k12_history().
-# Counted by distinct Posting_ID.
-write_k12_history(combinedclean, "Mt_Ed_Jobs", id_col = "Posting_ID")
+# The K-12 build (edjobs build_k12(), gap 3 slice 4, 2026-11-28) with MT_K12_CONFIG: standardizes dates per frame,
+# flags stale board ads, runs mt_k12_feed_step() (filled public record + OPI reconcile + QC/adoption reports),
+# repairs text encoding, fills single-town district places (OPI's town kept as written), trims title detail,
+# assigns Posting_ID (add_k12_posting_identity()), closes lost OPI twins (mt_k12_after_identity()), writes the raw
+# archive Archivek12_Data/combined_<date>.csv, refreshes SchoolSpring endings, builds combinedclean.csv
+# (mt_k12_combinedclean() with OEWS benchmarks and OPI district counties), and appends the K-12 history files.
+k12_frames <- c(
+  list(applitrack = applitrack_df, schoolspring = schoolspring_df, tylerportico = tylerportico_df,
+       tedk12 = tedk12_df, redrover = redrover_df, st_labre = st_labre_df),
+  direct_board_dfs,   # scrape_registry_platforms(), in MT_DIRECT_BOARD_PLATFORMS's order
+  list(apptegy = apptegy_df, opi = opi_df)
+)
+k12_run <- build_k12(k12_frames, registry = registry)
+combined_all <- k12_run$archived
+combinedclean <- k12_run$combinedclean
 ```
 
 ### K-12 teacher salary (MT DLI Teacher Compensation Report) and staffing (CCD teacher FTE via Urban Institute)

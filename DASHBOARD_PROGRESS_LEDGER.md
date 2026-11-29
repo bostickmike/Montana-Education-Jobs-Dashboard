@@ -2013,6 +2013,16 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] K-12 build through edjobs `build_k12()` (Utah phase 0, gap 3 slice 4; branch `k12-build`; edjobs `0.123.0`,
+  `bostickmike/edjobs#129`, `v0.123.0`). `MT_K12_CONFIG` adds `mt_k12_feed_step()`, `text_cols`,
+  `add_k12_posting_identity()`, `mt_k12_after_identity()`, `mt_k12_combinedclean_step()`, and
+  `history_id_col = "Posting_ID"`; `Mt_ED_Jobs.Rmd` `combine k12 data` chunk replaced with `build_k12()`.
+  Recorded-archive replay on `combined_2026-11-26.csv` (`claude-notes/2026-11-28_gap3-plan/build_k12_equivalence.R`):
+  all 10 files identical cell by cell; full suite (`4eb099e`, `edjobs` `0.123.0`) 3,651 passed / 1 CRAN skip /
+  0 failed. Live rehearsal 2026-11-29 (`claude-notes/logs/2026-11-29_rehearsal-mt-k12-build.log`, `edjobs`
+  `v0.123.0` `003de95`): `REHEARSAL: all steps passed`, pre-run suite 3,699 passed / 0 failed, post-run suite 3,696
+  passed / 0 failed, rebuild parity 11/11 (`combinedclean.csv` 1,324 rows; 43 of 1,217 stale flagged, 2 public
+  filled, 6 OPI twins closed, OPI cross-check 107 QC rows / 17 adoption candidates).
 - [x] salarymap2.csv's fixed columns through edjobs `k12_salarymap2_rows()` (Utah phase 0, gap 3 slice 3; branch
   `salarymap2-rows`; edjobs 0.122.0, bostickmike/edjobs#128): replaces the salary chunk's `right_join()` with the registry; the list (registry) is
   the list, additions and removals named. Pin 0.122.0. Rehearsed 2026-11-29
