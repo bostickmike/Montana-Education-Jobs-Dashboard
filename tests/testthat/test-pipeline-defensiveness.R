@@ -71,10 +71,10 @@ test_that("Mt_ED_Jobs.Rmd does not contain typo %% modulo operator instead of %>
                info = paste("Typo %% operator found on line(s):", paste(typo_lines, collapse = ", ")))
 })
 
-test_that("Mt_ED_Jobs.Rmd applies standardize_df_date to direct_dfs before bind_rows", {
+test_that("Mt_ED_Jobs.Rmd routes K-12 frames through build_k12() (standardizes dates before bind_rows)", {
   rmd_path <- here::here("Mt_ED_Jobs.Rmd")
   lines <- readLines(rmd_path, warn = FALSE)
   code <- paste(lines, collapse = "\n")
-  expect_true(grepl("direct_dfs\\s*<-\\s*lapply\\(direct_dfs,\\s*standardize_df_date\\)", code))
-  expect_true(grepl("direct_df\\s*<-\\s*bind_rows\\(direct_dfs\\)", code))
+  expect_true(grepl("k12_frames\\s*<-", code))
+  expect_true(grepl("build_k12\\(\\s*k12_frames", code))
 })
