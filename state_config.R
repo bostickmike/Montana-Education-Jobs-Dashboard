@@ -86,10 +86,76 @@ mt_text_board_rules <- function() {
   text_board_rules(if (file.exists(file)) file else here::here(file))
 }
 
-# The K-12 board scrape's settings (edjobs scrape_k12(), gap 3 slice 2, 2026-11-28): the five board platforms in the
-# order the Rmd bound them, each with its expected columns and the columns it keeps (as mt_board_rows() had them),
-# SchoolSpring's per-posting details after its fetch, and Tyler Portico's Job_Code.
+# The K-12 board scrape and build settings (edjobs scrape_k12() + build_k12(), gap 3 slices 2 & 4, 2026-11-28):
+# the five board platforms in the order the Rmd bound them, each with its expected columns and the columns it keeps
+# (as mt_board_rows() had them), SchoolSpring's per-posting details after its fetch, Tyler Portico's Job_Code, and
+# the state's feed/identity/combinedclean hooks for build_k12().
 MT_K12_BOARD_COLS <- c("title", "date_posted", "position", "location", "url", "District", "Posting_Source")
+mt_k12_feed_step <- function(frames, run_date, registry) {
+  direct_df <- dplyr::bind_rows(frames[names(frames) != "opi"])
+  opi_df <- frames$opi
+  message(sprintf("Stale board ads: %d of %d board posting(s) flagged (not counted).",
+                  sum(is_stale_flagged(direct_df$Stale_Reason)), nrow(direct_df)))
+  filled_rec <- mt_filled_record()
+  filled_why <- filled_record_reason(direct_df, filled_rec, run_date)
+  direct_df$Stale_Reason <- ifelse(is_stale_flagged(direct_df$Stale_Reason), direct_df$Stale_Reason, filled_why)
+  message(sprintf("Filled per public record: %d board posting(s) flagged (not counted).", sum(!is.na(filled_why))))
+  crosswalk <- utils::read.csv(file.path(current_state_config()$app_dir, "mt_district_crosswalk.csv"),
+                               stringsAsFactors = FALSE, colClasses = c(LEAID = "character"))
+  opi_rec <- reconcile_opi_with_direct(opi_df, direct_df, crosswalk, registry, today = run_date,
+                                       filled_record = filled_rec)
+  utils::write.csv(opi_rec$qc, "mt_discrepancy_report.csv", row.names = FALSE)
+  adoption <- opi_rec$adoption
+  if (nrow(adoption) > 0) {
+    sites <- opi_rec$opi_keep %>%
+      dplyr::filter(!is.na(OPI_Website), nzchar(OPI_Website)) %>%
+      dplyr::distinct(District, OPI_Website) %>%
+      dplyr::group_by(District) %>%
+      dplyr::summarize(Website = paste(OPI_Website, collapse = " ; "), .groups = "drop")
+    adoption$Website <- sites$Website[match(adoption$Map_Entity, sites$District)]
+  }
+  utils::write.csv(adoption, "opi_adoption_candidates.csv", row.names = FALSE)
+  direct_df <- opi_rec$direct_df %>% dplyr::mutate(OPI_Counted = TRUE)
+  opi_df <- dplyr::bind_rows(opi_rec$opi_keep %>% dplyr::mutate(OPI_Counted = TRUE),
+                             opi_rec$opi_dropped %>% dplyr::mutate(OPI_Counted = FALSE)) %>%
+    dplyr::select(-dplyr::any_of("OPI_Website"))
+  rows <- dplyr::bind_rows(direct_df, opi_df)
+  if (!"Close_Date" %in% names(rows)) rows$Close_Date <- rep(NA_character_, nrow(rows))
+  list(rows = rows, extras = list(qc = opi_rec$qc, crosswalk = crosswalk))
+}
+mt_k12_after_identity <- function(df, run_date, registry, feed_extras) {
+  df <- df %>%
+    dplyr::distinct(Posting_ID, .keep_all = TRUE) %>%
+    attach_opi_matched_ids()
+  archive_dir <- current_state_config()$k12$archive_dir
+  tryCatch({
+    prev_files <- sort(list.files(archive_dir, pattern = "^combined_\\d{4}-\\d{2}-\\d{2}\\.csv$"))
+    prev_files <- prev_files[prev_files < paste0("combined_", run_date, ".csv")]
+    if (length(prev_files) == 0) return(df)
+    prev <- opi_links_from_archives(file.path(archive_dir, prev_files), feed_extras$crosswalk, registry)
+    out <- close_opi_lost_twins(df, prev)
+    n_closed <- attr(out, "opi_twins_closed"); if (is.null(n_closed)) n_closed <- 0L
+    message(sprintf("OPI twins closed: %d OPI posting(s) whose board posting (matched in an earlier run, through %s) is gone are not counted.",
+                    n_closed, sub("^combined_(.*)\\.csv$", "\\1", utils::tail(prev_files, 1))))
+    gone <- out[out$OPI_Drop_Reason %in% OPI_TWIN_CLOSED_REASON, , drop = FALSE]
+    qc <- feed_extras$qc
+    if (nrow(gone) > 0 && !is.null(qc) && nrow(qc) > 0) {
+      qkey <- paste(qc$District, qc$Title, qc$Date_Posted)
+      utils::write.csv(qc[!qkey %in% paste(gone$District, gone$title, gone$date_posted), , drop = FALSE],
+                       "mt_discrepancy_report.csv", row.names = FALSE)
+    }
+    out
+  }, error = function(e) { message("OPI twin check failed, nothing closed: ", conditionMessage(e)); df })
+}
+mt_k12_combinedclean_step <- function(archived, oews_wages, registry, config) {
+  counted <- archived[archived$OPI_Counted & !is_stale_flagged(archived$Stale_Reason), , drop = FALSE]
+  district_county <- registry[, c("District", "County")]
+  opi_counties_path <- file.path(config$app_dir, "opi_district_counties.csv")
+  tryCatch(write_reference_file(fetch_opi_district_counties(), opi_counties_path),
+           error = function(e) log_reference_result(opi_counties_path, "error", conditionMessage(e)))
+  opi_counties <- utils::read.csv(opi_counties_path, stringsAsFactors = FALSE)
+  mt_k12_combinedclean(counted, oews_wages, district_county, opi_counties)
+}
 MT_K12_CONFIG <- k12_config(
   platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico",
                    tedk12 = "TedK12", redrover = "RedRoverK12"),
@@ -104,7 +170,15 @@ MT_K12_CONFIG <- k12_config(
               SchoolSpring = c(MT_K12_BOARD_COLS, "Close_Date", "Job_Status", POSTED_PAY_COLUMNS),
               TylerPortico = c(MT_K12_BOARD_COLS, "Close_Date", "Job_Code"),
               TedK12 = MT_K12_BOARD_COLS,
-              RedRoverK12 = c(MT_K12_BOARD_COLS, POSTED_PAY_COLUMNS)))
+              RedRoverK12 = c(MT_K12_BOARD_COLS, POSTED_PAY_COLUMNS)),
+  feed_step = mt_k12_feed_step,
+  text_cols = c("title", "position", "location", "url", "District", "Posting_Source"),
+  fill_locations = TRUE,
+  correct_feed_locations = FALSE,
+  identity = function(df) add_k12_posting_identity(df),
+  after_identity = mt_k12_after_identity,
+  combinedclean = mt_k12_combinedclean_step,
+  history_id_col = "Posting_ID")
 
 # The college run's settings (edjobs run_he(), gap 3 slice 1a, 2026-11-28; Mike's option A): the registry's platform
 # groups, JazzHR's columns, the Neogov board shared by several colleges, UM's Interfolio faculty board (not a
