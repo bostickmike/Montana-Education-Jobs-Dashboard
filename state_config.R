@@ -94,6 +94,8 @@ MT_K12_BOARD_COLS <- c("title", "date_posted", "position", "location", "url", "D
 mt_k12_feed_step <- function(frames, run_date, registry) {
   direct_df <- dplyr::bind_rows(frames[names(frames) != "opi"])
   opi_df <- frames$opi
+  # Stale board ads are flagged before reconcile_opi_with_direct() so a stale ad can't stand in for a current OPI
+  # posting, while staying among the board postings close_opi_lost_twins() checks.
   message(sprintf("Stale board ads: %d of %d board posting(s) flagged (not counted).",
                   sum(is_stale_flagged(direct_df$Stale_Reason)), nrow(direct_df)))
   filled_rec <- mt_filled_record()
@@ -174,6 +176,7 @@ MT_K12_CONFIG <- k12_config(
   feed_step = mt_k12_feed_step,
   text_cols = c("title", "position", "location", "url", "District", "Posting_Source"),
   fill_locations = TRUE,
+  # OPI's town is kept (measured 2026-11-28: rewriting would alter 35 OPI towns, some wrongly).
   correct_feed_locations = FALSE,
   identity = function(df) add_k12_posting_identity(df),
   after_identity = mt_k12_after_identity,
