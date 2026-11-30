@@ -2013,6 +2013,9 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] Why-comments restored in `state_config.R` (phase 0 follow-up, branch `restore-k12-why-comments`, comments only):
+  stale board ads are flagged before `reconcile_opi_with_direct()`, and OPI's town is kept (35 towns would change,
+  some wrongly), as the removed Rmd chunk said.
 - [x] K-12 build through edjobs `build_k12()` (Utah phase 0, gap 3 slice 4; branch `k12-build`; edjobs `0.123.0`,
   `bostickmike/edjobs#129`, `v0.123.0`). `MT_K12_CONFIG` adds `mt_k12_feed_step()`, `text_cols`,
   `add_k12_posting_identity()`, `mt_k12_after_identity()`, `mt_k12_combinedclean_step()`, and
