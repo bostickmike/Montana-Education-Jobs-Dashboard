@@ -2013,6 +2013,15 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] Pin edjobs 0.130.0 (branch `edjobs-0.130.0`; `bostickmike/edjobs#133`, `#134`, `#135`, `#136`, `v0.130.0`):
+  0.127.0's drift and pay-coverage checks read the archive through `counted_archive_rows()` (Poplar's stale ads no
+  longer flag a pay drop); 0.128.0-0.129.0 are Utah/new-state changes that leave MT alone (`refresh_data_coverage(key=)`
+  defaults to `District`; the new-state skips need missing files, and MT has them all); 0.130.0 moves the auto-fix step
+  after the push and raises the job limit from 60 to 120 minutes (MT's 2026-11-30 run was cancelled at 60 minutes during
+  that step, before the commit, so that update was lost). Rehearsed on 0.127.0 2026-12-01
+  (`claude-notes/logs/2026-12-01_rehearsal-mt-0.127.0.log`): `REHEARSAL: all steps passed`, pre-run 3,678 / post-run
+  3,674 passed, 0 failed, data quality 131 passed, drift 4 flagged, pay coverage 0 flagged, rebuild parity 11/11. MT
+  suite on 0.130.0: 3,629 passed, 1 failed (the pin check, before this pin); with the pin the pin check passes.
 - [x] Pin edjobs 0.126.0 (branch `edjobs-0.126.0`; `bostickmike/edjobs#132`, `v0.126.0`): `NOT_READ_COVERAGE` for
   districts whose boards aren't read (Utah Decision 3); MT sets no such tier, so nothing it shows changes. Rehearsed
   2026-12-01 (`claude-notes/logs/2026-12-01_rehearsal-mt-edjobs-0.126.0.log`): `REHEARSAL: all steps passed`,
