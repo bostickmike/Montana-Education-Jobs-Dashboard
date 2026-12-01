@@ -2013,6 +2013,12 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] Pin edjobs 0.126.0 (branch `edjobs-0.126.0`; `bostickmike/edjobs#132`, `v0.126.0`): `NOT_READ_COVERAGE` for
+  districts whose boards aren't read (Utah Decision 3); MT sets no such tier, so nothing it shows changes. Rehearsed
+  2026-12-01 (`claude-notes/logs/2026-12-01_rehearsal-mt-edjobs-0.126.0.log`): `REHEARSAL: all steps passed`,
+  pre-run suite 3,678 / post-run 3,674 passed, 0 failed, data quality 131 passed, rebuild parity 11/11,
+  `combinedclean.csv` 1,321 rows. Pay coverage still flags Poplar: the history kept old board ads; fixed in edjobs
+  0.127.0 (`claude-notes/2026-12-01_pay-coverage-stale/`), not yet pinned.
 - [x] Tyler Portico reader through edjobs, with posted pay (branch `tylerportico-edjobs`; `bostickmike/edjobs#131`,
   `v0.125.0`; Agy's move, checked and finished by Claude 11-30). Local `fetch_tylerportico_postings()`,
   `parse_tylerportico_positions()`, `tylerportico_close_date()` deleted from `direct_api_scrapers.R`; the
