@@ -2013,6 +2013,17 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] Tyler Portico reader through edjobs, with posted pay (branch `tylerportico-edjobs`; `bostickmike/edjobs#131`,
+  `v0.125.0`; Agy's move, checked and finished by Claude 11-30). Local `fetch_tylerportico_postings()`,
+  `parse_tylerportico_positions()`, `tylerportico_close_date()` deleted from `direct_api_scrapers.R`; the
+  `TylerPortico` spec now comes from `default_scraper_specs()` (adds the registry `Job_Link` as `board_url`);
+  `MT_K12_CONFIG` keeps `POSTED_PAY_COLUMNS` for Tyler rows; `test-tylerportico-scraper.R` removed (the package tests
+  the same fixtures); `test-drift-check.R` expects the three-argument call. Also picks up 0.124.0 (`pad_nces_id()` in
+  CCD town matching). Live 2026-11-30: 121 postings in 5 districts, all 121 links already in `combined_2026-11-26.csv`
+  (Posting_IDs unchanged), 7 with posted pay (Bozeman 6, Polson 1). Rehearsed 2026-11-30
+  (`claude-notes/logs/2026-11-30_rehearsal-mt-edjobs-0.125.0.log`): `REHEARSAL: all steps passed`, pre-run suite
+  3,678 / post-run 3,674 passed, 0 failed, data quality 131 passed, rebuild parity 11/11, `combinedclean.csv` 1,321
+  rows; pay coverage flagged Poplar (unrelated to this change).
 - [x] Why-comments restored in `state_config.R` (phase 0 follow-up, branch `restore-k12-why-comments`, comments only):
   stale board ads are flagged before `reconcile_opi_with_direct()`, and OPI's town is kept (35 towns would change,
   some wrongly), as the removed Rmd chunk said.

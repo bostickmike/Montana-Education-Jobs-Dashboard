@@ -87,7 +87,8 @@ test_that("every real registered K-12 row resolves to a real scraper function, c
   expect_equal(richey$args[1:2], list(k12$Job_Link[k12$District == "Richey Public Schools"], "Richey"))
   expect_equal(richey$args[[3]]$Source, "Richey Public Schools")
   tyler <- k12[k12$Platform == "TylerPortico", ][1, ]
-  expect_equal(resolve_scraper_call(tyler$District)$args, list(tyler$Platform_Key, tyler$District))
+  # edjobs 0.125.0: the board URL too (it picks the tylerportico.com or employeeaccess.tylerapp.com host).
+  expect_equal(resolve_scraper_call(tyler$District)$args, list(tyler$Platform_Key, tyler$District, tyler$Job_Link))
   expect_equal(resolve_scraper_call(k12$District[k12$Platform == "BroadviewHeuristic"][1])$args, list())
   # Red Rover: the API's org ID (Platform_Key) and the slug its links carry (Columbia Falls: 4161 / sd659912).
   cf <- resolve_scraper_call("Columbia Falls School District 6")
