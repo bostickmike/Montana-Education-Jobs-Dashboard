@@ -9,7 +9,7 @@ library(edjobs)
 # as its arguments (the same call shape Mt_ED_Jobs.Rmd uses);
 # edjobs::resolve_scraper_call() reads these for the PR live check,
 # scripts/repro_scraper.R and the auto-fix issue. The platforms edjobs scrapes
-# (AppliTrack, SchoolSpring, TedK12, Red Rover, the CMS families, Google Doc,
+# (AppliTrack, SchoolSpring, TedK12, Red Rover, Tyler Portico (0.125.0), the CMS families, Google Doc,
 # CyberSchool, Apptegy, PeopleAdmin, NEOGOV) come from
 # edjobs::default_scraper_specs() (edjobs 0.46.0); MT_SCRAPER_SPECS adds only
 # Montana's own scrapers. `session = TRUE`: the scraper's first argument is a
@@ -17,7 +17,6 @@ library(edjobs)
 # single-source live check. test-drift-check.R asserts
 # every function named here exists and every registered row resolves.
 MT_SCRAPER_SPECS <- scraper_specs(
-  TylerPortico = scraper_spec("fetch_tylerportico_postings", c("Platform_Key", "District")),
   BroadviewHeuristic = scraper_spec("fetch_broadview_postings"),
   # Lima's scraper reads the Thrillshare feed its default names; Job_Link is the district's home page, which the
   # Heuristic fallback below would pass (wrong page for the live check and repro until 2026-11-24).
@@ -170,7 +169,7 @@ MT_K12_CONFIG <- k12_config(
   extra = list(TylerPortico = "Job_Code"),
   keep = list(AppliTrack = c(MT_K12_BOARD_COLS, "Close_Date", POSTED_PAY_COLUMNS),
               SchoolSpring = c(MT_K12_BOARD_COLS, "Close_Date", "Job_Status", POSTED_PAY_COLUMNS),
-              TylerPortico = c(MT_K12_BOARD_COLS, "Close_Date", "Job_Code"),
+              TylerPortico = c(MT_K12_BOARD_COLS, "Close_Date", "Job_Code", POSTED_PAY_COLUMNS),
               TedK12 = MT_K12_BOARD_COLS,
               RedRoverK12 = c(MT_K12_BOARD_COLS, POSTED_PAY_COLUMNS)),
   feed_step = mt_k12_feed_step,

@@ -49,77 +49,8 @@ suppressMessages(library(edjobs))
 if (!exists("extract_posted_pay", mode = "function")) source("k12_he_classification.R")
 
 
-# ---------------------------------------------------------------------------
-# Tyler Portico -- Kalispell Public Schools (SD5), Montana's only top-tier
-# district on this platform; a genuine one-off, not part of a reusable
-# multi-district cluster like AppliTrack or SchoolSpring above.
-# ---------------------------------------------------------------------------
-
-# Tyler Portico has no public API documentation (confirmed via web search --
-# unlike PeopleAdmin/AppliTrack/SchoolSpring, this is a newer Tyler Technologies
-# product with nothing indexed). The endpoint below was found by downloading
-# the tenant's own Angular bundle (main.*.js from
-# https://kalispellpublicschoolsmt.tylerportico.com/tess/citizen/) and reading
-# its compiled source for the job-board service's HTTP calls -- not
-# trial-and-error path guessing. getOpenPositions() there calls
-# `${BaseJobBoardHref}/Positions` with BaseJobBoardHref == "api", unauthenticated
-# (no applicantId), which returns every open posting as one JSON array with no
-# pagination. tenant_subdomain is the part before ".tylerportico.com", e.g.
-# "kalispellpublicschoolsmt".
-fetch_tylerportico_postings <- function(tenant_subdomain, institution_name) {
-  base_url <- paste0("https://", tenant_subdomain, ".tylerportico.com/tess/citizen")
-  resp <- request(paste0(base_url, "/api/Positions")) %>% perform_with_retry()
-  parse_tylerportico_positions(resp_body_string(resp), institution_name, base_url)
-}
-
-# institution_name is used as a Location fallback for every row: Kalispell's
-# live feed returns locationDescription: null on all 49 postings checked
-# (confirmed live 2026-08-06) -- this is a single-district job board like
-# Wyoming's PeopleAdmin colleges, not a multi-department one like Montana's
-# own PeopleAdmin institutions, so there's no finer-grained per-posting
-# location signal available here. The ifelse guard is kept anyway in case a
-# future Tyler Portico tenant (if this scraper gets reused) does populate it.
-#
-# Link is reconstructed as base_url/jobs/job-list/{id} -- confirmed live by
-# driving the real Angular app with chromote (headless Chrome), clicking a
-# posting, and reading window.location.href, since this route isn't a plain
-# <a href> in the markup (Tyler's Forge/Material components bind clicks in
-# JS) and isn't derivable from the minified bundle by string search alone.
-#
-# Close_Date is postingEndDate only when it is a real end date: Tyler fills an
-# open-ended posting's end with the day it is fetched plus one year (37 of 39
-# Kalispell postings fetched 2026-11-03 "end" 2027-11-03; 44 of 49 fetched
-# 2026-08-06 "end" 2027-08-06), so that value (+/- a day for time zones) is NA.
-parse_tylerportico_positions <- function(json_text, institution_name, base_url, fetched = Sys.Date()) {
-  empty <- data.frame(Title = character(0), Location = character(0),
-                       Posted_Date = character(0), Link = character(0), Job_Code = character(0),
-                       Close_Date = character(0), stringsAsFactors = FALSE)
-
-  positions <- jsonlite::fromJSON(json_text, simplifyVector = TRUE)
-  if (length(positions) == 0 || nrow(positions) == 0) return(empty)
-
-  locations <- positions$locationDescription
-  locations[is.na(locations)] <- ""
-  locations <- ifelse(nzchar(locations), locations, institution_name)
-
-  data.frame(
-    Title = positions$title,
-    Location = locations,
-    Posted_Date = substr(positions$postingStartDate, 1, 10),
-    Link = paste0(base_url, "/jobs/job-list/", positions$id),
-    # The district's own job code ("JP491280 - 1271"); OPI descriptions of the
-    # same job quote it ("JP054494"), an exact key for opi_matcher.R.
-    Job_Code = if ("code" %in% names(positions)) as.character(positions$code) else NA_character_,
-    Close_Date = tylerportico_close_date(positions$postingEndDate, fetched),
-    stringsAsFactors = FALSE
-  )
-}
-
-tylerportico_close_date <- function(end_date, fetched = Sys.Date()) {
-  end <- as.Date(substr(as.character(end_date), 1, 10))
-  placeholder <- seq(as.Date(fetched), by = "1 year", length.out = 2)[2]
-  ifelse(is.na(end) | abs(as.numeric(end - placeholder)) <= 1, NA_character_, format(end))
-}
+# Tyler Portico (Bozeman, Butte, Polson, Kalispell, Cascade): edjobs's fetch_tylerportico_postings() since
+# edjobs 0.125.0, with posted pay from salaryRange.
 
 # ---------------------------------------------------------------------------
 # OPI "Jobs for Teachers" -- Montana's statewide fallback feed
