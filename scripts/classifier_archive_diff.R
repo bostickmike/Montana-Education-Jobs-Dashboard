@@ -16,6 +16,7 @@
 #   Rscript scripts/classifier_archive_diff.R
 #   Rscript scripts/classifier_archive_diff.R --edjobs ~/repos/Jobs_Dash_repos/edjobs --base v0.2.0
 #   Rscript scripts/classifier_archive_diff.R --also ../Wyoming-Education-Jobs-Dashboard   # sibling's archives too
+#   Rscript scripts/classifier_archive_diff.R --also ../Wyoming-Education-Jobs-Dashboard --also ../Utah-Education-Jobs-Dashboard
 #   Rscript scripts/classifier_archive_diff.R --out moves.csv
 # Identical in the MT and WY repos. reclassify_committed_data.R runs it first.
 
@@ -38,7 +39,9 @@ edjobs_classifier_at <- function(edjobs_dir, ref) {
   }
   f
 }
-also <- arg_value("--also")
+also <- args[which(args == "--also") + 1]   # repeatable: --also ../WY --also ../Utah
+also <- also[!is.na(also)]
+if (length(also) == 0) also <- NULL
 out_path <- arg_value("--out")
 
 read_titles <- function(dirs, pattern, column) {
@@ -85,7 +88,7 @@ if (sys.nframe() == 0) {
 
   cat(sprintf("Classifier edjobs %s -> edjobs working tree, over %d K-12 titles (%d archives) and %d HE titles (%d archives)%s.\n",
               base_ref, length(k12$titles), k12$files, length(he$titles), he$files,
-              if (is.null(also)) "" else paste0(", including ", also)))
+              if (is.null(also)) "" else paste0(", including ", paste(also, collapse = ", "))))
   if (is.null(moves) || nrow(moves) == 0) {
     cat("No title changes bucket.\n")
   } else {
