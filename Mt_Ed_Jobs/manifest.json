@@ -1007,7 +1007,7 @@
       "description": {
         "Package": "edjobs",
         "Title": "Shared Code for State Education Jobs Dashboards",
-        "Version": "0.162.0",
+        "Version": "0.163.0",
         "Authors@R": "person(\"Mike\", \"Bostick\", email = \"michael.bostick@montana.edu\", role = c(\"aut\", \"cre\"))",
         "Description": "Code shared by state education jobs dashboards (today Montana\n    and Wyoming): platform and site-family scrapers, posting classification and\n    posted pay, posting spells and listing durations, federal context sources,\n    the daily presence check, the checks each weekly run makes on its own output,\n    and shared app helpers. What differs by state comes in as data through\n    state_config(). Each state repository pins a tagged version.",
         "License": "MIT + file LICENSE",
@@ -1026,18 +1026,18 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "edjobs",
         "RemoteUsername": "bostickmike",
-        "RemotePkgRef": "bostickmike/edjobs@v0.162.0",
-        "RemoteRef": "v0.162.0",
-        "RemoteSha": "9f94f1189d15875529c4ceb6ece21e22b4cd79b1",
+        "RemotePkgRef": "bostickmike/edjobs@v0.163.0",
+        "RemoteRef": "v0.163.0",
+        "RemoteSha": "7115788d89bd4072e80efb6f41f7c50db393267a",
         "GithubRepo": "edjobs",
         "GithubUsername": "bostickmike",
-        "GithubRef": "v0.162.0",
-        "GithubSHA1": "9f94f1189d15875529c4ceb6ece21e22b4cd79b1",
+        "GithubRef": "v0.163.0",
+        "GithubSHA1": "7115788d89bd4072e80efb6f41f7c50db393267a",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-03 21:05:31 UTC; mikebostick",
+        "Packaged": "2026-12-03 22:01:05 UTC; mikebostick",
         "Author": "Mike Bostick [aut, cre]",
         "Maintainer": "Mike Bostick <michael.bostick@montana.edu>",
-        "Built": "R 4.6.2; ; 2026-12-03 21:05:32 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-03 22:01:07 UTC; unix"
       }
     },
     "evaluate": {
@@ -3960,13 +3960,13 @@
       "checksum": "95a456e3a17c263cd49c26e80b46bf73"
     },
     "app.R": {
-      "checksum": "d26d2298f3c58d94f37a0e4b18a11bf0"
+      "checksum": "c8e1c8bf32008a8a620a60be3fae0272"
     },
     "combinedclean.csv": {
       "checksum": "c31a21ae2f0e5f0c70b0479fc821b966"
     },
     "data_dictionary.csv": {
-      "checksum": "85d68285c3b45bb3e9e0aaf2a9e6ed3c"
+      "checksum": "76a47f554557455098cd896b6e16e7a6"
     },
     "district_towns.csv": {
       "checksum": "4d6e333b90f88ff9915711ff0d6aa962"
@@ -4009,6 +4009,12 @@
     },
     "k12jobanalysis.csv": {
       "checksum": "8f383d425c2506428654306f0aec631b"
+    },
+    "listing_durations_he.csv": {
+      "checksum": "3edf54ee909dbe02fc06cf9a6e7d508f"
+    },
+    "listing_durations_k12.csv": {
+      "checksum": "10911bf78b5da8dfe8c47e00de19fd13"
     },
     "llm_extract_shadow.csv": {
       "checksum": "7ac8d18893c37f3eea3493da5e36c2cc"
