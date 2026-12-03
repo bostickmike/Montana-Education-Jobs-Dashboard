@@ -676,7 +676,7 @@ test_that("Home job-type tables agree with the pipeline's per-run totals, and a 
                as.integer(k12_latest$n_not_marked[k12_latest$n_not_marked > 0]))
   he_latest <- env$he_jobtype_weekly_totals %>% dplyr::filter(Archive_Date == max(Archive_Date))
   expect_equal(sum(env$ccdata$.Not_Marked), sum(he_latest$n_not_marked))
-  expect_false(any(c(".Not_Marked", ".Job_Type") %in% names(env$combineddata %>% dplyr::select(-dplyr::any_of(env$HIDDEN_COLS)))))
+  expect_false(any(c(".Not_Marked", ".Job_Type") %in% names(env$combineddata %>% dplyr::select(-dplyr::any_of(get("HIDDEN_COLS", envir = env))))))
 
   shiny::testServer(env$server, {
     for (id in c("top_k12_job_types", "top_he_job_types", "top_k12_districts", "top_he_institutions")) {

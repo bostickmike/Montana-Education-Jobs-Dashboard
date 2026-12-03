@@ -2013,6 +2013,22 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] Pin edjobs 0.156.0 with app.R reading edjobs's shared constants (0.155.0) and `read_dashboard_tables()` (0.156.0)
+  (branch `app-read-dashboard-tables`; package review step 7, slices 1 + 2a). Since 0.130.0 the classifier moved
+  "Tenure Track Position in ..." titles to Instructor/Teacher/Faculty (0.151.0), and edjobs took the Paycom reader
+  (0.150.0): the four local copies in `direct_api_scrapers.R` are deleted (live FVCC fetch: the local and package
+  functions return the same 28 rows). Two tests read the moved constants with `env$NAME`, which no longer sees them;
+  they now use `get(NAME, envir = env)` (same fix in WY). Rehearsed 2026-12-03
+  (`claude-notes/logs/2026-12-03_rehearsal-mt-pin-0.156.0.log`): render, spells, sanity (K-12 1,325 -> 1,259 rows, HE
+  386 -> 393), schema, drift, pay coverage and manifest passed; rebuild parity 8/11 identical, 3 differ only by the
+  tenure-track rows (`facultydata.csv` +29, `allsum_he.csv`, `he_jobtype_weekly_totals.csv`); the test steps failed
+  only on the two `env$` tests and the Paycom copies, fixed after the copy was taken. Full suite on the rehearsed data
+  with the fixes: 3,669 passed, 0 failed (`claude-notes/logs/2026-12-03_rehearsal-mt-pin-0.156.0_final-suite.log`).
+  12 Finalsite boards and Whitewater returned HTTP 403 to the Mac; the CI runs read all 12 through 12-01.
+  Committed data reclassified to 0.156.0 (`scripts/reclassify_committed_data.R --skip-guard --edjobs <v0.156.0
+  checkout>`; the guard can't pass across a classifier change): 29 tenure-track postings enter `facultydata.csv`
+  (3,642 -> 3,671), with `allsum_he.csv`, `allnow_he.csv`, `he_jobtype_weekly_totals.csv` and the HE spells; K-12
+  files unchanged. Full suite on the repo afterwards: 3,674 passed, 0 failed.
 - [x] Pin edjobs 0.130.0 (branch `edjobs-0.130.0`; `bostickmike/edjobs#133`, `#134`, `#135`, `#136`, `v0.130.0`):
   0.127.0's drift and pay-coverage checks read the archive through `counted_archive_rows()` (Poplar's stale ads no
   longer flag a pay drop); 0.128.0-0.129.0 are Utah/new-state changes that leave MT alone (`refresh_data_coverage(key=)`
