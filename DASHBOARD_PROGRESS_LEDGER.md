@@ -2025,6 +2025,10 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   only on the two `env$` tests and the Paycom copies, fixed after the copy was taken. Full suite on the rehearsed data
   with the fixes: 3,669 passed, 0 failed (`claude-notes/logs/2026-12-03_rehearsal-mt-pin-0.156.0_final-suite.log`).
   12 Finalsite boards and Whitewater returned HTTP 403 to the Mac; the CI runs read all 12 through 12-01.
+  Committed data reclassified to 0.156.0 (`scripts/reclassify_committed_data.R --skip-guard --edjobs <v0.156.0
+  checkout>`; the guard can't pass across a classifier change): 29 tenure-track postings enter `facultydata.csv`
+  (3,642 -> 3,671), with `allsum_he.csv`, `allnow_he.csv`, `he_jobtype_weekly_totals.csv` and the HE spells; K-12
+  files unchanged. Full suite on the repo afterwards: 3,674 passed, 0 failed.
 - [x] Pin edjobs 0.130.0 (branch `edjobs-0.130.0`; `bostickmike/edjobs#133`, `#134`, `#135`, `#136`, `v0.130.0`):
   0.127.0's drift and pay-coverage checks read the archive through `counted_archive_rows()` (Poplar's stale ads no
   longer flag a pay drop); 0.128.0-0.129.0 are Utah/new-state changes that leave MT alone (`refresh_data_coverage(key=)`
