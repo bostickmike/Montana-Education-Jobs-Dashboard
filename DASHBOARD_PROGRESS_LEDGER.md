@@ -2013,12 +2013,23 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
-- [ ] Finalsite boards behind a Cloudflare challenge (12-03 run 47152403581): all 12 `Finalsite` districts and
+- [x] Finalsite boards behind a Cloudflare challenge (12-03 run 47152403581): all 12 `Finalsite` districts and
   Whitewater (`WhitewaterHeuristic`) got HTTP 403 (`server: cloudflare`, `cf-mitigated: challenge`; same from a home
   connection, so not a runner block; no edjobs request change between the 12-01 and 12-03 pins touches it). First 403
   for any of them in `coverage_calendar.csv`. Not worked around. Spells safe: the 51 last seen 12-01 end "censored:
-  source error". Cost: 54 direct postings on 12-01, 4 also on OPI. Waiting on the 12-07 run; if still 403, Mike's
-  call between `OPIOnly` and retiring (`claude-notes/2026-12-03_mt-run-finalsite-cloudflare.md`).
+  source error". Cost: 54 direct postings on 12-01, 4 also on OPI
+  (`claude-notes/2026-12-03_mt-run-finalsite-cloudflare.md`). **Mike's call 2026-12-03: keep them in the registry,
+  tried every update, and say so** (not OPIOnly, not taken out like Arrowhead). Pin edjobs 0.160.0
+  (`bostickmike/edjobs#162`): `refresh_data_coverage()` gives a board whose latest attempt that day got HTTP 403 in
+  `scrape_log.csv` the tier `BLOCKED_COVERAGE` ("Board blocked automated requests in the latest update", badged in
+  map popups and the Districts table) in place of "Partial"; the Home coverage card names them with
+  `blocked_boards_note()` ("only postings on OPI's statewide board are counted for these districts"); the map's badge
+  note and the Districts tab's Posting Data note say what the badge means. When a board answers again its tier goes
+  back on its own. Replay of the coverage step on the committed `salarymap2.csv` with the 12-03 run's real scrape log
+  (artifact `scrape-log-47152403581`; `claude-notes/2026-12-03_blocked-boards/replay_tiers.log`): exactly those 13
+  rows change tier (Partial -> blocked), every other column identical; the app copy shows the note
+  (`home_coverage_card.png`). Suite with v0.160.0 and `NOT_CRAN=true` (app boot smoke included): 3,677 passed, 0
+  failed.
 - [x] Sheridan Public Schools: the district rebuilt its site and `district/employment` went 404 on 2026-12-03; the
   openings are now on `employment.php`. Registry row -> `TextBoard` with the new link and a rule in
   `text_board_rules.csv` (section "Current openings", headings left out, pay read from the " · $" part); new real
