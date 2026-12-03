@@ -13,3 +13,4 @@
 "Terry Public Schools","^We are taking applications for the following positions","^A complete Application shall consist","","","^No open positions","","",""
 "Terry Public Schools","^CERTIFIED Employment Application$","^CLASSIFIED EMPLOYMENT INFORMATION","","","^No open positions","","",""
 "Terry Public Schools","^We are taking applications on an ongoing basis","^Applications materials may be submitted","","","^The following positions are currently available|^No open positions","","",""
+"Sheridan Public Schools","^Current openings$","^(Sheridan School District operates|Applications & job descriptions$)","","","^Openings listed by|^[^·]*\b(positions|coaching|openings)$"," · \$.*$","\$",""

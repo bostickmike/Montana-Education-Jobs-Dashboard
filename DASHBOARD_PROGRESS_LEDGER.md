@@ -2013,6 +2013,19 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [ ] Finalsite boards behind a Cloudflare challenge (12-03 run 47152403581): all 12 `Finalsite` districts and
+  Whitewater (`WhitewaterHeuristic`) got HTTP 403 (`server: cloudflare`, `cf-mitigated: challenge`; same from a home
+  connection, so not a runner block; no edjobs request change between the 12-01 and 12-03 pins touches it). First 403
+  for any of them in `coverage_calendar.csv`. Not worked around. Spells safe: the 51 last seen 12-01 end "censored:
+  source error". Cost: 54 direct postings on 12-01, 4 also on OPI. Waiting on the 12-07 run; if still 403, Mike's
+  call between `OPIOnly` and retiring (`claude-notes/2026-12-03_mt-run-finalsite-cloudflare.md`).
+- [x] Sheridan Public Schools: the district rebuilt its site and `district/employment` went 404 on 2026-12-03; the
+  openings are now on `employment.php`. Registry row -> `TextBoard` with the new link and a rule in
+  `text_board_rules.csv` (section "Current openings", headings left out, pay read from the " · $" part); new real
+  fixture `sheridan_employment_2026-12-03.html` with its test; the GoogleSites test block and its 10-21 fixture
+  removed. Label unchanged. Live: the same 4 openings and pay as 12-01 (subs $120/day, drivers $18.10/hour). Coaching
+  titles read "Varsity Boys' Basketball · Head and Assistant Coach" (was "-Head ..."), so new IDs; the old spells
+  already end "censored: source error". Suite on edjobs 0.159.0: 3,629 passed, 0 failed, plus the app boot smoke with `NOT_CRAN=true`: 48 passed, 0 failed.
 - [x] Pin edjobs 0.159.0: app.R takes the page frame and header CSS/JS (`dashboard_page()`), the data-sources footer
   (`sources_footer()` with the PSS and DLI/OPI finance paragraphs), `county_choices()` and the map rows
   (`k12_map_rows()` with the DLI pay and OPI finance columns, `vacancy_rate_shared = FALSE`; `he_map_rows(data_coverage
