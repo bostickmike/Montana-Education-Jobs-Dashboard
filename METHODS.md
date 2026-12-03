@@ -153,7 +153,9 @@ and their HE counterparts), not yet on the dashboard:
   otherwise the first update that found it. A posting already listed the first time the dashboard read its board has
   an unknown start (*left-censored*).
 - **End:** a posting counts as ended only when its board was read successfully in the next update and it was gone. If
-  the board failed or moved, the end is unknown (*censored*).
+  the board failed or moved, the end is unknown (*censored*). From December 2026, on boards the daily presence check
+  reads (AppliTrack, SchoolSpring, Red Rover, Tyler Portico), the end is dated to the day: between the last day the
+  daily check saw the posting and the next day it read the board (`End_Precision`).
 - **Left out of the medians, but kept in the files:** standing ads and pools ("Substitute Teachers", always
   hiring), boards that stopped changing (frozen), same-title postings that can't be told apart, unknown starts, and
   OPI postings.
