@@ -26,9 +26,12 @@ DATA_LOAD_ISSUES <- character(0)
 # validate_and_pad_schema() (edjobs) reports a file's missing columns through this.
 note_load_issue <- function(msg) DATA_LOAD_ISSUES <<- c(DATA_LOAD_ISSUES, msg)
 
+# The tables every state reads the same way (edjobs read_dashboard_tables(), 0.156.0): first_seen_table,
+# qcew_school_pay, the weekly and job-type totals, data_dictionary, he_job_duration_spells, henowsum_he,
+# he_history, k12_recent / he_recent, he_new_this_week, he_faculty_current_counts and source_dates.
+list2env(read_dashboard_tables(on_missing = note_load_issue), environment())
 
-first_seen_table <- tryCatch(read.csv("posting_first_seen.csv", colClasses = "character", fileEncoding = "UTF-8"),
-                             error = function(e) NULL, warning = function(w) NULL)
+
 POSTED_LISTED_NOTE <- paste0(
   "Posted / listed is the date the posting gives. Where the job board gives none, it shows the first week this ",
   "dashboard found the posting (\"First seen\"), or \"On the board since at least\" when the posting was already up ",
@@ -142,21 +145,6 @@ combineddata <- combineddata %>%
          `Posted / listed` = date_posted, Link = url,
          Source = Posting_Source, `Identity method` = Posting_Identity_Method)
 
-# salarymap2.csv covers only this project's directly-scraped districts
-# (k12_district_registry.csv), not Montana's full ~398-district universe --
-# combineddata above has many more distinct District values (every district
-# the OPI statewide fallback feed surfaces), but only the registry's districts
-# have a Latitude/Longitude to put on the map. See METHODS.md, "OPI postings:
-# when they count".
-# BLS QCEW average pay of public school employees by county, all roles (the
-# pipeline's qcew_county_school_pay.csv); county context in the map popup.
-# Optional: counties BLS withholds, or a missing file, show nothing.
-qcew_school_pay <- if (file.exists("qcew_county_school_pay.csv")) {
-  read.csv("qcew_county_school_pay.csv", stringsAsFactors = FALSE, colClasses = c(Year = "character"))
-} else {
-  data.frame(County = character(0), Avg_Annual_Pay = numeric(0), Year = character(0))
-}
-
 mapdata2_k12 <- read.csv("salarymap2.csv", fileEncoding = "UTF-8")
 # Optional columns (absent before the first run that writes them, 2026-11-09):
 # padded here rather than in validate_and_pad_schema(), which would flag their
@@ -254,42 +242,11 @@ k12_district_weekly_totals <- read.csv("k12_district_weekly_totals.csv", fileEnc
   group_by(District, Archive_Date) %>%
   summarise(n = sum(n), n_not_marked = sum(n_not_marked), .groups = "drop") %>%
   latest_snapshot_per_week()
-he_institution_weekly_totals <- read.csv("he_institution_weekly_totals.csv", fileEncoding = "UTF-8") %>%
-  validate_and_pad_schema(c("Institution", "Archive_Date", "n", "n_not_marked"), "he_institution_weekly_totals.csv", on_missing = note_load_issue) %>%
-  mutate(Archive_Date = as.Date(Archive_Date)) %>%
-  latest_snapshot_per_week()
-# Per-run totals by job type (edjobs jobtype_run_totals()), for the Home page's job-type sparklines.
-read_jobtype_totals <- function(f) {
-  read.csv(f, fileEncoding = "UTF-8", stringsAsFactors = FALSE) %>%
-    validate_and_pad_schema(c("Job_Type", "Archive_Date", "n", "n_not_marked"), f, on_missing = note_load_issue) %>%
-    mutate(Archive_Date = as.Date(Archive_Date)) %>%
-    latest_snapshot_per_week()
-}
-k12_jobtype_weekly_totals <- read_jobtype_totals("k12_jobtype_weekly_totals.csv")
-he_jobtype_weekly_totals <- read_jobtype_totals("he_jobtype_weekly_totals.csv")
-# Columns the app uses but never shows or exports.
-HIDDEN_COLS <- c(".Pay_Value", ".Pay_Unit", ".Map_Name", ".Job_Type", ".Not_Marked")
-# The Jobs tables' "Showing:" line when a Home click carried the switch with it.
-NOT_MARKED_SHOWING <- "excluding substitutes, coaching and postings marked part-time, student or temporary"
-NOT_MARKED_SHOWING_HE <- "excluding adjunct, part-time, student and temporary postings"
-
-data_dictionary <- if (file.exists("data_dictionary.csv")) {
-  read.csv("data_dictionary.csv", stringsAsFactors = FALSE)
-} else {
-  data.frame(Dataset = character(0), File_Name = character(0), Column_Name = character(0),
-             Data_Type = character(0), Primary_Authority = character(0), Definition = character(0))
-}
 
 
 job_duration_spells <- if (file.exists("job_duration_spells.csv")) {
   relabel_spell_status(read.csv("job_duration_spells.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)) %>%
     mutate(District = relabel_employer(District))
-} else {
-  data.frame()
-}
-
-he_job_duration_spells <- if (file.exists("he_job_duration_spells.csv")) {
-  relabel_spell_status(read.csv("he_job_duration_spells.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE))
 } else {
   data.frame()
 }
@@ -434,41 +391,15 @@ he_dates <- sort(unique(hesum_he$Archive_Date))
 WINDOW_WEEKS <- 52
 hesum_he$Category <- as.factor(hesum_he$Category)
 
-henowsum_he <- read.csv("allnow_he.csv") %>%
-  validate_and_pad_schema(c("Category", "Job_Type", "Sum", "Institution"), "allnow_he.csv", on_missing = note_load_issue) %>%
-  filter(Category != "Uncategorized")
-
 last_refreshed_date <- format(max(k12sum$Archive_Date, hesum_he$Archive_Date, na.rm = TRUE), "%B %d, %Y")
 
 k12_timeline_value <- bounded_timeline_value(k12sum$Archive_Date)
 he_timeline_value <- bounded_timeline_value(hesum_he$Archive_Date, days = WINDOW_WEEKS * 7)
 
 #--------------------------------------------------
-# Category collapse maps -- keyed on classify_k12_broad_category()/
-# classify_he_faculty_category()'s own output values, the SAME
-# state-agnostic classification functions Wyoming's pipeline uses (ported
-# unchanged into k12_he_classification.R), so these groupings (and the
-# color palettes below) carry over directly rather than needing Montana-
-# specific re-derivation.
+# Collapsed categories: edjobs k12_collapse_map / he_collapse_map (0.155.0), keyed on the
+# classifier's own category values.
 #--------------------------------------------------
-k12_collapse_map <- c(
-  "Elementary" = "Elementary & Early Childhood",
-  "Early Childhood" = "Elementary & Early Childhood",
-  "SpEd - General" = "Special Education",
-  "SpEd - Resource/LS" = "Special Education",
-  "Math" = "Core Academic",
-  "Science" = "Core Academic",
-  "Engl. LA" = "Core Academic",
-  "Soc. St." = "Core Academic",
-  "Language" = "Core Academic",
-  "CTE - Trades/Ag" = "CTE",
-  "CTE - Biz/Family" = "CTE",
-  "Music" = "Arts & Enrichment",
-  "Art" = "Arts & Enrichment",
-  "Physical Education" = "Arts & Enrichment",
-  "Library Media" = "Arts & Enrichment",
-  "Gifted and Talented" = "Arts & Enrichment"
-)
 
 k12sum_agg <- k12sum %>%
   mutate(Broad_Category = dplyr::recode(Broad_Category, !!!k12_collapse_map)) %>%
@@ -479,27 +410,6 @@ k12nowsum_agg <- k12nowsum %>%
   mutate(Broad_Category = dplyr::recode(Broad_Category, !!!k12_collapse_map)) %>%
   group_by(Broad_Category, District) %>%
   summarize(Sum = sum(Sum), .groups = "drop")
-
-he_collapse_map <- c(
-  "CTE - Trades & Engineering" = "CTE / Career-Technical",
-  "CTE - Health Sciences" = "CTE / Career-Technical",
-  "CTE - Business & Computing" = "CTE / Career-Technical",
-  "Culinary/Hospitality" = "CTE / Career-Technical",
-  "Science" = "STEM",
-  "Math" = "STEM",
-  "Humanities" = "Humanities & Social Sciences",
-  "Social Science" = "Humanities & Social Sciences",
-  "History" = "Humanities & Social Sciences",
-  "Language" = "Humanities & Social Sciences",
-  "Criminal Justice" = "Humanities & Social Sciences",
-  "Legal" = "Humanities & Social Sciences",
-  "Human Services" = "Humanities & Social Sciences",
-  "Education" = "Humanities & Social Sciences",
-  "The Arts" = "Arts & Physical Education",
-  "Physical Education" = "Arts & Physical Education",
-  "Extension/Outreach" = "Extension/Outreach & Library",
-  "Library" = "Extension/Outreach & Library"
-)
 
 hesum_he_agg <- hesum_he %>%
   mutate(Category = dplyr::recode(as.character(Category), !!!he_collapse_map)) %>%
@@ -512,36 +422,8 @@ henowsum_he_agg <- henowsum_he %>%
   summarize(Sum = sum(Sum), .groups = "drop")
 
 #--------------------------------------------------
-# Category colors -- ported verbatim (see collapse-map note above for why
-# these apply directly to Montana's data too).
+# HE job-type colors (the category palettes are edjobs exports, 0.155.0).
 #--------------------------------------------------
-EXT_HUES <- c("#8B5E34", "#5C7A99", "#7A7A3D", "#767671", "#2E8B87",
-              "#C77DA8", "#B8860B", "#6B5B95", "#4A6670", "#D97757")
-BASE8 <- c("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#e34948")
-
-K12_CATEGORY_COLORS_AGG <- setNames(BASE8[1:5], c(
-  "Special Education", "Core Academic", "Elementary & Early Childhood",
-  "Arts & Enrichment", "CTE"
-))
-
-K12_CATEGORY_COLORS_DETAIL <- setNames(c(BASE8, EXT_HUES[1:8]), c(
-  "Elementary", "SpEd - General", "SpEd - Resource/LS", "Music", "Math",
-  "Engl. LA", "Science", "CTE - Trades/Ag", "Language", "CTE - Biz/Family",
-  "Soc. St.", "Physical Education", "Early Childhood", "Art", "Library Media",
-  "Gifted and Talented"
-))
-
-HE_CATEGORY_COLORS_AGG <- setNames(BASE8[1:5], c(
-  "CTE / Career-Technical", "Humanities & Social Sciences", "STEM",
-  "Arts & Physical Education", "Extension/Outreach & Library"
-))
-
-HE_CATEGORY_COLORS_DETAIL <- setNames(c(BASE8, EXT_HUES), c(
-  "CTE - Trades & Engineering", "Science", "CTE - Health Sciences", "CTE - Business & Computing",
-  "The Arts", "Humanities", "Social Science", "Extension/Outreach", "Math",
-  "History", "Education", "Culinary/Hospitality", "Physical Education",
-  "Library", "Language", "Criminal Justice", "Legal", "Human Services"
-))
 
 HE_JOB_TYPE_COLORS <- c(
   "Faculty/instructor (non-adjunct)" = "#2a78d6",
@@ -560,29 +442,7 @@ k12_history <- read.csv("k12jobanalysis.csv", fileEncoding = "UTF-8") %>%
 
 k12_new_this_week <- find_k12_new_postings(k12_history)
 
-he_history <- read.csv("facultydata.csv", fileEncoding = "UTF-8") %>%
-  validate_and_pad_schema(c("Title", "Location", "Institution", "Link", "Archive_Date", "Job_Type", "Category"), "facultydata.csv", on_missing = note_load_issue) %>%
-  mutate(Archive_Date = as.Date(Archive_Date)) %>%
-  latest_snapshot_per_week() %>%
-  filter(Job_Type %in% c("Instructor/Teacher/Faculty", "Adjunct/Part-Time Faculty")) %>%
-  mutate(Appointment = dplyr::recode(
-    Job_Type,
-    "Instructor/Teacher/Faculty" = "Faculty/instructor (non-adjunct)",
-    "Adjunct/Part-Time Faculty" = "Adjunct/part-time faculty"
-  ))
-
-# "New this week" over every role (edjobs 0.107.0; full review 2026-11-27, Mike's call): the pipeline keeps the last
-# two weeks' postings of every role in k12_recent_postings.csv / he_recent_postings.csv. The teaching and faculty
-# histories above are the fallback until a file holds two weeks. Rules: edjobs find_k12_new_postings() (rule A,
-# 2026-11-21) and find_he_new_postings() (title, location, institution).
-read_recent_postings <- function(f) {
-  d <- tryCatch(read.csv(f, colClasses = "character", fileEncoding = "UTF-8"), error = function(e) NULL)
-  if (!is.null(d) && length(unique(d$Archive_Date)) >= 2) d else NULL
-}
-k12_recent <- read_recent_postings("k12_recent_postings.csv")
 if (!is.null(k12_recent)) k12_new_this_week <- find_k12_new_postings(k12_recent %>% mutate(District = relabel_employer(District)))
-he_recent <- read_recent_postings("he_recent_postings.csv")
-he_new_this_week <- find_he_new_postings(if (is.null(he_recent)) he_history else he_recent)
 
 #--------------------------------------------------
 # Combined map dataset -- one row per K-12 district or HE institution
@@ -699,18 +559,6 @@ he_weekly_new <- he_new_this_week %>%
             by = c("Institution", "Title", "Location")) %>%
   count(Institution = coalesce(.Map_Name, Institution), name = "WeeklyNew")
 
-# Scoped to full-time faculty only, matching Faculty_Count's own scope --
-# IPEDS's salaries-instructional-staff survey (the source of Faculty_Count)
-# only covers full-time instructional staff, so mixing Adjunct/Part-Time
-# postings into this numerator would overstate the rate by comparing "all
-# open faculty postings" against a full-time-only denominator. he_history
-# itself now includes both Job_Types (added for the FT/PT appointment
-# toggles elsewhere), so this consumer filters back down explicitly rather
-# than assuming the shared object's scope.
-he_faculty_current_counts <- he_history %>%
-  filter(Archive_Date == max(Archive_Date), Job_Type == "Instructor/Teacher/Faculty") %>%
-  count(Institution, name = "FacultyCurrentCount")
-
 map_he <- mapdata2_he %>%
   left_join(he_current_counts, by = c("Name" = "Institution")) %>%
   left_join(he_sample_titles, by = c("Name" = "Institution")) %>%
@@ -813,20 +661,6 @@ app_theme <- bs_theme(
   "font-size-base" = "0.925rem"
 )
 
-
-# Sources and required notices, shown at the foot of every page. The Census
-# Data API terms require their notice "prominently within the application"
-# (census.gov/data/developers/about/terms-of-service.html, revised
-# 2026-04-14); the BLS API terms require theirs ("Users must clearly state",
-# bls.gov/developers/termsOfService.htm, modified 2023-08-30); Urban's
-# Education Data Portal data are under ODC-By, cited in its short form for
-# visualizations (educationdata.urban.org/documentation/). Audit:
-# claude-notes/2026-11-15_citations-audit.md.
-# When each outside source was last retrieved (source_retrieved_dates.csv, written by the pipeline only when a fetch
-# succeeds and its data is kept; hand-kept files carry the date they were added). BLS asks for the access date
-# (Mike, 2026-11-16: give one for every source). Missing file or source: the line shows no date.
-source_dates <- tryCatch(read.csv("source_retrieved_dates.csv", stringsAsFactors = FALSE, colClasses = "character"),
-                         error = function(e) data.frame(Source = character(0), Retrieved = character(0)))
 
 data_sources_footer <- tags$footer(
   class = "data-sources-footer",
