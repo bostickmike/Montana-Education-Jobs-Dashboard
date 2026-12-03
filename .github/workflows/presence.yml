@@ -8,8 +8,12 @@ name: Daily presence check
 # edjobs (.github/workflows/presence.yml, edjobs::refresh_presence()).
 on:
   schedule:
-    # 13:17 UTC = 6:17 MST; GitHub often starts hours late, still the same
-    # Mountain-time day.
+    # Two triggers a day; whichever starts first in a Mountain-time day does
+    # the check, and refresh_presence() makes the other a no-op. GitHub starts
+    # scheduled runs late (up to ~22 h by 2026-12-02) and drops some under
+    # load: no run fell on Mountain day 12-01. 07:17 UTC = 00:17 MST, the
+    # hour the weekly runs use; 13:17 UTC = 06:17 MST.
+    - cron: '17 7 * * *'
     - cron: '17 13 * * *'
   workflow_dispatch:
     inputs:

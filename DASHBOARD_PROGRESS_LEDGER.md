@@ -840,6 +840,14 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     read only for a posting not seen before (first day ~350 pages, ~340 s; later days a handful). Workflow pins
     v0.15.0 and sources `state_config.R direct_api_scrapers.R presence_feeds.R`. Tested on GitHub from a throwaway
     branch (run 43538158652): 43 boards, all ok; OPI 354 postings, all keyed. Not pipeline code: suite only.
+  * [x] Daily presence check: a second daily trigger (2026-12-03; same change in WY; Mike: "ok sounds good").
+    `presence.yml` now has `17 7 * * *` (00:17 MST) as well as `17 13 * * *`. GitHub started the scheduled runs up to
+    ~22 h late by 12-02, and no run fell on Mountain day 12-01 (every posting last seen 11-30 got a two-day ending
+    window). The delay is GitHub's scheduler, not the account's runners: each run's `run_started_at` equals its
+    `created_at`. Whichever trigger starts first in a Mountain day does the check; `refresh_presence()` makes the
+    other a no-op ("already checked"; its commit step exits on "Nothing to commit"), and the `presence-<repo>`
+    concurrency group runs them one after the other. Audit rerun on 11-14..12-03:
+    `claude-notes/2026-12-03_presence-audit-rerun.md`.
   * [x] Drift check: the LLM reading counts only titles the scraper missed (2026-11-13; edjobs 0.16.0, same change in
     WY; Mike: "I do like the change"). `corroborate_drift.R` passes this run's titles for each flagged source to
     `combine_verdict_with_llm(current_titles =)`. WY's Sublette 1 had been filed as likely_broken on 11-11 and 11-13
