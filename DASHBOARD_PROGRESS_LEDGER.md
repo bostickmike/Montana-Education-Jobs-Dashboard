@@ -2013,6 +2013,15 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] Pin edjobs 0.159.0: app.R takes the page frame and header CSS/JS (`dashboard_page()`), the data-sources footer
+  (`sources_footer()` with the PSS and DLI/OPI finance paragraphs), `county_choices()` and the map rows
+  (`k12_map_rows()` with the DLI pay and OPI finance columns, `vacancy_rate_shared = FALSE`; `he_map_rows(data_coverage
+  = NA)`) from edjobs (`bostickmike/edjobs#161`; app data-loading move, slice 4); app.R drops 214 lines. The server's
+  reactive copies stay: `test-app-reactives.R` reads them. Replay on committed data, old and new app.R in separate
+  processes: every server-data object identical (`combined_map_data` with its columns in the old order); the page,
+  CSS head included, identical (Shiny's random ids aside); shinytest2 parity on every tab: 0 of 34 outputs differ.
+  Pinned after the 12-03 run (47152403581, dispatched by hand, passed on 0.158.0); suite with v0.159.0 on that run's
+  data: 3,673 passed, 0 failed.
 - [x] Pin edjobs 0.158.0: app.R takes the derived frames (0.157.0, `bostickmike/edjobs#159`) and the state-setting
   frames (0.158.0, `#160`: `he_jobs_table()`, `k12_history_tables(relabel = relabel_employer)`,
   `he_campus_map_rows(data_coverage = NA, vacancy_rate_shared = FALSE)`) from edjobs (branch `app-state-frames`; app

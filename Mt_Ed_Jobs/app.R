@@ -418,89 +418,22 @@ DISTRICT_SPEC <- district_spec(
 )
 
 
-map_k12 <- mapdata2_k12 %>%
-  left_join(k12_current_counts, by = c("Name" = "District")) %>%
-  left_join(k12_sample_titles, by = c("Name" = "District")) %>%
-  left_join(k12_weekly_new, by = c("Name" = "District")) %>%
-  left_join(k12_teacher_current_counts, by = c("Name" = "District")) %>%
-  mutate(
-    CurrentCount = coalesce(CurrentCount, 0L),
-    WeeklyNew = coalesce(WeeklyNew, 0L),
-    SampleTitles = coalesce(SampleTitles, ""),
-    Type = "K-12 District",
-    FRL_Year = as.character(FRL_Year),  # read back as a number; HE rows carry text NA
-    TeacherCurrentCount = coalesce(TeacherCurrentCount, 0L),
-    Vacancy_Rate = ifelse(!is.na(Teachers_Total_FTE) & Teachers_Total_FTE >= VACANCY_RATE_MIN_FTE,
-                           TeacherCurrentCount / Teachers_Total_FTE, NA_real_),
-    Vacancy_Numerator = TeacherCurrentCount, Vacancy_Denominator = Teachers_Total_FTE,
-    Faculty_Avg_Salary = NA_real_, Faculty_Avg_Salary_Professor = NA_real_, Faculty_Count = NA_real_,
-    Faculty_Avg_Salary_Y1Ago = NA_real_, Faculty_Avg_Salary_Y2Ago = NA_real_,
-    Students_Per_Teacher = ifelse(!is.na(Teachers_Total_FTE) & Teachers_Total_FTE > 0,
-                                   Enrollment / Teachers_Total_FTE, NA_real_),
-    Enrollment_Change_Pct = NA_real_,
-    Pell_Recipient_Share = NA_real_, Pell_Year = NA_character_
-  ) %>%
-  select(Name, Longitude, Latitude, Type, CurrentCount, WeeklyNew, SampleTitles,
-         Link = Job_Link, Teacher_Count, Teacher_Salary_10th_Pctile, Teacher_Avg_Salary,
-         Teacher_Salary_90th_Pctile, Salary_Year,
-         Faculty_Avg_Salary, Faculty_Avg_Salary_Professor, Faculty_Count,
-         Faculty_Avg_Salary_Y1Ago, Faculty_Avg_Salary_Y2Ago,
-         Vacancy_Rate, Vacancy_Numerator, Vacancy_Denominator, Salary_Source, County,
-         Enrollment, Students_Per_Teacher, Enrollment_Change_Pct, Pell_Recipient_Share, Pell_Year,
-         Median_Household_Income, Median_Gross_Rent, Mining_Employment_Share, Population_Change_Pct, ACS_Year,
-         Median_Household_Income_MOE, Median_Gross_Rent_MOE, Mining_Employment_Share_MOE,
-         Child_Poverty_Rate, Child_Poverty_Low, Child_Poverty_High, SAIPE_Year, Child_Poverty_Basis, Free_Reduced_Lunch_Share, FRL_Year, Total_General_Fund_Expenditure, Finance_FY, Finance_Source,
-         Data_Coverage)
+# Map rows (edjobs k12_map_rows() / he_map_rows(), slice 4): Montana's own columns are its DLI teacher pay and OPI
+# finance; its map has no Vacancy_Rate_Shared.
+map_k12 <- k12_map_rows(mapdata2_k12, k12_current_counts, k12_sample_titles, k12_weekly_new, k12_teacher_current_counts,
+                        columns = c("Teacher_Count", "Teacher_Salary_10th_Pctile", "Teacher_Avg_Salary",
+                                    "Teacher_Salary_90th_Pctile", "Total_General_Fund_Expenditure", "Finance_FY",
+                                    "Finance_Source"),
+                        vacancy_rate_shared = FALSE)
 
 # Current counts, sample titles and new-this-week counts per map dot; new-this-week postings are counted on the dot
 # their current posting is on.
 list2env(he_map_counts(ccdata, he_new_this_week), environment())  # he_current_counts, _sample_titles, _weekly_new
 
-map_he <- mapdata2_he %>%
-  left_join(he_current_counts, by = c("Name" = "Institution")) %>%
-  left_join(he_sample_titles, by = c("Name" = "Institution")) %>%
-  left_join(he_weekly_new, by = c("Name" = "Institution")) %>%
-  left_join(he_faculty_current_counts, by = c("Name" = "Institution")) %>%
-  mutate(
-    CurrentCount = coalesce(CurrentCount, 0L),
-    WeeklyNew = coalesce(WeeklyNew, 0L),
-    SampleTitles = coalesce(SampleTitles, ""),
-    Type = "Higher Ed Institution",
-    FacultyCurrentCount = coalesce(FacultyCurrentCount, 0L),
-    Vacancy_Numerator = FacultyCurrentCount,
-    Vacancy_Rate = ifelse(!is.na(Faculty_Count) & Faculty_Count >= VACANCY_RATE_MIN_FTE,
-                           Vacancy_Numerator / Faculty_Count, NA_real_),
-    Vacancy_Denominator = Faculty_Count,
-    Teacher_Count = NA_real_, Teacher_Salary_10th_Pctile = NA_real_,
-    Teacher_Avg_Salary = NA_real_, Teacher_Salary_90th_Pctile = NA_real_,
-    Students_Per_Teacher = ifelse(!is.na(Faculty_Count) & Faculty_Count > 0,
-                                   Enrollment / Faculty_Count, NA_real_),
-    Child_Poverty_Rate = NA_real_, Child_Poverty_Low = NA_real_, Child_Poverty_High = NA_real_, SAIPE_Year = NA_integer_,
-    Child_Poverty_Basis = NA_character_, Free_Reduced_Lunch_Share = NA_real_, FRL_Year = NA_character_,
-    Total_General_Fund_Expenditure = NA_real_, Finance_FY = NA_character_,
-    Finance_Source = NA_character_,
-    # Unlike Wyoming (where every HE institution is on a genuine structured
-    # platform, so it hardcodes Data_Coverage = "Full" for HE), Montana has
-    # real heuristic HE scrapers too (misc_college_scrapers.R -- Miles CC,
-    # Dawson CC, Carroll, Rocky Mountain, SKC, LBHC, FPCC, Aaniiih Nakoda
-    # College, Chief Dull Knife, plus Stone Child via Apptegy) -- hardcoding
-    # "Full" here would misrepresent about 10 of 23 institutions.
-    # Left NA rather than guessing a tier for HE that hasn't actually been
-    # designed yet; the map-popup badge below only renders for a real
-    # non-NA, non-"Full" value, so an NA institution just shows no badge
-    # (same as "nothing to say" everywhere else in this app), not a bug.
-    Data_Coverage = NA_character_
-  ) %>%
-  select(Name, Longitude, Latitude, Type, CurrentCount, WeeklyNew, SampleTitles,
-         Link, Teacher_Count, Teacher_Salary_10th_Pctile, Teacher_Avg_Salary,
-         Teacher_Salary_90th_Pctile, Salary_Year,
-         Faculty_Avg_Salary, Faculty_Avg_Salary_Professor, Faculty_Count,
-         Faculty_Avg_Salary_Y1Ago, Faculty_Avg_Salary_Y2Ago,
-         Vacancy_Rate, Vacancy_Numerator, Vacancy_Denominator, Salary_Source, County,
-         Enrollment, Students_Per_Teacher, Enrollment_Change_Pct, Pell_Recipient_Share, Pell_Year,
-         Median_Household_Income, Median_Gross_Rent, Mining_Employment_Share, Population_Change_Pct, ACS_Year,
-         Median_Household_Income_MOE, Median_Gross_Rent_MOE, Mining_Employment_Share_MOE,
-         Child_Poverty_Rate, Child_Poverty_Low, Child_Poverty_High, SAIPE_Year, Child_Poverty_Basis, Free_Reduced_Lunch_Share, FRL_Year, Total_General_Fund_Expenditure, Finance_FY, Finance_Source)
+# Data_Coverage NA, not "Full": some Montana colleges are read by page scrapers (misc_college_scrapers.R), and the
+# popup shows no badge for NA.
+map_he <- he_map_rows(mapdata2_he, he_current_counts, he_sample_titles, he_weekly_new, he_faculty_current_counts,
+                      vacancy_rate_shared = FALSE, data_coverage = NA_character_)
 
 # One dot per branch campus or site with current postings: its own count,
 # new-this-week and sample titles, its town's county context (the ACS figures
@@ -515,171 +448,24 @@ list2env(add_he_campus_dots(map_he, map_he_campus), environment())  # he_other_s
 
 list2env(map_scales(map_k12, map_he), environment())  # combined_map_data, vacancy_rate_domain, vacancy_rate_palette
 
-map_county_choices <- c("All Counties" = "all", setNames(
-  sort(unique(na.omit(combined_map_data$County))),
-  sub(", Montana$", "", sort(unique(na.omit(combined_map_data$County))))
-))
+map_county_choices <- county_choices(combined_map_data, "Montana")
 
 #--------------------------------------------------
 # UI (bslib / Bootstrap 5)
 #--------------------------------------------------
-# The navbar's id stays "sidebar_tabs" and each page's value is the old
-# shinydashboard tabName, so the map's "View N matching jobs" link
-# (nav_select) and the boot smoke test's set_inputs(sidebar_tabs = ...) keep
-# working unchanged.
-app_theme <- dashboard_theme()
-
-
-data_sources_footer <- tags$footer(
-  class = "data-sources-footer",
-  tags$p(tags$strong("Data sources."), "Job postings: each employer's own job board (every posting links to it) and the Office of Public Instruction's Montana job board."),
-  tags$p(
-    paste0("U.S. Census Bureau: American Community Survey 5-Year Estimates", footer_retrieved("Census ACS", source_dates),
-           "; Small Area Income and Poverty Estimates", footer_retrieved("Census SAIPE", source_dates),
-           "; Census Geocoder", footer_retrieved("Census Geocoder", source_dates), "."),
-    paste0("U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics", footer_retrieved("BLS OEWS", source_dates),
-           " and Quarterly Census of Employment and Wages", footer_retrieved("BLS QCEW", source_dates), "."),
-    HTML(paste0("NCES Common Core of Data", footer_retrieved("Urban CCD", source_dates), ", IPEDS", footer_retrieved("Urban IPEDS", source_dates),
-                " and Federal Student Aid Title IV data", footer_retrieved("Urban FSA", source_dates), ", via Education Data Portal, Urban Institute, ",
-                "under <a href=\"https://opendatacommons.org/licenses/by/1-0/\" target=\"_blank\" rel=\"noopener\">ODC Attribution License</a>."))
-  ),
+# Each page's value is the old shinydashboard tabName, so the map's "View N matching jobs" link (nav_select) and the
+# boot smoke test's set_inputs(sidebar_tabs = ...) keep working unchanged.
+data_sources_footer <- sources_footer(
+  "each employer's own job board (every posting links to it) and the Office of Public Instruction's Montana job board.",
+  source_dates,
   tags$p(paste0("NCES Private School Universe Survey, 2023-24", footer_retrieved("NCES PSS", source_dates), ".")),
   tags$p(paste0("Montana Department of Labor & Industry, Labor Market Information, teacher pay from OPI's GEMS data", footer_retrieved("MT DLI", source_dates),
-                "; Office of Public Instruction, school finance data files", footer_retrieved("OPI finance", source_dates), ".")),
-  tags$p(
-    "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.",
-    "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov."
-  ),
-  built_with_edjobs()
+                "; Office of Public Instruction, school finance data files", footer_retrieved("OPI finance", source_dates), "."))
 )
 
-ui <- page_navbar(
-  id = "sidebar_tabs",
-  title = tags$span(icon("graduation-cap"), " Montana Education Jobs"),
-  window_title = "Montana Education Jobs",
-  theme = app_theme,
-  fillable = FALSE,
-  footer = data_sources_footer,
-  navbar_options = navbar_options(theme = "dark", bg = "#1e293b"),
-  header = tags$head(
-    tags$style(HTML("
-    .bslib-page-navbar > .navbar .navbar-brand { font-weight: 600; font-size: 1.1rem; }
-    .navbar .dropdown-header { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-    h1.page-title { font-size: 1.6rem; font-weight: 600; margin: 4px 0 14px; }
-    h3.page-title { font-size: 1.3rem; font-weight: 600; margin: 4px 0 8px; }
-    .card { margin-bottom: 1rem; }
-    .data-sources-footer { border-top: 1px solid var(--bs-border-color); margin: 24px 0 0; padding: 12px 16px 16px; font-size: 0.78rem; color: var(--bs-secondary-color); }
-    .data-sources-footer p { margin: 0 0 4px; }
-    .bslib-value-box .value-box-title { font-size: 0.85rem; }
-    .bslib-value-box .value-box-showcase svg { max-width: 100%; height: auto; }
-    .download-tile { border: 1px solid var(--bs-border-color); border-radius: 8px; padding: 14px;
-                     height: 100%; display: flex; flex-direction: column; background: var(--bs-tertiary-bg); }
-    .download-tile h4 { font-size: 15px; font-weight: 600; margin-top: 0; }
-    .download-tile p { font-size: 12px; color: var(--bs-secondary-color); flex-grow: 1; }
-    .leaflet-tooltip {
-      max-width: min(800px, 92vw) !important;
-      min-width: min(320px, 85vw) !important;
-      white-space: normal !important;
-      background-color: rgba(255,255,255,0.95);
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid gray;
-      font-size: 14px;
-      display: inline-block;
-      box-sizing: border-box;
-    }
-    @media (max-width: 767px) {
-      .leaflet-container { height: 480px !important; }
-    }
-    /* Table toolbar styling */
-    .table-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      background: #f8fafc;
-      padding: 10px 14px;
-      border-radius: 6px;
-      border: 1px solid #e2e8f0;
-    }
-    .table-toolbar .form-group { margin-bottom: 0; }
-    /* Clean table styling so tables do not overfill space */
-    .trends-table-container {
-      width: 100%;
-      overflow-x: auto;
-      margin-top: 10px;
-    }
-    .trends-table-container table {
-      width: 100% !important;
-      max-width: 980px !important;
-      margin: 0 auto;
-      border-collapse: separate;
-      border-spacing: 0;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-      font-size: 13.5px;
-    }
-    .trends-table-container th {
-      background-color: #f8fafc !important;
-      color: #334155;
-      font-weight: 600;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 10px 14px !important;
-      border-bottom: 2px solid #e2e8f0 !important;
-    }
-    .trends-table-container td {
-      padding: 8px 14px !important;
-      border-bottom: 1px solid #f1f5f9;
-      color: #1e293b;
-      vertical-align: middle !important;
-    }
-    .trends-table-container tr:last-child td { border-bottom: none; }
-    .trends-table-container tr:hover td { background-color: #f8fafc; }
-    /* Light DT export buttons instead of BS5 btn-secondary blocks */
-    .dt-buttons .btn {
-      background: transparent !important; color: var(--bs-body-color) !important;
-      border: 1px solid var(--bs-border-color) !important;
-      padding: 0.2rem 0.75rem !important; font-size: 0.8rem !important;
-    }
-    .dt-buttons .btn:hover { background: var(--bs-tertiary-bg) !important; }
-    #map_filter_count .badge { white-space: normal; text-align: left; line-height: 1.4; }
-    .info-pop { font-size: 0.85rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
-    .info-popover { --bs-popover-max-width: 420px; font-size: 0.85rem; }
-    .help-popover .popover-body { max-height: 60vh; overflow-y: auto; }
-    .help-pop { color: var(--bs-secondary-color); font-size: 0.95rem; text-decoration: none; }
-    .help-pop:hover, .help-pop:focus { color: var(--bs-primary); }
-    .help-columns dt { font-weight: 600; margin-top: 4px; }
-    .help-columns dd { margin: 0 0 2px; }
-    .map-chips { margin-top: -8px; font-size: 12px; color: #64748b; line-height: 1.9; }
-    .map-chips a { margin-right: 8px; font-weight: 500; }
-    .bslib-sidebar-layout > .sidebar .form-group { margin-bottom: 0.75rem; }
-    .page-sidebar { border: none; --_sidebar-bg: transparent; }
-    /* On a phone the collapsed sidebar is just a chevron; name it. */
-    @media (max-width: 575.98px) {
-      .bslib-sidebar-layout.sidebar-collapsed > .collapse-toggle { width: auto; padding: 4px 10px; border: 1px solid var(--bs-border-color); border-radius: 6px; }
-      .bslib-sidebar-layout.sidebar-collapsed > .collapse-toggle::after { content: 'Filters'; margin-left: 6px; font-size: 0.9rem; }
-      /* Home job-type tables: drop Share on a phone so the 12-week sparkline fits without scrolling. */
-      #top_k12_job_types th:nth-child(3), #top_k12_job_types td:nth-child(3),
-      #top_he_job_types th:nth-child(3), #top_he_job_types td:nth-child(3) { display: none; }
-    }
-  ")),
-    # A DT table rendered while its page or tab was hidden measures its columns
-    # at zero width; re-measure whenever a page or tab is shown.
-    tags$script(HTML("
-    $(document).on('shown.bs.tab', function() {
-      if ($.fn.dataTable) $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
-      // On a phone, close the collapsed navbar menu once a page is picked.
-      var menu = document.querySelector('.navbar-collapse.show');
-      if (menu && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(menu).hide();
-    });
-  "))
-  ),
+# The page frame, header CSS/JS and navbar are edjobs's dashboard_page() (slice 4).
+ui <- dashboard_page(
+  "Montana", footer = data_sources_footer,
 
   # ------------------ Global Introduction ------------------
   # Home tab: edjobs's home_tab_panel() (step 7 slice 2b), with Montana's K-12 coverage card.
