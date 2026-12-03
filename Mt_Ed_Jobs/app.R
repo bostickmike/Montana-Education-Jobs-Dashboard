@@ -64,13 +64,6 @@ old_opi_note <- function(n) {
 }
 
 
-# Same for higher-ed staff postings: the institution's IPEDS average for the
-# posting's staff category ("IPEDS average for full-time management staff,
-# Montana State University").
-format_ipeds_estimate <- function(est_pay, est_unit, category, institution, has_posted_pay) {
-  format_pay_estimate(est_pay, est_unit, paste0("IPEDS average for full-time ", category, " staff, ", institution),
-                      has_posted_pay)
-}
 
 
 # Map pay bands. Each posting is compared in its own unit -- an hourly wage
@@ -235,21 +228,11 @@ combineddata <- combineddata %>%
 # sparkline trend next to each entity's raw count on the Top Hiring tables.
 # Twice-weekly runs (2026-11-17): every history file the charts read is rolled up to each ISO week's last run
 # (latest_snapshot_per_week()), so a chart has one point a week and "new this week" compares with a week ago.
-k12_district_weekly_totals <- read.csv("k12_district_weekly_totals.csv", fileEncoding = "UTF-8") %>%
-  validate_and_pad_schema(c("District", "Archive_Date", "n", "n_not_marked"), "k12_district_weekly_totals.csv", on_missing = note_load_issue) %>%
-  # An employer whose map row covers several posting names counts once.
-  mutate(Archive_Date = as.Date(Archive_Date), District = relabel_employer(District)) %>%
-  group_by(District, Archive_Date) %>%
-  summarise(n = sum(n), n_not_marked = sum(n_not_marked), .groups = "drop") %>%
-  latest_snapshot_per_week()
+# k12_district_weekly_totals, job_duration_spells, k12nowsum, k12_history and k12_teacher_current_counts: edjobs
+# k12_history_tables() (0.158.0); relabel_employer() merges the tribal schools' rows.
+list2env(k12_history_tables(on_missing = note_load_issue, relabel = relabel_employer), environment())
 
 
-job_duration_spells <- if (file.exists("job_duration_spells.csv")) {
-  relabel_spell_status(read.csv("job_duration_spells.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)) %>%
-    mutate(District = relabel_employer(District))
-} else {
-  data.frame()
-}
 
 
 k12sum <- read.csv("allsum.csv", fileEncoding = "UTF-8") %>%
@@ -277,52 +260,12 @@ k12sum <- k12sum %>%
   tidyr::complete(Broad_Category, Archive_Date, District, fill = list(sum = 0))
 
 
-k12nowsum <- read.csv("allnow.csv", fileEncoding = "UTF-8") %>%
-  validate_and_pad_schema(c("Broad_Category", "Sum", "District"), "allnow.csv", on_missing = note_load_issue) %>%
-  mutate(District = relabel_employer(District)) %>%
-  group_by(Broad_Category, District) %>%
-  summarise(Sum = sum(Sum), .groups = "drop") %>%
-  mutate(Broad_Category = dplyr::recode(Broad_Category,
-                                        "English Language Arts Secondary" = "Engl. LA",
-                                        "Secondary Social Studies" = "Soc. St.",
-                                        "Special Education - General" = "SpEd - General",
-                                        "Special Education - Resource/Life Skills" = "SpEd - Resource/LS",
-                                        "CTE - Trades, Ag & Technical" = "CTE - Trades/Ag",
-                                        "CTE - Business & Family Sciences" = "CTE - Biz/Family"),
-         District = str_squish(as.character(District))) %>%
-  filter(Broad_Category != "Other")
 
 #--------------------------------------------------
 # Load Higher Ed data
 #--------------------------------------------------
-ccdata <- read_xlsx("hedata.xlsx")
-# Optional posted-pay columns, padded the same way as combinedclean.csv's.
-for (col in c("Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text",
-              "Est_Pay", "Est_Pay_Unit", "Est_Occupation", "Est_Area", "Est_Year",
-              "Campus_Town", "Campus_County", "Campus_Latitude", "Campus_Longitude", "Place_Basis")) {
-  if (!col %in% names(ccdata)) ccdata[[col]] <- NA
-}
-# Typed, so a file written before the placement columns existed still joins.
-for (col in c("Campus_Town", "Campus_County", "Place_Basis")) ccdata[[col]] <- as.character(ccdata[[col]])
-for (col in c("Campus_Latitude", "Campus_Longitude")) ccdata[[col]] <- as.numeric(ccdata[[col]])
-ccdata <- ccdata %>%
-  validate_and_pad_schema(c("Institution", "Title", "Location", "Posted_Date", "Link"), "hedata.xlsx", on_missing = note_load_issue) %>%
-  mutate(`Posted Pay` = format_posted_pay(Pay_Min, Pay_Max, Pay_Unit),
-         `Typical pay (IPEDS est.)` = format_ipeds_estimate(Est_Pay, Est_Pay_Unit, Est_Occupation, Est_Area, !is.na(Pay_Min))) %>%
-  select(Institution, Title, Location, `Posted Pay`, `Typical pay (IPEDS est.)`, Posted_Date, Link,
-         Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit,
-         Campus_Town, Campus_County, Campus_Latitude, Campus_Longitude, Place_Basis) %>%
-  arrange(Institution, Title) %>%
-  mutate(
-    Appointment = classify_he_appointment(Title),
-    # Home page job-type tables (as the K-12 .Not_Marked above; he_jobtype_weekly_totals.csv makes the same calls).
-    .Job_Type = classify_he_job_type(Title),
-    .Not_Marked = is.na(classify_work_schedule(Title, he_job_type = .Job_Type)),
-    Posted_Date = format_posted_or_listed_date(Posted_Date),
-    Posted_Date = fill_first_seen(Posted_Date, Institution, Title, Link, "HE", lookup = first_seen_table)
-  ) %>%
-  rename(`Posted / listed` = Posted_Date)
-ccdata$Link <- paste0('<a href="', ccdata$Link, '" target="_blank">', ccdata$Link, '</a>')
+# The college Jobs table: edjobs he_jobs_table() (0.158.0; column types from every row of hedata.xlsx).
+ccdata <- he_jobs_table(first_seen_table = first_seen_table, on_missing = note_load_issue)
 he_faculty_counts <- summarize_he_faculty_postings(ccdata$Title)
 
 mapdata2_he <- read.csv("salarymap.csv")
@@ -339,24 +282,11 @@ mapdata2_he <- mapdata2_he %>%
   mutate(Salary_Year = as.character(Salary_Year), Pell_Year = as.character(Pell_Year))
 
 # Institution faculty salary lookup for the Higher Ed Jobs Table
-he_salary_lookup <- mapdata2_he %>%
-  select(Name, Faculty_Avg_Salary) %>%
-  mutate(
-    `Avg. Salary, Full-Time Instructional Staff (IPEDS)` = ifelse(
-      is.na(Faculty_Avg_Salary),
-      "—",
-      scales::dollar(Faculty_Avg_Salary, accuracy = 1)
-    )
-  )
+he_salary_lookup <- he_salary_lookup_table(mapdata2_he)
 
-ccdata$.Map_Name <- he_map_name(ccdata$Institution, ccdata$Campus_Town)
-he_campus_points <- ccdata %>%
-  filter(!is.na(Campus_Town), !is.na(Campus_Latitude), !is.na(Campus_Longitude)) %>%
-  distinct(.Map_Name, Institution, Campus_Town, Campus_County, Campus_Latitude, Campus_Longitude)
-ccdata$.Map_Name <- ifelse(ccdata$.Map_Name %in% he_campus_points$.Map_Name, ccdata$.Map_Name, ccdata$Institution)
+list2env(place_he_campuses(ccdata), environment())  # .Map_Name, he_campus_points, he_unplaced_n (edjobs 0.157.0)
 # Postings shown at the main campus because they name no town in the state
 # (a department or building, several sites, "United States", another state).
-he_unplaced_n <- sum(ccdata$Place_Basis %in% c("no_town", "out_of_state"))
 he_place_note <- if (any(!is.na(ccdata$Place_Basis))) paste0(
   "College postings are shown at the town the posting names (a branch campus, outreach center or field office). ",
   format(he_unplaced_n, big.mark = ","), " of ", format(nrow(ccdata), big.mark = ","),
@@ -375,7 +305,7 @@ ccdata <- ccdata %>%
     .Pay_Value = posting_pay_value(Pay_Min, Pay_Max, Pay_Unit, .fallback_value, .fallback_unit)$value,
     .Pay_Unit = posting_pay_value(Pay_Min, Pay_Max, Pay_Unit, .fallback_value, .fallback_unit)$unit
   ) %>%
-  select(Institution, Title, Location, Appointment, `Posted Pay`, `Typical pay (IPEDS est.)`, `Avg. Salary, Full-Time Instructional Staff (IPEDS)`,
+  select(Institution, Title, Location, Appointment, `Posted Pay`, `Typical pay (est.)`, `Avg. Salary, Full-Time Instructional Staff (IPEDS)`,
          `Posted / listed`, Link, .Pay_Value, .Pay_Unit, .Map_Name, .Job_Type, .Not_Marked)
 
 hesum_he <- read.csv("allsum_he.csv") %>%
@@ -388,10 +318,9 @@ hesum_he <- latest_snapshot_per_week(hesum_he)
 hesum_he <- hesum_he %>%
   tidyr::complete(Category, Archive_Date, Institution, Job_Type, fill = list(sum = 0))
 he_dates <- sort(unique(hesum_he$Archive_Date))
-WINDOW_WEEKS <- 52
 hesum_he$Category <- as.factor(hesum_he$Category)
 
-last_refreshed_date <- format(max(k12sum$Archive_Date, hesum_he$Archive_Date, na.rm = TRUE), "%B %d, %Y")
+list2env(trend_aggregates(k12sum, hesum_he), environment())  # last_refreshed_date, k12sum_agg, hesum_he_agg
 
 k12_timeline_value <- bounded_timeline_value(k12sum$Archive_Date)
 he_timeline_value <- bounded_timeline_value(hesum_he$Archive_Date, days = WINDOW_WEEKS * 7)
@@ -401,20 +330,10 @@ he_timeline_value <- bounded_timeline_value(hesum_he$Archive_Date, days = WINDOW
 # classifier's own category values.
 #--------------------------------------------------
 
-k12sum_agg <- k12sum %>%
-  mutate(Broad_Category = dplyr::recode(Broad_Category, !!!k12_collapse_map)) %>%
-  group_by(Broad_Category, Archive_Date, District) %>%
-  summarize(sum = sum(sum), .groups = "drop")
-
 k12nowsum_agg <- k12nowsum %>%
   mutate(Broad_Category = dplyr::recode(Broad_Category, !!!k12_collapse_map)) %>%
   group_by(Broad_Category, District) %>%
   summarize(Sum = sum(Sum), .groups = "drop")
-
-hesum_he_agg <- hesum_he %>%
-  mutate(Category = dplyr::recode(as.character(Category), !!!he_collapse_map)) %>%
-  group_by(Category, Archive_Date, Institution, Job_Type) %>%
-  summarize(sum = sum(sum), .groups = "drop")
 
 henowsum_he_agg <- henowsum_he %>%
   mutate(Category = dplyr::recode(Category, !!!he_collapse_map)) %>%
@@ -434,11 +353,6 @@ HE_JOB_TYPE_COLORS <- c(
 # "New this week" -- row-level history, diffed against the previous
 # archived run.
 #--------------------------------------------------
-k12_history <- read.csv("k12jobanalysis.csv", fileEncoding = "UTF-8") %>%
-  validate_and_pad_schema(c("title", "Archive_Date", "location", "District", "Posting_ID"),
-                          "k12jobanalysis.csv", on_missing = note_load_issue) %>%
-  mutate(Archive_Date = as.Date(Archive_Date), District = relabel_employer(District)) %>%
-  latest_snapshot_per_week()
 
 k12_new_this_week <- find_k12_new_postings(k12_history)
 
@@ -454,20 +368,14 @@ if (!is.null(k12_recent)) k12_new_this_week <- find_k12_new_postings(k12_recent 
 # independent IPEDS unitid) -- both of those pieces of Wyoming's app.R are
 # simply absent below rather than adapted.
 #--------------------------------------------------
-k12_current_counts <- combineddata %>% count(District, name = "CurrentCount")
-k12_sample_titles <- combineddata %>%
-  group_by(District) %>%
-  summarize(SampleTitles = paste(head(Title, 3), collapse = "; "), .groups = "drop")
-k12_weekly_new <- k12_new_this_week %>% count(District, name = "WeeklyNew")
+list2env(k12_map_counts(combineddata, k12_new_this_week), environment())  # k12_current_counts, _sample_titles, _weekly_new
 
-# Vacancy rate needs a minimum FTE to be a meaningful comparison. Since
+# Vacancy rate needs a minimum FTE (edjobs VACANCY_RATE_MIN_FTE, 10) to be a meaningful comparison. Since
 # staffing comes from the crosswalk for every district (2026-11-09), 34 small
 # districts (under 10 FTE) show no rate, and a district with 10-20 FTE can show
 # a high one from a handful of postings (Frazer: 10 of 15).
-VACANCY_RATE_MIN_FTE <- 10
 
 DLI_SALARY_SOURCE_URL <- "https://lmi.mt.gov/Publications/index"
-IPEDS_SALARY_SOURCE_URL <- "https://educationdata.urban.org"
 
 # The Districts tab's pay and budget columns, their map popup lines, the compare plot's bars and the footnote's
 # state paragraphs (edjobs district_spec(), step 7 slice 3 part 3, 2026-11-21).
@@ -509,10 +417,6 @@ DISTRICT_SPEC <- district_spec(
   page_length = 18
 )
 
-k12_teacher_current_counts <- k12_history %>%
-  filter(Archive_Date == max(Archive_Date)) %>%
-  group_by(District) %>%
-  summarize(TeacherCurrentCount = n_distinct(Posting_ID), .groups = "drop")
 
 map_k12 <- mapdata2_k12 %>%
   left_join(k12_current_counts, by = c("Name" = "District")) %>%
@@ -548,16 +452,9 @@ map_k12 <- mapdata2_k12 %>%
          Child_Poverty_Rate, Child_Poverty_Low, Child_Poverty_High, SAIPE_Year, Child_Poverty_Basis, Free_Reduced_Lunch_Share, FRL_Year, Total_General_Fund_Expenditure, Finance_FY, Finance_Source,
          Data_Coverage)
 
-he_current_counts <- ccdata %>% count(Institution = .Map_Name, name = "CurrentCount")
-he_sample_titles <- ccdata %>%
-  group_by(Institution = .Map_Name) %>%
-  summarize(SampleTitles = paste(head(Title, 3), collapse = "; "), .groups = "drop")
-# New-this-week postings counted on the dot their current posting is on.
-he_weekly_new <- he_new_this_week %>%
-  left_join(ccdata %>% distinct(Institution, Title, Location, .Map_Name) %>%
-              distinct(Institution, Title, Location, .keep_all = TRUE),
-            by = c("Institution", "Title", "Location")) %>%
-  count(Institution = coalesce(.Map_Name, Institution), name = "WeeklyNew")
+# Current counts, sample titles and new-this-week counts per map dot; new-this-week postings are counted on the dot
+# their current posting is on.
+list2env(he_map_counts(ccdata, he_new_this_week), environment())  # he_current_counts, _sample_titles, _weekly_new
 
 map_he <- mapdata2_he %>%
   left_join(he_current_counts, by = c("Name" = "Institution")) %>%
@@ -609,42 +506,19 @@ map_he <- mapdata2_he %>%
 # new-this-week and sample titles, its town's county context (the ACS figures
 # a district in that county shows), and no institution-wide figures (salary,
 # vacancy rate, enrollment), which stay on the main campus dot.
-he_county_context <- bind_rows(map_k12, map_he) %>%
-  filter(!is.na(County), !is.na(Median_Household_Income)) %>%
-  distinct(County, .keep_all = TRUE) %>%
-  select(County, Median_Household_Income, Median_Gross_Rent, Mining_Employment_Share, Population_Change_Pct, ACS_Year,
-         Median_Household_Income_MOE, Median_Gross_Rent_MOE, Mining_Employment_Share_MOE)
-map_he_campus <- he_campus_points %>%
-  transmute(Name = .Map_Name, Campus_Of = Institution, Longitude = Campus_Longitude, Latitude = Campus_Latitude,
-            County = Campus_County, Link = mapdata2_he$Link[match(Institution, mapdata2_he$Name)]) %>%
-  left_join(he_current_counts, by = c("Name" = "Institution")) %>%
-  left_join(he_sample_titles, by = c("Name" = "Institution")) %>%
-  left_join(he_weekly_new, by = c("Name" = "Institution")) %>%
-  left_join(he_county_context, by = "County") %>%
-  mutate(CurrentCount = coalesce(CurrentCount, 0L), WeeklyNew = coalesce(WeeklyNew, 0L),
-         SampleTitles = coalesce(SampleTitles, ""), Type = "Higher Ed Institution", Data_Coverage = NA_character_,
-         Campus_Note = paste0("A campus or site of ", Campus_Of, ". Its salary, vacancy and enrollment figures are on the ",
-                              Campus_Of, " dot."))
-he_other_site_counts <- map_he_campus %>% group_by(Campus_Of) %>% summarize(n = sum(CurrentCount), .groups = "drop")
-map_he <- map_he %>%
-  mutate(Campus_Of = NA_character_,
-         Campus_Note = {
-           n <- he_other_site_counts$n[match(Name, he_other_site_counts$Campus_Of)]
-           ifelse(!is.na(n) & n > 0, paste0("Plus ", n, " opening", ifelse(n == 1, "", "s"),
-                                            " at other campuses or sites (their own dots)."), NA_character_)
-         }) %>%
-  bind_rows(map_he_campus)
+he_county_context <- he_county_context_table(map_k12, map_he)
+# Data_Coverage NA, not "Full": some Montana colleges are read by page scrapers (misc_college_scrapers.R), and
+# the popup shows no badge for NA.
+map_he_campus <- he_campus_map_rows(he_campus_points, mapdata2_he, he_current_counts, he_sample_titles,
+                                    he_weekly_new, he_county_context, data_coverage = NA_character_, vacancy_rate_shared = FALSE)
+list2env(add_he_campus_dots(map_he, map_he_campus), environment())  # he_other_site_counts; map_he with the campus dots
 
-combined_map_data <- bind_rows(map_k12, map_he)
+list2env(map_scales(map_k12, map_he), environment())  # combined_map_data, vacancy_rate_domain, vacancy_rate_palette
 
 map_county_choices <- c("All Counties" = "all", setNames(
   sort(unique(na.omit(combined_map_data$County))),
   sub(", Montana$", "", sort(unique(na.omit(combined_map_data$County))))
 ))
-
-
-vacancy_rate_domain <- compute_vacancy_rate_domain(combined_map_data$Vacancy_Rate)
-vacancy_rate_palette <- colorNumeric(palette = "YlOrRd", domain = vacancy_rate_domain, na.color = "#9e9e9e")
 
 #--------------------------------------------------
 # UI (bslib / Bootstrap 5)
@@ -653,13 +527,7 @@ vacancy_rate_palette <- colorNumeric(palette = "YlOrRd", domain = vacancy_rate_d
 # shinydashboard tabName, so the map's "View N matching jobs" link
 # (nav_select) and the boot smoke test's set_inputs(sidebar_tabs = ...) keep
 # working unchanged.
-app_theme <- bs_theme(
-  version = 5,
-  preset = "shiny",
-  primary = "#2a78d6",
-  base_font = font_collection(font_google("Inter", local = FALSE), "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"),
-  "font-size-base" = "0.925rem"
-)
+app_theme <- dashboard_theme()
 
 
 data_sources_footer <- tags$footer(
@@ -898,7 +766,7 @@ ui <- page_navbar(
   nav_menu(
     "Higher Ed", icon = icon("building-columns"),
     # Higher Ed Jobs tab: the layout and filters are edjobs's jobs_tab_panel(); this is Montana's pay note.
-    jobs_tab_panel("he", pay_note = list(POSTED_LISTED_NOTE, "Posted Pay is the pay the job posting itself states (hourly, annual, or per credit hour, as written); blank where the posting gives no figure. Typical pay (IPEDS est.) fills in for staff postings that state none: the college's average pay for its full-time staff in that job category (IPEDS; hover for the category), not this job's offer. Avg. Salary, Full-Time Instructional Staff is the college's IPEDS average for full-time instructional staff on 9- to 12-month contracts, all ranks (via the Urban Institute), not this job's offer.")),
+    jobs_tab_panel("he", pay_note = list(POSTED_LISTED_NOTE, "Posted Pay is the pay the job posting itself states (hourly, annual, or per credit hour, as written); blank where the posting gives no figure. Typical pay (est.) fills in for staff postings that state none: the college's average pay for its full-time staff in that job category (IPEDS; hover for the category), not this job's offer. Avg. Salary, Full-Time Instructional Staff is the college's IPEDS average for full-time instructional staff on 9- to 12-month contracts, all ranks (via the Urban Institute), not this job's offer.")),
     # Higher Ed Colleges tab: edjobs's he_colleges_panel() (step 7 slice 2b); Montana's Salaries and County notes.
     he_colleges_panel(sort(unique(mapdata2_he$Name)), c("Montana State University", "University of Montana"),
       salaries_note = "IPEDS average salary of full-time instructional staff on 9- to 12-month contracts, all ranks.",

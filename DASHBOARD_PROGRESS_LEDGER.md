@@ -2013,6 +2013,17 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
     the run; the render logged "Filled per public record: 2 board posting(s) flagged" (Custer's two board ads).
 
 **Open work (moved here from claude-notes handoff, 2026-11-03; this list is the source of truth):**
+- [x] Pin edjobs 0.158.0: app.R takes the derived frames (0.157.0, `bostickmike/edjobs#159`) and the state-setting
+  frames (0.158.0, `#160`: `he_jobs_table()`, `k12_history_tables(relabel = relabel_employer)`,
+  `he_campus_map_rows(data_coverage = NA, vacancy_rate_shared = FALSE)`) from edjobs (branch `app-state-frames`; app
+  data-loading move, slices 2b and 3). Visible change, Mike's decision 2026-12-03: the college estimate column is
+  "Typical pay (est.)" (was "Typical pay (IPEDS est.)"), as in WY and Utah; the tooltip still names IPEDS. Teacher
+  counts by distinct `Posting_ID` as before. Replay on committed data, old and new app.R in separate processes: every
+  other app object and server-data object identical (`k12_teacher_current_counts` a data frame, not a tibble, same
+  values); UI identical apart from the column name in the Jobs-tab note. MT's slice 3 measurements:
+  `claude-notes/2026-12-03_slice3-mt-vs-wy-measured.md` (0 MT postings carry relative "Posted N weeks ago" dates).
+  Rehearsed 2026-12-03 (`claude-notes/logs/2026-12-03_rehearsal-mt-0.158.0.log`): `REHEARSAL: all steps passed`,
+  pre-run suite 3,674 / post-run 3,669 passed, 0 failed, rebuild parity 11/11.
 - [x] Pin edjobs 0.156.0 with app.R reading edjobs's shared constants (0.155.0) and `read_dashboard_tables()` (0.156.0)
   (branch `app-read-dashboard-tables`; package review step 7, slices 1 + 2a). Since 0.130.0 the classifier moved
   "Tenure Track Position in ..." titles to Instructor/Teacher/Faculty (0.151.0), and edjobs took the Paycom reader
