@@ -385,23 +385,23 @@ test_that("every Broad_Category / Category in the summary data has a color AND a
 
   # detail-mode categories must each have a detail color
   k12_detail <- setdiff(unique(env$k12sum$Broad_Category), NA)
-  expect_true(all(k12_detail %in% names(env$K12_CATEGORY_COLORS_DETAIL)),
+  expect_true(all(k12_detail %in% names(get("K12_CATEGORY_COLORS_DETAIL", envir = env))),
               info = paste("K-12 detail category with no color:",
-                           paste(setdiff(k12_detail, names(env$K12_CATEGORY_COLORS_DETAIL)), collapse = ", ")))
+                           paste(setdiff(k12_detail, names(get("K12_CATEGORY_COLORS_DETAIL", envir = env))), collapse = ", ")))
   # collapsed-mode categories must each have an agg color
   k12_agg <- setdiff(unique(env$k12sum_agg$Broad_Category), NA)
-  expect_true(all(k12_agg %in% names(env$K12_CATEGORY_COLORS_AGG)),
+  expect_true(all(k12_agg %in% names(get("K12_CATEGORY_COLORS_AGG", envir = env))),
               info = paste("K-12 agg category with no color:",
-                           paste(setdiff(k12_agg, names(env$K12_CATEGORY_COLORS_AGG)), collapse = ", ")))
+                           paste(setdiff(k12_agg, names(get("K12_CATEGORY_COLORS_AGG", envir = env))), collapse = ", ")))
 
   he_detail <- setdiff(as.character(unique(env$hesum_he$Category)), NA)
-  expect_true(all(he_detail %in% names(env$HE_CATEGORY_COLORS_DETAIL)),
+  expect_true(all(he_detail %in% names(get("HE_CATEGORY_COLORS_DETAIL", envir = env))),
               info = paste("HE detail category with no color:",
-                           paste(setdiff(he_detail, names(env$HE_CATEGORY_COLORS_DETAIL)), collapse = ", ")))
+                           paste(setdiff(he_detail, names(get("HE_CATEGORY_COLORS_DETAIL", envir = env))), collapse = ", ")))
   he_agg <- setdiff(as.character(unique(env$hesum_he_agg$Category)), NA)
-  expect_true(all(he_agg %in% names(env$HE_CATEGORY_COLORS_AGG)),
+  expect_true(all(he_agg %in% names(get("HE_CATEGORY_COLORS_AGG", envir = env))),
               info = paste("HE agg category with no color:",
-                           paste(setdiff(he_agg, names(env$HE_CATEGORY_COLORS_AGG)), collapse = ", ")))
+                           paste(setdiff(he_agg, names(get("HE_CATEGORY_COLORS_AGG", envir = env))), collapse = ", ")))
 })
 
 
