@@ -2038,6 +2038,18 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   rows change tier (Partial -> blocked), every other column identical; the app copy shows the note
   (`home_coverage_card.png`). Suite with v0.160.0 and `NOT_CRAN=true` (app boot smoke included): 3,677 passed, 0
   failed.
+- [x] Daily presence check, phase 1: K-12 endings dated to the day (Mike chose A, 2026-12-03; branch
+  `presence-phase1-spells`; edjobs 0.162.0, `bostickmike/edjobs#164`). `scripts/build_posting_spells.R` passes
+  `presence = read_presence_branch(".")` (the weekly workflow fetches the `presence` branch first): on the boards the
+  daily check reads (AppliTrack, SchoolSpring, Red Rover, Tyler Portico) an ending is the midpoint from the last daily
+  sighting to the board's next answered check, or the stated closing date in that window; new spell columns
+  `End_Precision` ("day"/"run") and `Last_Seen_Day`. Measured first (`claude-notes/2026-12-03_presence-phase1/`):
+  all 715 spells on those boards join; 63 endings dated to the day, window 3.3 -> 1.1 days, end dates move -2.5 to
+  +1.5 days; median days listed 31.5 both ways, no position moves more than 1 day; no weekly ending contradicted; no
+  short-lived posting the twice-weekly runs missed. HE has no daily check (unchanged). METHODS.md's End bullet says
+  so. Live run of the spells step on v0.162.0 (pak install): 63 of 571 endings dated to the day, median 31.5, HE
+  durations identical (data files left for the next update to write). Suite with v0.162.0 and `NOT_CRAN=true`: 3,677
+  passed, 0 failed.
 - [x] Sheridan Public Schools: the district rebuilt its site and `district/employment` went 404 on 2026-12-03; the
   openings are now on `employment.php`. Registry row -> `TextBoard` with the new link and a rule in
   `text_board_rules.csv` (section "Current openings", headings left out, pay read from the " · $" part); new real
@@ -2402,7 +2414,8 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   stored (`Archive_Date`; two a week, Mon + Thu, first Thu 2026-11-19); the app rolls the history up to each ISO week's last
   run (`latest_snapshot_per_week()`), so the history charts stay weekly while the current counts read the newest run.
   The presence check writes `presence_sightings.csv` (one row per posting: `First_Day`, `Last_Day`, `Days_Seen`) on
-  the `presence` branch; nothing on the dashboard reads it yet.
+  the `presence` branch; since edjobs 0.162.0 the K-12 posting spells read it (endings dated to the day; entry
+  above), and nothing on the dashboard reads it yet.
   **Check ~2026-01-15 (about 8 weeks of twice-weekly runs):** do the two runs in a week differ by more than noise (new
   postings, endings, totals, by day of week)? If not, the history charts could plot every run on a date axis (back to
   the first twice-weekly run; nothing is lost by waiting). If there is a day-of-week pattern, keep one point a week.

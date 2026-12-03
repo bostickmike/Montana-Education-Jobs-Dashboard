@@ -31,7 +31,12 @@ panel <- split_posting_gaps(bridge_posting_ids(k12_posting_panel("Archivek12_Dat
 # Frozen boards (a board's whole posting set unchanged 12+ weeks) don't count toward durations, as in Wyoming (full
 # review 2026-11-27). From the dates check_frozen_boards.R reads: K-12 archives before 08-18 have no Posting_Source.
 frozen_k12 <- frozen_board_runs(panel[panel$Run_Date >= as.Date("2026-08-18"), , drop = FALSE])
-spells <- build_posting_spells(panel, calendar, endings, frozen = frozen_k12, statuses = statuses, rules = MT_K12_SPELL_RULES)
+# The daily presence check (its `presence` branch, fetched by the weekly workflow) dates K-12 endings on its boards to
+# the day (edjobs 0.162.0; measured 2026-12-03). NULL without the branch: endings dated between runs, as before.
+presence <- read_presence_branch(".")
+if (is.null(presence)) cat("No origin/presence branch here: K-12 endings dated between runs only.\n")
+spells <- build_posting_spells(panel, calendar, endings, frozen = frozen_k12, statuses = statuses, rules = MT_K12_SPELL_RULES,
+                               presence = presence)
 durations <- bind_rows(summarize_posting_durations(spells),
                        summarize_posting_durations(spells, "Position")) %>%
   mutate(As_Of = max(spells$Last_Seen))
@@ -40,7 +45,8 @@ write.csv(spells, "posting_spells_k12.csv", row.names = FALSE)
 write.csv(durations, "posting_durations_k12.csv", row.names = FALSE)
 cat("Frozen board stretches:", nrow(frozen_k12), "K-12\n")
 cat("posting_spells_k12.csv:", nrow(spells), "postings,", sum(spells$In_Durations), "in durations,",
-    sum(spells$Event & spells$In_Durations), "endings. Median days listed (all):",
+    sum(spells$Event & spells$In_Durations), "endings,", sum(spells$End_Precision %in% "day"), "dated to the day.",
+    "Median days listed (all):",
     durations$Median_Days[durations$Group == "All"], "\n")
 
 # Higher ed: each institution is its own source in the calendar's HE rows.
