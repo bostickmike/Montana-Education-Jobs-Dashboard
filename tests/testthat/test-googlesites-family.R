@@ -115,15 +115,6 @@ test_that("parse_googlesites_postings: Cardwell Elementary School", {
   expect_equal(r$Title, c("1st and 2nd Grade Classroom Teacher (in January)"))
 })
 
-test_that("parse_googlesites_postings: Sheridan Public Schools", {
-  r <- googlesites_parse("Sheridan Public Schools", test_path("fixtures", "sheridan_googlesites_2026-10-21.html"))
-  expect_equal(r$Title, c("Varsity Boys' Basketball-Head and Assistant Coach",
-      "Varsity Girls' Basketball-Assistant Coach",
-      "Substitute Teachers",
-      "Substitute Bus Drivers"))
-  expect_equal(r$Pay_Min[!is.na(r$Pay_Min)], c(120, 18.1))
-})
-
 test_that("parse_googlesites_postings: Ashland Public School", {
   r <- googlesites_parse("Ashland Public School", test_path("fixtures", "ashland_gsites_2026-10-21.html"))
   expect_equal(r$Title, c("Clerk",

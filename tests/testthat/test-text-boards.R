@@ -141,3 +141,14 @@ test_that("a page that isn't the board is an error wherever the rule has a secti
   for (d in unique(text_rules$Source[nzchar(text_rules$Start_Regex)]))
     expect_error(parse_text_district(d, other), "text board: the page has no line matching", info = d)
 })
+
+test_that("fetch_text_board_postings: Sheridan Public Schools, the rebuilt site's employment page (2026-12-03)", {
+  # The district's Google Site (district/employment) went 404 on 2026-12-03; the new page lists openings under
+  # section headings, with a sub's pay after " · ".
+  result <- parse_text_district("Sheridan Public Schools",
+                                read_text_page(test_path("fixtures", "sheridan_employment_2026-12-03.html")))
+  expect_equal(result$Title, c("Varsity Boys' Basketball · Head and Assistant Coach",
+                               "Varsity Girls' Basketball · Assistant Coach", "Substitute teachers", "Substitute bus drivers"))
+  expect_equal(result$Pay_Min, c(NA, NA, 120, 18.1))
+  expect_equal(result$Pay_Unit, c(NA, NA, "day", "hour"))
+})
