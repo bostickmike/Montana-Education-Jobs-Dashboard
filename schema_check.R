@@ -16,6 +16,10 @@ REQUIRED_SCHEMAS <- list(
   # "Posted / listed" fallback (scripts/build_posting_spells.R); optional in
   # app.R, which shows the column as before without it.
   "posting_first_seen.csv" = c("Segment", "Key", "First_Seen", "Left_Censored"),
+  # Listing Duration tabs' rows (scripts/build_posting_spells.R, edjobs listing_duration_rows()); app.R reads them
+  # through read_dashboard_tables() and shows them once LISTING_DURATIONS_LIVE is TRUE.
+  "listing_durations_k12.csv" = edjobs::LISTING_DURATION_COLUMNS,
+  "listing_durations_he.csv" = edjobs::LISTING_DURATION_COLUMNS,
   "combinedclean.csv" = c("title", "date_posted", "position", "location", "url", "District",
                           "Posting_Source", "Posting_Identity_Method", "Posting_ID", "Also_On_Feed", "Close_Date",
                           "Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text",

@@ -10,8 +10,10 @@
 #   posting_spells_he.csv      the same for higher ed (Archived_HE_Data)
 #   posting_durations_he.csv   all, by HE job type and by institution (MSU is
 #                              over half the HE postings)
-# at the repo root. Research tables only: the dashboard's Listing Duration tabs
-# stay paused (2026-11-02 spells trust audit) until enough clean history exists.
+# at the repo root, and in Mt_Ed_Jobs/ posting_first_seen.csv and
+# listing_durations_k12.csv / listing_durations_he.csv (the Listing Duration
+# tabs' rows; shown only once app.R's LISTING_DURATIONS_LIVE is TRUE, after the
+# agreed checks pass).
 # Rerunnable from scratch any time; the weekly workflow runs it after the
 # pipeline (non-blocking).
 
@@ -67,6 +69,13 @@ write.csv(he_spells, "posting_spells_he.csv", row.names = FALSE)
 first_seen <- rbind(first_seen_lookup(panel, spells, "K-12"), first_seen_lookup(he_panel, he_spells, "HE"))
 write.csv(first_seen, file.path("Mt_Ed_Jobs", "posting_first_seen.csv"), row.names = FALSE)
 cat("Mt_Ed_Jobs/posting_first_seen.csv:", nrow(first_seen), "current postings\n")
+# The Listing Duration tabs' rows (edjobs listing_duration_rows(), 0.163.0); app.R shows them only with
+# LISTING_DURATIONS_LIVE = TRUE.
+for (seg in c("k12", "he")) {
+  rows <- listing_duration_rows(if (seg == "k12") spells else he_spells, seg)
+  write.csv(rows, file.path("Mt_Ed_Jobs", paste0("listing_durations_", seg, ".csv")), row.names = FALSE, na = "")
+  cat(paste0("Mt_Ed_Jobs/listing_durations_", seg, ".csv:"), nrow(rows), "postings\n")
+}
 write.csv(he_durations, "posting_durations_he.csv", row.names = FALSE)
 cat("posting_spells_he.csv:", nrow(he_spells), "postings,", sum(he_spells$In_Durations), "in durations,",
     sum(he_spells$Event & he_spells$In_Durations), "endings. Median days listed (all):",

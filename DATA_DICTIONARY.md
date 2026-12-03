@@ -35,6 +35,7 @@ Each dataset is accessible via the **Data** tab in the interactive web dashboard
 | **County Public School Pay** | `qcew_county_school_pay.csv` | Average annual pay and employment of public school (local government, NAICS 6111) employees by county, all roles together. | County level | Annual |
 | **District Towns** | `district_towns.csv` | The town of each district's office and of its schools, from CCD; gives a posting with no stated place its district's town when all its schools are in one town. | District | Annual |
 | **Source Retrieval Dates** | `source_retrieved_dates.csv` | When each outside data source was last fetched successfully. | Source level | Twice weekly |
+| **Listing Durations** | `listing_durations_k12.csv`, `listing_durations_he.csv` | One row per posting with how long it was listed: start, end, days listed, how the listing stands, and whether it counts toward the Kaplan-Meier medians. Read by the Listing Duration tabs once they show durations. | Posting level | Twice weekly |
 | **Data Dictionary & Codebook** | `data_dictionary.csv` | Machine-readable column definitions, types, and primary source authorities across all files. | Variable level | Static / Maintained |
 
 ---
@@ -513,3 +514,23 @@ that give no town.
 | `Office_Town` | String | NCES CCD via Urban Institute | Town of the district's office. |
 | `School_Towns` | String | NCES CCD via Urban Institute | Towns of the district's schools, separated by semicolons. When there is one, it is the place given to the district's postings that state none. |
 | `CCD_Year` | String | NCES CCD via Urban Institute | Directory year the towns come from (refreshed each update; a failed refresh keeps the file). |
+
+### Y. Listing Durations (`listing_durations_k12.csv`, `listing_durations_he.csv`)
+
+One row per posting with how long it was listed: start, end, days listed, how the listing stands, and whether it counts toward the Kaplan-Meier medians. Read by the Listing Duration tabs once they show durations. Built from the posting spells (`posting_spells_k12.csv`, `posting_spells_he.csv`) by `scripts/build_posting_spells.R`; both files have the same columns.
+
+| Column Name | Data Type | Source Authority | Description |
+| :--- | :--- | :--- | :--- |
+| `District` | String | This dashboard: posting spells | District (K-12) or institution (higher ed) that listed the posting. |
+| `Title` | String | This dashboard: posting spells | Posting title as last listed. |
+| `Position` | Categorical | This dashboard: posting spells | Position group (K-12) or job type (higher ed), from the shared classifier. |
+| `Field` | Categorical | This dashboard: posting spells | K-12: broad teaching subject from the title (Other for non-teaching titles). Higher ed: discipline from the title. |
+| `Start_Date` | Date (YYYY-MM-DD) | This dashboard: posting spells | Start of the listing: the board's posted date, or the first update that showed it when the board gives none (Start_Basis). |
+| `Start_Basis` | Categorical | This dashboard: posting spells | Where Start_Date comes from: board posted date or first sighting. |
+| `End_Date` | Date (YYYY-MM-DD) | This dashboard: posting spells | When the posting stopped being listed (midpoint between the last update that showed it and the next, a stated closing date in that window, or the daily check's day); blank while it is listed or when the ending is not counted. |
+| `Days_Listed` | Numeric | This dashboard: posting spells | Days from Start_Date to End_Date, or to the last update that showed it when it has not ended. |
+| `Days_Before_First_Seen` | Numeric | This dashboard: posting spells | Days between Start_Date and the first update that showed the posting (the medians count it only from then on). |
+| `Event` | Logical | This dashboard: posting spells | TRUE when the listing ended and the ending counts; FALSE while still listed or when the ending is not counted (relisted, moved boards, board not read). |
+| `Listing` | Categorical | This dashboard: posting spells | How the listing stands: still listed, no longer listed, filled/canceled/under review (board says), closed (its page says), or an ending not counted. |
+| `Standing` | Logical | This dashboard: posting spells | TRUE for standing ads and pools (always-open listings such as substitute or adjunct pools); hidden in the tab's table unless asked. |
+| `In_Durations` | Logical | This dashboard: posting spells | TRUE when the posting counts toward the Kaplan-Meier medians (not a standing ad or pool, not on a board unchanged 12+ weeks, not already up when its board was first read, not an indistinguishable same-title posting). |
