@@ -139,6 +139,9 @@ combineddata <- combineddata %>%
          Source = Posting_Source, `Identity method` = Posting_Identity_Method)
 
 mapdata2_k12 <- read.csv("salarymap2.csv", fileEncoding = "UTF-8")
+# The districts whose board blocked the latest update's request (Data_Coverage = BLOCKED_COVERAGE, set by the
+# pipeline, edjobs 0.160.0), named on the Home tab's coverage card.
+blocked_note <- blocked_boards_note(mapdata2_k12, "only postings on OPI's statewide board are counted for %s")
 # Optional columns (absent before the first run that writes them, 2026-11-09):
 # padded here rather than in validate_and_pad_schema(), which would flag their
 # absence as a data problem on the Home tab.
@@ -489,6 +492,9 @@ ui <- dashboard_page(
         "Districts this dashboard doesn't read directly appear on the Map and the Districts tab when they post on OPI, marked \u201c", OPI_ONLY_COVERAGE, "\u201d, with NCES location and staffing and the same salary, finance and Census context where those sources cover them. ",
         "Private and tribal schools, co-ops and other employers that post on OPI appear there too, marked the same way unless this dashboard reads their own board."
       ),
+      # Boards that blocked the latest update's request (edjobs 0.160.0, BLOCKED_COVERAGE in salarymap2.csv): named
+      # here until they answer again (Mike, 2026-12-03: keep them, tried every update, and say so).
+      if (nzchar(blocked_note)) tags$p(class = "small text-muted mt-2 mb-0", blocked_note),
       tags$p(
         class = "small text-muted mt-2 mb-0",
         "Not included: Arrowhead Elementary School District #75 (Pray), whose website blocks automated requests; its openings are on ",
@@ -506,7 +512,7 @@ ui <- dashboard_page(
       p("The K-12 Jobs Table also includes OPI's statewide \"Jobs for Teachers\" feed, but OPI coverage is not independently verified as a complete census of Montana vacancies. OPI postings are matched to districts through the district each posting's OPI page names; districts this dashboard doesn't read directly are mapped from those postings."),
       p("Circle size reflects current openings; color reflects teacher/faculty vacancy rate where available. Click a marker to jump to its filtered Jobs Table.")
     ),
-    partial_note = "A red \"Partial\" badge means that district's postings come from an automated monitor of the district's own site rather than a structured job-board platform (AppliTrack, SchoolSpring, TedK12, Tyler Portico, Red Rover) -- its current-openings count may be less complete or slower to reflect changes than a platform-monitored district's count.",
+    partial_note = paste0("A red \"Partial\" badge means that district's postings come from an automated monitor of the district's own site rather than a structured job-board platform (AppliTrack, SchoolSpring, TedK12, Tyler Portico, Red Rover) -- its current-openings count may be less complete or slower to reflect changes than a platform-monitored district's count. A \"", BLOCKED_COVERAGE, "\" badge means the district's own site refused the latest update's automated request, so only its postings on OPI's statewide board are counted until the site answers again."),
     map_note = "Shows the directly tracked districts and colleges, plus districts this dashboard doesn't read directly that post on OPI this week (marked in their popup). Circle size = current openings; color = vacancy rate. ",
     county_choices = map_county_choices, pay_bands = PAY_BANDS, he_place_note = he_place_note
   ),
@@ -523,7 +529,7 @@ ui <- dashboard_page(
         "Teacher salary columns reflect MT DLI Teacher Compensation data (Source: OPI GEMS) and are shown on teaching postings only; Montana publishes no district-level pay data for paraprofessional, bus driver, or other classified roles. OPI Jobs for Teachers rows show the district named on the posting's OPI page; Location keeps OPI's raw city.")),
     # K-12 Districts tab: edjobs's k12_districts_panel() (step 7 slice 2b); this state's text and salary card.
     k12_districts_panel(sort(unique(mapdata2_k12$Name)), c("Billings Public Schools", "Kalispell Public Schools"),
-      openings_note = "postings in this week's scrape (all job types) and those new since last week. Posting Data says where they come from: the district's own board, a monitor of its own site (Partial), or only OPI's statewide board.",
+      openings_note = "postings in this week's scrape (all job types) and those new since last week. Posting Data says where they come from: the district's own board, a monitor of its own site (Partial), or only OPI's statewide board (also where the district's board blocked the latest update).",
       directory_notes = tagList(
         p(tags$strong("Teacher pay: "), "average salary and the 10th-90th percentile range (Montana Department of Labor & Industry, from OPI's GEMS data). ", tags$strong("General Fund Budget: "), "the district's General Fund expenditure (OPI school finance data files)."),
         p(tags$strong("County, poverty and lunch: "), "county median household income, median rent, mining/energy share of jobs and 5-year population change (Census American Community Survey 5-year estimates, with 90% margins of error); school-age children in poverty (Census SAIPE), with its approximate 90% range; share of students eligible for free or reduced-price lunch (NCES Common Core of Data).")),
