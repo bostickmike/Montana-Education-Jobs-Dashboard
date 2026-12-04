@@ -2436,9 +2436,12 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   accurate on the 13 hard cases (9 vs the matcher's 10, 11-03), a weekly report needs a reader, and it would share the
   free-tier key with the extraction pilot. Instead: a hand check of OPI matches on fresh data about once a month (like
   `claude-notes/2026-11-10_opi-matcher-11-10-check.md`), every miss added to the answer key.
-- [ ] OPI matcher: add the 11-10 wrong match (Manhattan "Specialized Paraprofessional - ASL Fluent Intervener",
-  elementary, matched to "SPED Paraprofessional MS- Part-Time") to the answer key and fix the matcher; then the
-  monthly hand checks (first ~2027-01-04).
+- [x] OPI matcher: the 11-10 wrong match (Manhattan "Specialized Paraprofessional - ASL Fluent Intervener",
+  elementary, matched to "SPED Paraprofessional MS- Part-Time") was already fixed and in the answer key on 11-10
+  (commit 0911e70: the level comes from OPI's school field, "Manhattan Elem"; `opi_match_labels_2026-11-10.csv` case
+  18, expected no match). Checked 2026-12-04: `test-opi-matcher.R` passes (32).
+- [ ] OPI matcher monthly hand check on fresh data (like `claude-notes/2026-11-10_opi-matcher-11-10-check.md`),
+  every miss added to the answer key; first ~2027-01-04.
 - [ ] Using the twice-weekly runs and the daily presence check on the dashboard (Mike, 2026-11-18). Every run is
   stored (`Archive_Date`; two a week, Mon + Thu, first Thu 2026-11-19); the app rolls the history up to each ISO week's last
   run (`latest_snapshot_per_week()`), so the history charts stay weekly while the current counts read the newest run.
