@@ -1007,7 +1007,7 @@
       "description": {
         "Package": "edjobs",
         "Title": "Shared Code for State Education Jobs Dashboards",
-        "Version": "0.163.0",
+        "Version": "0.163.1",
         "Authors@R": "person(\"Mike\", \"Bostick\", email = \"michael.bostick@montana.edu\", role = c(\"aut\", \"cre\"))",
         "Description": "Code shared by state education jobs dashboards (today Montana\n    and Wyoming): platform and site-family scrapers, posting classification and\n    posted pay, posting spells and listing durations, federal context sources,\n    the daily presence check, the checks each weekly run makes on its own output,\n    and shared app helpers. What differs by state comes in as data through\n    state_config(). Each state repository pins a tagged version.",
         "License": "MIT + file LICENSE",
@@ -1026,18 +1026,18 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "edjobs",
         "RemoteUsername": "bostickmike",
-        "RemotePkgRef": "bostickmike/edjobs@v0.163.0",
-        "RemoteRef": "v0.163.0",
-        "RemoteSha": "7115788d89bd4072e80efb6f41f7c50db393267a",
+        "RemotePkgRef": "bostickmike/edjobs@v0.163.1",
+        "RemoteRef": "v0.163.1",
+        "RemoteSha": "701b662c3657a5bedac37e31a9a08e3ab113c48c",
         "GithubRepo": "edjobs",
         "GithubUsername": "bostickmike",
-        "GithubRef": "v0.163.0",
-        "GithubSHA1": "7115788d89bd4072e80efb6f41f7c50db393267a",
+        "GithubRef": "v0.163.1",
+        "GithubSHA1": "701b662c3657a5bedac37e31a9a08e3ab113c48c",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-03 22:01:05 UTC; mikebostick",
+        "Packaged": "2026-12-04 01:15:35 UTC; mikebostick",
         "Author": "Mike Bostick [aut, cre]",
         "Maintainer": "Mike Bostick <michael.bostick@montana.edu>",
-        "Built": "R 4.6.2; ; 2026-12-03 22:01:07 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-04 01:15:37 UTC; unix"
       }
     },
     "evaluate": {

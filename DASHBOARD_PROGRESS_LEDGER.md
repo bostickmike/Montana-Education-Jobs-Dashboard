@@ -2050,6 +2050,14 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   so. Live run of the spells step on v0.162.0 (pak install): 63 of 571 endings dated to the day, median 31.5, HE
   durations identical (data files left for the next update to write). Suite with v0.162.0 and `NOT_CRAN=true`: 3,677
   passed, 0 failed.
+- [x] 12-03 drift flags with no error ("Our scrape came back empty; OPI filled in"), checked 2026-12-03 evening:
+  Lavina, Heart Butte and Monforton were `empty` on 12-03 after `ok` on 12-01 (coverage_calendar.csv). Lavina is a
+  real break: the site moved to CyberSchool's newer page builder (text in `.text-module__content`, no list items) and
+  the text reader read nothing, while both coaching vacancies are still posted. Fixed in edjobs 0.163.1 (#166, 701b662; pinned here; live run gives both titles; MT suite 3,637 passed, 0 failed; new
+  real fixture `cyberschool_lavina_text_2026-12-03.html`); same two titles, so the IDs carry on. Heart Butte ("Bus
+  Drivers") and Monforton (Business Manager, District Clerk): their parsers read the live pages correctly on 12-03
+  evening, same rows as 12-01, so a one-off empty. All of their 12-03 spells end "censored: source empty", none
+  closed. Watch the three on 12-07.
 - [x] Sheridan Public Schools: the district rebuilt its site and `district/employment` went 404 on 2026-12-03; the
   openings are now on `employment.php`. Registry row -> `TextBoard` with the new link and a rule in
   `text_board_rules.csv` (section "Current openings", headings left out, pay read from the " · $" part); new real
