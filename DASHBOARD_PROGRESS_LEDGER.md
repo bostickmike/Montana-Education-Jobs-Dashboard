@@ -2291,18 +2291,21 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   numbers above. Full rehearsal (11-26, edjobs 0.104.0): every step passed, suites 3,669 passed, 0 failed
   before and after the run; the render flagged 43 of 1,217 board postings and Custer's 2 filled ones; rebuild parity
   held after the live run; with RUN_DATE 2026-11-30 the stale, filled-record and complete-board expectations all passed.
-- [ ] Sun River Valley's board: the registry reads `srvs.k12.mt.us/apps/jobs/` (application forms only); the nav's
-  "Current Job Advertisements" (`/apps/pages/index.jsp?uREC_ID=628624&type=d`) may be where postings go (OPI had its
-  7-12 music job 11-03..11-10 while the board scrape was empty). Check the Wayback history (k12.mt.us target) for a
-  past posting, then point the registry at the right page (the Edlio parser reads `/apps/pages/` pages too).
+- [x] Sun River Valley's board (closed 2026-12-04, no registry change): the registry reads `srvs.k12.mt.us/apps/jobs/`
+  (application forms only); the nav's "Current Job Advertisements" (`/apps/pages/index.jsp?uREC_ID=628624&type=d`)
+  might have been where postings go. Wayback holds no copy of it (CDX prefix lookup, wayback-deep-search run
+  47356201444: 0 versions). Live on 12-04 it has a title and no content, while OPI lists Sun River Valley's
+  "Administrative - Superintendent" (posted 12-02; 12-03 run) and neither district page does. So the page isn't
+  where the district posts; OPI's copies count (no twin on the board), which is right.
 - [ ] **Later (Mike 11-16, parked): a way for someone sending feedback to get a reply.** An email can't go in the
   report: it becomes a public issue (edit history keeps it). Options: (A) a "want a reply? email ..." line with a
   separate address, recommended; (B) an optional field whose address the app emails to Mike privately via a mail
   service (new account and secret; the form then needs a note on how the address is used); (C) the address
   encrypted in the issue (ruled out: clumsy).
-- [ ] **Citations audit follow-ups (2026-11-15; `claude-notes/2026-11-15_citations-audit.md`), decisions for Mike:**
-  BLS asks for the access date (apps don't know it yet); WSBA/WDE pages say "All rights reserved" with no reuse
-  terms. (Esri basemaps: done, replaced 11-15.)
+- [x] **Citations audit follow-ups (2026-11-15; `claude-notes/2026-11-15_citations-audit.md`)**, closed 2026-12-04:
+  both were already settled. BLS access date: built 11-16 (edjobs 0.29.0; every footer line shows "(retrieved
+  YYYY-MM-DD)" from `source_retrieved_dates.csv`; entry above). WSBA/WDE "All rights reserved": Mike chose B on 11-16
+  (keep cited and linked; the WSBA draft asks whether it wants anything changed). Esri basemaps: replaced 11-15.
 - [ ] **R package migration (current focus, Mike 2026-11-10):** shared code moves to `bostickmike/edjobs`, pinned in
   `EDJOBS_VERSION` (plan and status: `claude-notes/2026-11-10_r-package-migration-plan.md`). Phase 0 merged 11-11
   (run expectations; edjobs 0.0.1). Phase 1 merged 11-11 (edjobs v0.2.0: scrape helpers, posting status, coverage
@@ -2425,7 +2428,17 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   9, 10, 11, 12, 13 done; 2 measured, no effect, not built; 1 has a small ceiling (Other is 1.6% MT, 0.1% WY), suggest
   parking (`claude-notes/2026-11-08_classifier-items-1-2-measured.md`). Golden set 551 of 551, no known misses (2026-11-09:
   the 2 file-name titles fixed; "COMMUNICATIONS COORD." was already relabeled in 3389731). Left: 4.
-- [ ] Optional: Gemini as a shadow second opinion on OPI matches (QC report only; Mac key is free tier).
+  **Decided 2026-12-04 (Mike): don't build 4 (LLM second opinion on Other titles); park 1 (board's own category).**
+  Other share then: MT 21 of 1,253 (1.7%, 12-03 run), WY 4 of 729 (0.5%, 12-04), Utah 38 of 1,318 (2.9%, 12-03);
+  MT/WY's are real oddballs (Game Official, Stage Crew, Pool Operator), Utah's include plain rule gaps, fixed by
+  deterministic rules instead (Utah ledger). Revisit 4 only if the per-source Other monitor (6) shows Other growing.
+- [x] Optional: Gemini as a shadow second opinion on OPI matches: **dropped (Mike, 2026-12-04).** Gemini wasn't more
+  accurate on the 13 hard cases (9 vs the matcher's 10, 11-03), a weekly report needs a reader, and it would share the
+  free-tier key with the extraction pilot. Instead: a hand check of OPI matches on fresh data about once a month (like
+  `claude-notes/2026-11-10_opi-matcher-11-10-check.md`), every miss added to the answer key.
+- [ ] OPI matcher: add the 11-10 wrong match (Manhattan "Specialized Paraprofessional - ASL Fluent Intervener",
+  elementary, matched to "SPED Paraprofessional MS- Part-Time") to the answer key and fix the matcher; then the
+  monthly hand checks (first ~2027-01-04).
 - [ ] Using the twice-weekly runs and the daily presence check on the dashboard (Mike, 2026-11-18). Every run is
   stored (`Archive_Date`; two a week, Mon + Thu, first Thu 2026-11-19); the app rolls the history up to each ISO week's last
   run (`latest_snapshot_per_week()`), so the history charts stay weekly while the current counts read the newest run.
