@@ -2073,6 +2073,20 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   (chromote returned NULL; "missing value where TRUE/FALSE needed"), so the flagged boards after Custer went
   unchecked. Such a page is now "inconclusive". No pipeline data changes. Checked by edjobs' suite (4,130 passed) and
   a new test that reproduces the CI error on 0.169.0.
+- [x] "Board unchanged since" (Mike 2026-12-05, option B of the workspace's
+  `claude-notes/2026-12-05_stale-boards-triage.md`); pin edjobs 0.170.0 (#175). A posting with no posted date from a
+  board whose whole posting set has been the same for 8+ weeks, and still is, keeps counting; its "Posted / listed"
+  says "· board unchanged since <date>" (or "since then"), and the K-12 Jobs tab's pay note says why. The K-12 run
+  step writes `Board_Unchanged_Since` in combinedclean.csv; the app drops the column after using it. This state:
+  125 of 1,253 postings on 33 boards on the 12-03 data (Scobey's 13 since 08-25, Miles City 17, Wolf Point 12,
+  Malta 9 since 09-15). Checked: edjobs suite 4,148 passed; MT's app booted on that data and its Jobs table looked at (Scobey,
+  Malta; screenshots in the triage folder); WY and Utah apps booted. Local rehearsal 2026-12-05 (log: workspace
+  `claude-notes/logs/2026-12-05_rehearsal-mt-0.170.0.log`): the run wrote the column on 122 of 1,264 rows (32 boards);
+  the drift check's live-page step ran clean on 0.169.1's fix; two blocking steps failed and are fixed here:
+  `Board_Unchanged_Since` was missing from `data_dictionary.csv`, and two tests (`test-weekly-data-quality.R`, run by
+  the blocking data-quality sweep, and `test-app-reactives.R`) didn't accept `edjobs::BLOCKED_COVERAGE`, which 13
+  boards carried in this run: the 12-07 run would have stopped before committing. Suite on the rehearsal's data with
+  the fixes: 0 failed.
 - [x] 12-03 drift flags with no error ("Our scrape came back empty; OPI filled in"), checked 2026-12-03 evening:
   Lavina, Heart Butte and Monforton were `empty` on 12-03 after `ok` on 12-01 (coverage_calendar.csv). Lavina is a
   real break: the site moved to CyberSchool's newer page builder (text in `.text-module__content`, no list items) and
