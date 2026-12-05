@@ -29,7 +29,8 @@ test_that("every column in every public research CSV is documented in data_dicti
   # (file = columns), so this suite (the weekly run's first, blocking step)
   # doesn't stop that very run; remove each entry once a run has written it.
   # Empty since 2026-11-27: every run since 11-16 has written the SAIPE range, ACS MOE and CCD/IPEDS link columns.
-  pending <- list()
+  # Board_Unchanged_Since (edjobs 0.170.0, 2026-12-05): written from the MT run of 12-07 on; remove after it.
+  pending <- list("combinedclean.csv" = "Board_Unchanged_Since")
 
   for (f in documented_files) {
     file_path <- file.path(app_dir, f)
