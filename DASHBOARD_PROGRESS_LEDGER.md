@@ -2087,6 +2087,9 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   the blocking data-quality sweep, and `test-app-reactives.R`) didn't accept `edjobs::BLOCKED_COVERAGE`, which 13
   boards carried in this run: the 12-07 run would have stopped before committing. Suite on the rehearsal's data with
   the fixes: 0 failed.
+- [x] Run expectations cleaned up (2026-12-05), as drift #11 lists them: the 20 rows whose `expires` date had passed,
+  and `opi_generic_title_wyola_cook`, which errored on 12-03 ("measure gave NA") because Wyola's cook posting has left
+  OPI, the end its own note foresees (`run_expectations.csv` 48 -> 27 rows).
 - [x] 12-03 drift flags with no error ("Our scrape came back empty; OPI filled in"), checked 2026-12-03 evening:
   Lavina, Heart Butte and Monforton were `empty` on 12-03 after `ok` on 12-01 (coverage_calendar.csv). Lavina is a
   real break: the site moved to CyberSchool's newer page builder (text in `.text-module__content`, no list items) and
