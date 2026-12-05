@@ -2065,6 +2065,9 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   an update had left their board; 0.5% of the check's "gone" calls came back later. Booted locally on 12-03 data:
   AppliTrack rows show 12-04, OPI and district-site rows 12-03. First step of separating the app from the data (Mike
   12-04: work towards it; a combined database later).
+- [x] Pin edjobs 0.169.0 from 0.168.0 (2026-12-05). Adds only `edjobs::rehearse("<repo>")` (#173), the local
+  rehearsal of the weekly update for any state, which replaces the workspace's `claude-notes/dryrun.sh`; no pipeline
+  step or app code changes, so no data changes. Checked by the PR suite and Utah's rehearsal on 0.169.0.
 - [x] 12-03 drift flags with no error ("Our scrape came back empty; OPI filled in"), checked 2026-12-03 evening:
   Lavina, Heart Butte and Monforton were `empty` on 12-03 after `ok` on 12-01 (coverage_calendar.csv). Lavina is a
   real break: the site moved to CyberSchool's newer page builder (text in `.text-module__content`, no list items) and
