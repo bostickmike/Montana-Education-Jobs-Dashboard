@@ -2050,6 +2050,21 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   so. Live run of the spells step on v0.162.0 (pak install): 63 of 571 endings dated to the day, median 31.5, HE
   durations identical (data files left for the next update to write). Suite with v0.162.0 and `NOT_CRAN=true`: 3,677
   passed, 0 failed.
+- [x] Pin edjobs 0.168.0 from 0.163.1 (2026-12-04). 0.164-0.166 add WY-only feed matching (not called here).
+  0.167.0 (#171), rules for Utah's Other titles: here "STAGE CREW" Other -> Activities/Extracurricular (1 current
+  posting) and "ASL Intervener" Other -> Paraprofessional (archived). `reclassify_committed_data.R --apply` (guard
+  passed on 0.163.1); it also rebuilds the posting spells, which now carry the daily check's endings left for the next
+  update on 12-03 (62 K-12 endings dated to the day; new `End_Precision`/`Last_Seen_Day` columns), as the 12-07
+  update would. Suite on 0.167.0: 0 failed.
+- [x] "Last seen on its board" in the K-12 Jobs table (2026-12-04; edjobs 0.168.0, #172; Mike 12-04: show the date,
+  don't hide postings between updates). The latest day the daily presence check saw the posting on its board, read
+  from this repo's `presence` branch when the table is drawn (kept 3 hours, 5 s timeout), else the run date (OPI rows,
+  boards the check doesn't read, or GitHub unreachable). app.R adds `.Link_Key`/`.Run_Date` and passes
+  `presence_repo`; one line above the table and METHODS.md "Last seen on its board" say how fresh it is. Measured
+  first (workspace `claude-notes/2026-12-04_presence-last-seen/`): 1.1% of tracked postings shown open the day before
+  an update had left their board; 0.5% of the check's "gone" calls came back later. Booted locally on 12-03 data:
+  AppliTrack rows show 12-04, OPI and district-site rows 12-03. First step of separating the app from the data (Mike
+  12-04: work towards it; a combined database later).
 - [x] 12-03 drift flags with no error ("Our scrape came back empty; OPI filled in"), checked 2026-12-03 evening:
   Lavina, Heart Butte and Monforton were `empty` on 12-03 after `ok` on 12-01 (coverage_calendar.csv). Lavina is a
   real break: the site moved to CyberSchool's newer page builder (text in `.text-module__content`, no list items) and
@@ -2460,7 +2475,8 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   week; (5) a broken board noticed in 3-4 days instead of 7.
   Daily presence (after the phase-0 audit ~11-27 and phase 1): (6) day-precision listing durations (planned: the
   spells read the sightings); (7) a "Last seen on its board" date in the Jobs table, and postings gone between scrapes
-  hidden, so "open" means a candidate can still apply today; (8) closed early: postings that left the board before
+  hidden, so "open" means a candidate can still apply today [the date built 2026-12-04, edjobs 0.168.0; hiding
+  declined: some "gone" calls come back]; (8) closed early: postings that left the board before
   their stated closing date, by job type; (9) days open so far for current postings, and the longest-open ones by job
   type and district (a hard-to-fill signal; relistings censored, not linked); (10) board health: a board the daily
   check can't read flagged within a day.

@@ -121,10 +121,12 @@ combineddata <- combineddata %>%
          # Home page job-type tables: TRUE unless edjobs classify_work_schedule() marks the posting as a substitute,
          # extra duty, part-time, student or temporary job (the same call as the pipeline's
          # k12_jobtype_weekly_totals.csv, so the counts agree).
-         .Not_Marked = is.na(classify_work_schedule(title, k12_position = position, role_hint = Role_Hint))) %>%
+         .Not_Marked = is.na(classify_work_schedule(title, k12_position = position, role_hint = Role_Hint)),
+         # "Last seen on its board" (edjobs 0.168.0): the daily presence check's key and the run date.
+         .Link_Key = k12_link_posting_id(url), .Run_Date = Archive_Date) %>%
   select(District, title, position, location, `Posted Pay`, `Typical pay (BLS est.)`, date_posted, url, Archive_Date,
          Posting_Source, Posting_Identity_Method, Posting_ID, Also_On_Feed, Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit,
-         .Not_Marked) %>%
+         .Not_Marked, .Link_Key, .Run_Date) %>%
   # A direct posting OPI also lists (counted once, from our scrape).
   mutate(Posting_Source = ifelse(Also_On_Feed %in% c(TRUE, "TRUE"), paste0(Posting_Source, " \u00b7 also on OPI"), Posting_Source)) %>%
   distinct(Posting_ID, .keep_all = TRUE) %>%
@@ -229,7 +231,7 @@ combineddata <- combineddata %>%
   ) %>%
   select(District, Title, Position, Location, `Posted Pay`, `Typical pay (BLS est.)`, `Teacher Avg Salary`,
          `Teacher Salary Band (10th-90th)`, `Posted / listed`, Link, Source, `Identity method`, Posting_ID,
-         .Pay_Value, .Pay_Unit, .Not_Marked)
+         .Pay_Value, .Pay_Unit, .Not_Marked, .Link_Key, .Run_Date)
 
 # Weekly ALL-category posting totals per district/institution -- powers the
 # sparkline trend next to each entity's raw count on the Top Hiring tables.
@@ -530,7 +532,7 @@ ui <- dashboard_page(
         "Typical pay (BLS est.) fills in where the posting states none: the Bureau of Labor Statistics' ",
         if (!is.na(oews_year)) paste0("May ", oews_year, " ") else "",
         "median pay for that role in the posting's region (hover for the role and area; OEWS, all employers, not just schools), so treat it as a regional estimate, not this job's offer. "),
-        "Teacher salary columns reflect MT DLI Teacher Compensation data (Source: OPI GEMS) and are shown on teaching postings only; Montana publishes no district-level pay data for paraprofessional, bus driver, or other classified roles. OPI Jobs for Teachers rows show the district named on the posting's OPI page; Location keeps OPI's raw city.")),
+        "Teacher salary columns reflect MT DLI Teacher Compensation data (Source: OPI GEMS) and are shown on teaching postings only; Montana publishes no district-level pay data for paraprofessional, bus driver, or other classified roles. OPI Jobs for Teachers rows show the district named on the posting's OPI page; Location keeps OPI's raw city."), last_seen = TRUE),
     # K-12 Districts tab: edjobs's k12_districts_panel() (step 7 slice 2b); this state's text and salary card.
     k12_districts_panel(sort(unique(mapdata2_k12$Name)), c("Billings Public Schools", "Kalispell Public Schools"),
       openings_note = "postings in this week's scrape (all job types) and those new since last week. Posting Data says where they come from: the district's own board, a monitor of its own site (Partial), or only OPI's statewide board (also where the district's board blocked the latest update).",
@@ -640,7 +642,8 @@ server <- function(input, output, session) {
                                     state_name = "Montana", feedback_repo = FEEDBACK_REPO_DEFAULT,
                                     timezone = "America/Denver",
                                     map_view = list(lng = -111.5, lat = 46.8, zoom = 7), he_page_length = 6,
-                                    district_spec = DISTRICT_SPEC, durations_live = LISTING_DURATIONS_LIVE)
+                                    district_spec = DISTRICT_SPEC, durations_live = LISTING_DURATIONS_LIVE,
+                                    presence_repo = "bostickmike/Montana-Education-Jobs-Dashboard")
   k12_not_marked_only <- shared$k12_not_marked_only
   selected_district <- shared$selected_district
   selected_k12_query <- shared$selected_k12_query

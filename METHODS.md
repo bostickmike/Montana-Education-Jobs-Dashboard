@@ -134,6 +134,16 @@ Data](https://nces.ed.gov/ccd/)), or
 current faculty postings divided by the college's full-time instructional staff (IPEDS). It is left blank under
 10 FTE, where a few postings would give a misleading rate.
 
+## Last seen on its board
+
+The K-12 Jobs table's "Last seen on its board" is the latest day the posting was found on its job board. A daily
+check reads every board on the hiring platforms that give each posting a lasting ID (AppliTrack, SchoolSpring, TedK12,
+Tyler Portico and Red Rover) and keeps the days it saw each posting; the date is the later of that and the last
+update. Postings on other boards, and OPI Jobs for Teachers postings, show the date of the last update (twice a week).
+The table still lists a posting until the next update finds it gone: an earlier date than today's, on a board checked
+daily, means the posting has since come down from that board. Measured over 6 updates from 2026-11-17, about 1% of the
+postings shown were already gone from their board by the day before the next update.
+
 ## Listing duration
 
 The Listing Duration tab lists each posting with the first and last update that showed it (`job_duration_spells.csv`,
