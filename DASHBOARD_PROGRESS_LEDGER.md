@@ -2090,6 +2090,13 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
 - [x] Run expectations cleaned up (2026-12-05), as drift #11 lists them: the 20 rows whose `expires` date had passed,
   and `opi_generic_title_wyola_cook`, which errored on 12-03 ("measure gave NA") because Wyola's cook posting has left
   OPI, the end its own note foresees (`run_expectations.csv` 48 -> 27 rows).
+- [x] Pin edjobs 0.172.0 (#178; Mike chose option A of the workspace's
+  `claude-notes/2026-12-05_silent-vs-coverage/README.md`). The silent-source check reads `coverage_calendar.csv`: a
+  source with no rows of its own in the last 4 weekly runs whose own board read postings in each of them is listed
+  apart, in one line, not as needing a look (shared boards don't count). Found 2026-12-05 on WY's Sheridan County SD
+  3. MT unchanged: run on the 12-05 data with 0.172.0, the same 3 sources are listed as in the 12-03 report (Lone
+  Rock, Sun River Valley, University of Providence; their boards read empty). Suite 3,637 passed, 0 failed. No
+  pipeline or app change.
 - [x] 12-03 drift flags with no error ("Our scrape came back empty; OPI filled in"), checked 2026-12-03 evening:
   Lavina, Heart Butte and Monforton were `empty` on 12-03 after `ok` on 12-01 (coverage_calendar.csv). Lavina is a
   real break: the site moved to CyberSchool's newer page builder (text in `.text-module__content`, no list items) and
