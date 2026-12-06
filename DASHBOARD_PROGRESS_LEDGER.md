@@ -2097,6 +2097,13 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   3. MT unchanged: run on the 12-05 data with 0.172.0, the same 3 sources are listed as in the 12-03 report (Lone
   Rock, Sun River Valley, University of Providence; their boards read empty). Suite 3,637 passed, 0 failed. No
   pipeline or app change.
+- [x] Deploy from a `deploy` branch (Mike, 2026-12-06; workspace `claude-notes/2026-12-06_app-data-separation-inventory.md`,
+  decision 2): pin edjobs 0.173.0 (#179) and set `deploy_branch: deploy`. After its data push, the weekly run moves
+  `deploy` up to main (API ref update, fast-forward only), so Connect Cloud redeploys once a run instead of on every
+  push to main; to ship an app change sooner, move `deploy` up to main by hand. `deploy` created at main's tip
+  2026-12-06. `live-check.yml`'s push trigger follows `deploy` (a merge to main no longer redeploys; the weekly run's
+  move is covered by its `workflow_run` trigger). Takes effect when Connect Cloud's Source -> Branch is set to `deploy` (Mike's
+  step). Suite 3,637 passed, 0 failed. No pipeline or app change.
 - [x] 12-03 drift flags with no error ("Our scrape came back empty; OPI filled in"), checked 2026-12-03 evening:
   Lavina, Heart Butte and Monforton were `empty` on 12-03 after `ok` on 12-01 (coverage_calendar.csv). Lavina is a
   real break: the site moved to CyberSchool's newer page builder (text in `.text-module__content`, no list items) and
