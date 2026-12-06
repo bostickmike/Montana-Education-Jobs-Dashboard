@@ -30,10 +30,16 @@ DATA_LOAD_ISSUES <- character(0)
 # validate_and_pad_schema() (edjobs) reports a file's missing columns through this.
 note_load_issue <- function(msg) DATA_LOAD_ISSUES <<- c(DATA_LOAD_ISSUES, msg)
 
+# Where the data files are read from (edjobs 0.174.0): the set the weekly run published on the repo's `data` branch,
+# downloaded when the app starts, else this app's bundled copy, whole (published_app_dir(); the footer then says
+# which date it shows). Every data file below is read through data_file().
+DATA_DIR <- published_app_dir("bostickmike/Montana-Education-Jobs-Dashboard")
+data_file <- function(f) file.path(DATA_DIR, f)
+
 # The tables every state reads the same way (edjobs read_dashboard_tables(), 0.156.0): first_seen_table,
 # qcew_school_pay, the weekly and job-type totals, data_dictionary, he_job_duration_spells, henowsum_he,
 # he_history, k12_recent / he_recent, he_new_this_week, he_faculty_current_counts and source_dates.
-list2env(read_dashboard_tables(on_missing = note_load_issue), environment())
+list2env(read_dashboard_tables(app_dir = DATA_DIR, on_missing = note_load_issue), environment())
 
 
 POSTED_LISTED_NOTE <- paste0(
@@ -86,15 +92,15 @@ PAY_BANDS <- list(
 #--------------------------------------------------
 # Load K-12 data
 #--------------------------------------------------
-combineddata <- read.csv("combinedclean.csv", fileEncoding = "UTF-8")
+combineddata <- read.csv(data_file("combinedclean.csv"), fileEncoding = "UTF-8")
 # An employer's map row can cover several posting names (opi_only_districts.csv
 # Posting_Names: "Northern Cheyenne Trib HS / North Cheyenne Trib Elem" are the
 # Northern Cheyenne Tribal School). Its postings carry the row's name, so the
 # map dot, the Jobs table and "View matching jobs" agree. Display only: the
 # data files keep OPI's names.
 employer_names <- character(0)
-if (file.exists("opi_only_districts.csv")) {
-  .oo <- read.csv("opi_only_districts.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+if (file.exists(data_file("opi_only_districts.csv"))) {
+  .oo <- read.csv(data_file("opi_only_districts.csv"), fileEncoding = "UTF-8", stringsAsFactors = FALSE)
   if ("Posting_Names" %in% names(.oo)) {
     .oo <- .oo[!is.na(.oo$Posting_Names) & nzchar(.oo$Posting_Names), , drop = FALSE]
     .parts <- strsplit(.oo$Posting_Names, " / ", fixed = TRUE)
@@ -147,7 +153,7 @@ combineddata <- combineddata %>%
          `Posted / listed` = date_posted, Link = url,
          Source = Posting_Source, `Identity method` = Posting_Identity_Method)
 
-mapdata2_k12 <- read.csv("salarymap2.csv", fileEncoding = "UTF-8")
+mapdata2_k12 <- read.csv(data_file("salarymap2.csv"), fileEncoding = "UTF-8")
 # The districts whose board blocked the latest update's request (Data_Coverage = BLOCKED_COVERAGE, set by the
 # pipeline, edjobs 0.160.0), named on the Home tab's coverage card.
 blocked_note <- blocked_boards_note(mapdata2_k12, "only postings on OPI's statewide board are counted for %s")
@@ -180,8 +186,8 @@ mapdata2_k12 <- mapdata2_k12 %>%
 # (shown as the popup badge). Optional: absent before the first run that
 # writes it.
 OPI_ONLY_COVERAGE <- "Postings via OPI's statewide board"
-if (file.exists("opi_only_districts.csv")) {
-  opi_only_k12 <- read.csv("opi_only_districts.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+if (file.exists(data_file("opi_only_districts.csv"))) {
+  opi_only_k12 <- read.csv(data_file("opi_only_districts.csv"), fileEncoding = "UTF-8", stringsAsFactors = FALSE)
   if (nrow(opi_only_k12) > 0) {
     # A row's own coverage stands: St. Labre's three schools are "Full" (their Trakstar board is read, 2026-11-23);
     # only a row without one gets the OPI badge (full review 2026-11-27: all were overwritten).
@@ -242,12 +248,12 @@ combineddata <- combineddata %>%
 # (latest_snapshot_per_week()), so a chart has one point a week and "new this week" compares with a week ago.
 # k12_district_weekly_totals, job_duration_spells, k12nowsum, k12_history and k12_teacher_current_counts: edjobs
 # k12_history_tables() (0.158.0); relabel_employer() merges the tribal schools' rows.
-list2env(k12_history_tables(on_missing = note_load_issue, relabel = relabel_employer), environment())
+list2env(k12_history_tables(app_dir = DATA_DIR, on_missing = note_load_issue, relabel = relabel_employer), environment())
 
 
 
 
-k12sum <- read.csv("allsum.csv", fileEncoding = "UTF-8") %>%
+k12sum <- read.csv(data_file("allsum.csv"), fileEncoding = "UTF-8") %>%
   validate_and_pad_schema(c("Broad_Category", "Archive_Date", "District", "sum"), "allsum.csv", on_missing = note_load_issue) %>%
   mutate(District = relabel_employer(str_squish(as.character(District)))) %>%
   group_by(Broad_Category, Archive_Date, District) %>%
@@ -277,10 +283,10 @@ k12sum <- k12sum %>%
 # Load Higher Ed data
 #--------------------------------------------------
 # The college Jobs table: edjobs he_jobs_table() (0.158.0; column types from every row of hedata.xlsx).
-ccdata <- he_jobs_table(first_seen_table = first_seen_table, on_missing = note_load_issue)
+ccdata <- he_jobs_table(app_dir = DATA_DIR, first_seen_table = first_seen_table, on_missing = note_load_issue)
 he_faculty_counts <- summarize_he_faculty_postings(ccdata$Title)
 
-mapdata2_he <- read.csv("salarymap.csv")
+mapdata2_he <- read.csv(data_file("salarymap.csv"))
 # ACS margins of error (edjobs 0.28.0): optional until the first run writes them.
 for (col in c("Median_Household_Income_MOE", "Median_Gross_Rent_MOE", "Mining_Employment_Share_MOE")) if (!col %in% names(mapdata2_he)) mapdata2_he[[col]] <- NA_real_
 mapdata2_he <- mapdata2_he %>%
@@ -320,7 +326,7 @@ ccdata <- ccdata %>%
   select(Institution, Title, Location, Appointment, `Posted Pay`, `Typical pay (est.)`, `Avg. Salary, Full-Time Instructional Staff (IPEDS)`,
          `Posted / listed`, Link, .Pay_Value, .Pay_Unit, .Map_Name, .Job_Type, .Not_Marked)
 
-hesum_he <- read.csv("allsum_he.csv") %>%
+hesum_he <- read.csv(data_file("allsum_he.csv")) %>%
   validate_and_pad_schema(c("Category", "Archive_Date", "Institution", "Job_Type", "sum"), "allsum_he.csv", on_missing = note_load_issue) %>%
   filter(Category != "Uncategorized")
 
@@ -470,6 +476,7 @@ map_county_choices <- county_choices(combined_map_data, "Montana")
 data_sources_footer <- sources_footer(
   "each employer's own job board (every posting links to it) and the Office of Public Instruction's Montana job board.",
   source_dates,
+  published_data_note(DATA_DIR),
   tags$p(paste0("NCES Private School Universe Survey, 2023-24", footer_retrieved("NCES PSS", source_dates), ".")),
   tags$p(paste0("Montana Department of Labor & Industry, Labor Market Information, teacher pay from OPI's GEMS data", footer_retrieved("MT DLI", source_dates),
                 "; Office of Public Instruction, school finance data files", footer_retrieved("OPI finance", source_dates), "."))
@@ -585,7 +592,7 @@ ui <- dashboard_page(
                 "All current public school job openings in Montana with standardized titles, positions, locations, links, and district salary benchmarks.",
                 sources = "each district's own job board and the Office of Public Instruction's Montana job board; Typical pay: BLS Occupational Employment and Wage Statistics; teacher salary columns: Montana Department of Labor & Industry."),
       data_tile("download_history_k12",
-                paste0("Every teaching posting in every update since August 2026", rows_phrase(download_rows("k12jobanalysis.csv")),
+                paste0("Every teaching posting in every update since August 2026", rows_phrase(download_rows(data_file("k12jobanalysis.csv"))),
                        ", with subject categories. Teaching jobs only.")),
       data_tile("download_spells",
                 "Each posting's first and last week on the boards this dashboard tracks, days listed, and subject flags (STEM, SPED, etc.). Not a time-to-fill measure: see the note on the Listing Duration tab."),
@@ -595,7 +602,7 @@ ui <- dashboard_page(
                 sources = "Montana Department of Labor & Industry (teacher pay); OPI school finance data files; NCES Common Core of Data (via the Urban Institute); Census American Community Survey 5-year estimates and SAIPE."),
       data_tile("download_weekly_totals",
                 paste0("Open posting counts per district at each update (twice a week), all job types",
-                       rows_phrase(download_rows("k12_district_weekly_totals.csv", latest_week = TRUE), "observations"),
+                       rows_phrase(download_rows(data_file("k12_district_weekly_totals.csv"), latest_week = TRUE), "observations"),
                        ". Postings, not vacancies."),
                 label = "Weekly Totals (CSV)"),
       data_tile("download_history_he",

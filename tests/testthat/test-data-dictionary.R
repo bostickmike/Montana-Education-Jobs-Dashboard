@@ -67,7 +67,8 @@ test_that("every public research download in app.R corresponds to a documented f
   # Most download handlers live in edjobs's dashboard_server_shared() since step 7 slice 1 (2026-11-21).
   app_lines <- c(readLines(app_path, warn = FALSE), deparse(body(edjobs::dashboard_server_shared), width.cutoff = 500L))
   copy_lines <- grep("file\\.copy\\(", app_lines, value = TRUE)
-  download_files <- unique(sub('.*file\\.copy\\("([^"]+\\.csv)".*', '\\1', copy_lines))
+  # Read through data_file() since edjobs 0.174.0 (the published data folder).
+  download_files <- unique(sub('.*file\\.copy\\((data_file\\()?"([^"]+\\.csv)".*', '\\2', copy_lines))
   download_files <- grep("\\.csv$", download_files, value = TRUE)
 
   # Exclude data_dictionary.csv itself from being self-recursive

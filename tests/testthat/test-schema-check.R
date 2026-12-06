@@ -6,7 +6,7 @@ test_that("every dataset app.R actually reads has a REQUIRED_SCHEMAS entry", {
   skip_if_not(file.exists(app_r_path), "app.R not found -- skipping")
   app_r_text <- paste(readLines(app_r_path, warn = FALSE), collapse = "\n")
 
-  read_targets <- regmatches(app_r_text, gregexpr('read(\\.csv|_xlsx)\\("([^"]+)"', app_r_text))[[1]]
+  read_targets <- regmatches(app_r_text, gregexpr('read(\\.csv|_xlsx)\\((data_file\\()?"([^"]+)"', app_r_text))[[1]]
   file_names <- unique(sub('.*"([^"]+)"$', "\\1", read_targets))
 
   expect_true(length(file_names) > 0)

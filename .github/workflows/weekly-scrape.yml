@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   weekly:
-    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.173.0
+    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.174.0
     with:
       app_dir: Mt_Ed_Jobs
       rmd: Mt_ED_Jobs.Rmd
@@ -57,6 +57,9 @@ jobs:
       # Connect Cloud deploys the app from this branch, not main (Mike, 2026-12-06): pushes to main don't redeploy; the
       # run's last step moves it up to main (fast-forward), one redeploy a run. Push main to it by hand to ship sooner.
       deploy_branch: deploy
+      # The app's data files go to this branch after the data push (edjobs 0.174.0): the app reads them at start
+      # (published_app_dir()), so a data update needs no redeploy; it falls back to its bundled copy.
+      data_branch: data
     secrets:
       CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
       BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
