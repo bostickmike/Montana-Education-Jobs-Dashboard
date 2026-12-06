@@ -9,9 +9,10 @@ on:
   workflow_run:
     workflows: ["Weekly job data refresh"]
     types: [completed]
-  # After a merge that changes the deployed app folder.
+  # After a push that changes the deployed app folder. Connect Cloud deploys from the deploy branch since 2026-12-06,
+  # not main (a hand push; the weekly run's API move starts no workflow, workflow_run above covers it).
   push:
-    branches: [main]
+    branches: [deploy]
     paths: ['Mt_Ed_Jobs/**']
   # Once a day as well. GitHub often starts it hours late.
   schedule:
