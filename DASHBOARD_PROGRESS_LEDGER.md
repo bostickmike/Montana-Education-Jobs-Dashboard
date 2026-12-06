@@ -2097,6 +2097,15 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   3. MT unchanged: run on the 12-05 data with 0.172.0, the same 3 sources are listed as in the 12-03 report (Lone
   Rock, Sun River Valley, University of Providence; their boards read empty). Suite 3,637 passed, 0 failed. No
   pipeline or app change.
+- [x] The app reads its data from the `data` branch (Mike, 2026-12-06, decision 1; workspace
+  `claude-notes/2026-12-06_app-data-separation-inventory.md`, "Built 12-06"): pin edjobs 0.174.0 (#180), set
+  `data_branch: data`. After the data push the weekly run commits the app folder's tracked .csv/.xlsx files with
+  `published_manifest.csv` to `data`; app.R calls `published_app_dir()` once at start and reads every data file from
+  the folder it returns (all or nothing; falls back to the bundled copy, with the footer line "Showing data from
+  <date>; the latest update couldn't be loaded."). `data` seeded by hand 2026-12-06 (33 files with the manifest). Checked: app booted
+  from bundled vs published copy, every data object identical (MT 74 objects). Tests and the data-quality sweep read the
+  working tree (`EDJOBS_APP_DATA=bundled`); the two tests that scan app.R for file names accept `data_file("...")`.
+  Suite 3,637 passed, 0 failed.
 - [x] Deploy from a `deploy` branch (Mike, 2026-12-06; workspace `claude-notes/2026-12-06_app-data-separation-inventory.md`,
   decision 2): pin edjobs 0.173.0 (#179) and set `deploy_branch: deploy`. After its data push, the weekly run moves
   `deploy` up to main (API ref update, fast-forward only), so Connect Cloud redeploys once a run instead of on every
