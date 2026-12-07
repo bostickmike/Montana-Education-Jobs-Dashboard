@@ -2087,6 +2087,9 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   the blocking data-quality sweep, and `test-app-reactives.R`) didn't accept `edjobs::BLOCKED_COVERAGE`, which 13
   boards carried in this run: the 12-07 run would have stopped before committing. Suite on the rehearsal's data with
   the fixes: 0 failed.
+- [x] The 2026-12-07 weekly run wrote `Board_Unchanged_Since` (127 of 1,262 combinedclean.csv rows, dates 08-25 to
+  10-20) and published to `data` (58fb73b; the live app showed Refreshed on December 7 with no "couldn't be loaded"
+  line). `test-data-dictionary.R`'s `pending` list is empty again (dictionary test: 137 passed).
 - [x] Run expectations cleaned up (2026-12-05), as drift #11 lists them: the 20 rows whose `expires` date had passed,
   and `opi_generic_title_wyola_cook`, which errored on 12-03 ("measure gave NA") because Wyola's cook posting has left
   OPI, the end its own note foresees (`run_expectations.csv` 48 -> 27 rows).
