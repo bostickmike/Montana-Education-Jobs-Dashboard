@@ -98,7 +98,7 @@
     },
     "Matrix": {
       "Source": "CRAN",
-      "Repository": "https://packagemanager.posit.co/cran/latest",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Package": "Matrix",
         "Version": "1.7-6",
@@ -212,7 +212,7 @@
       "description": {
         "Package": "S7",
         "Title": "An Object Oriented System Meant to Become a Successor to S3 and\nS4",
-        "Version": "1.0.0",
+        "Version": "1.0.1",
         "Authors@R": "c(\n    person(\"Object-Oriented Programming Working Group\", role = \"cph\"),\n    person(\"Davis\", \"Vaughan\", role = \"aut\"),\n    person(\"Jim\", \"Hester\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-2739-7082\")),\n    person(\"Tomasz\", \"Kalinowski\", role = \"aut\"),\n    person(\"Will\", \"Landau\", role = \"aut\"),\n    person(\"Michael\", \"Lawrence\", role = \"aut\"),\n    person(\"Martin\", \"Maechler\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-8685-9910\")),\n    person(\"Luke\", \"Tierney\", role = \"aut\"),\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0003-4757-117X\"))\n  )",
         "Description": "A new object oriented programming system designed to be a\n    successor to S3 and S4. It includes formal class, generic, and method\n    specification, and a limited form of multiple dispatch. It has been\n    designed and implemented collaboratively by the R Consortium\n    Object-Oriented Programming Working Group, which includes\n    representatives from R-Core, 'Bioconductor', 'Posit'/'tidyverse', and\n    the wider R community.",
         "License": "MIT + file LICENSE",
@@ -230,12 +230,12 @@
         "Encoding": "UTF-8",
         "Config/roxygen2/version": "8.1.1",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-16 14:24:07 UTC; hadleywickham",
+        "Packaged": "2026-12-04 19:49:01 UTC; hadleywickham",
         "Author": "Object-Oriented Programming Working Group [cph],\n  Davis Vaughan [aut],\n  Jim Hester [aut] (ORCID: <https://orcid.org/0000-0002-2739-7082>),\n  Tomasz Kalinowski [aut],\n  Will Landau [aut],\n  Michael Lawrence [aut],\n  Martin Maechler [aut] (ORCID: <https://orcid.org/0000-0002-8685-9910>),\n  Luke Tierney [aut],\n  Hadley Wickham [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4757-117X>)",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "RSPM",
-        "Date/Publication": "2026-11-19 08:40:02 UTC",
-        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-11-20 03:55:10 UTC; unix"
+        "Date/Publication": "2026-12-04 23:10:13 UTC",
+        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-05 03:32:54 UTC; unix"
       }
     },
     "askpass": {
@@ -1014,7 +1014,7 @@
         "Depends": "R (>= 4.5.0)",
         "Encoding": "UTF-8",
         "Roxygen": "list(markdown = TRUE)",
-        "Imports": "datasets, dplyr, htmltools, httr2, jsonlite, lubridate,\nmagrittr, readxl, rvest, scales, stringr, stats, survival,\ntidyr, utils, xml2",
+        "Imports": "datasets, dplyr, htmltools, httr2, jsonlite, lubridate,\nmagrittr, readxl, rvest, scales, stringr, stats, survival,\ntidyr, tools, utils, xml2",
         "Suggests": "bslib, chromote, codetools, curl, DT, ggplot2, grid, knitr,\nleaflet, plotly, rmarkdown, shiny, shinycssloaders,\nshinyWidgets, testthat (>= 3.0.0), withr, writexl, yaml",
         "VignetteBuilder": "knitr",
         "Config/testthat/edition": "3",
@@ -1034,10 +1034,10 @@
         "GithubRef": "v0.174.0",
         "GithubSHA1": "f4e6e2103fb4db646f9aca56da574698a1c6025d",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-05 06:01:21 UTC; mikebostick",
+        "Packaged": "2026-12-07 21:12:08 UTC; runner",
         "Author": "Mike Bostick [aut, cre]",
         "Maintainer": "Mike Bostick <michael.bostick@montana.edu>",
-        "Built": "R 4.6.2; ; 2026-12-05 06:01:22 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-07 21:12:11 UTC; unix"
       }
     },
     "evaluate": {
@@ -1270,8 +1270,8 @@
       }
     },
     "ggplot2": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/latest",
       "description": {
         "Package": "ggplot2",
         "Title": "Create Elegant Data Visualisations Using the Grammar of Graphics",
@@ -1297,9 +1297,9 @@
         "Packaged": "2026-12-02 08:50:17 UTC; thomas",
         "Author": "Hadley Wickham [aut] (ORCID: <https://orcid.org/0000-0003-4757-117X>),\n  Winston Chang [aut] (ORCID: <https://orcid.org/0000-0002-1576-2126>),\n  Lionel Henry [aut],\n  Thomas Lin Pedersen [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  Kohske Takahashi [aut],\n  Claus Wilke [aut] (ORCID: <https://orcid.org/0000-0002-7470-9261>),\n  Kara Woo [aut] (ORCID: <https://orcid.org/0000-0002-5125-4188>),\n  Hiroaki Yutani [aut] (ORCID: <https://orcid.org/0000-0002-3385-7233>),\n  Dewey Dunnington [aut] (ORCID: <https://orcid.org/0000-0002-9415-4582>),\n  Teun van den Brand [aut] (ORCID:\n    <https://orcid.org/0000-0002-9335-7468>),\n  Posit, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-03 13:50:12 UTC",
-        "Built": "R 4.6.2; ; 2026-12-03 16:38:19 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-12-04 03:51:21 UTC; unix"
       }
     },
     "glue": {
@@ -2142,13 +2142,13 @@
       }
     },
     "openssl": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Package": "openssl",
         "Type": "Package",
         "Title": "Toolkit for Encryption, Signatures and Certificates Based on\nOpenSSL",
-        "Version": "2.6.0",
+        "Version": "3.0.0",
         "Authors@R": "c(person(\"Jeroen\", \"Ooms\", role = c(\"aut\", \"cre\"), email = \"jeroenooms@gmail.com\",\n    comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Oliver\", \"Keyes\", role = \"ctb\"))",
         "Description": "Bindings to OpenSSL libssl and libcrypto, plus custom SSH key parsers.\n    Supports RSA, DSA and EC curves P-256, P-384, P-521, and curve25519. Cryptographic\n    signatures can either be created and verified manually or via x509 certificates. \n    AES can be used in cbc, ctr or gcm mode for symmetric encryption; RSA for asymmetric\n    (public key) encryption or EC for Diffie Hellman. High-level envelope functions \n    combine RSA and AES for encrypting arbitrary sized data. Other utilities include key\n    generators, hash functions (md5, sha1, sha256, etc), base64 encoder, a secure random\n    number generator, and 'bignum' math methods for manually performing crypto \n    calculations on large multibyte integers.",
         "License": "MIT + file LICENSE",
@@ -2161,12 +2161,12 @@
         "Encoding": "UTF-8",
         "Config/roxygen2/version": "8.0.0",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-16 17:49:35 UTC; jeroen",
+        "Packaged": "2026-12-07 03:02:49 UTC; jeroen",
         "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Oliver Keyes [ctb]",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-11-17 07:50:17 UTC",
-        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-11-18 04:34:53 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-07 05:00:03 UTC",
+        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-07 21:11:14 UTC; unix"
       }
     },
     "otel": {
@@ -2540,7 +2540,7 @@
         "Author": "Thomas Lin Pedersen [cre, aut] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  Maxim Shemanarev [aut, cph] (Author of AGG),\n  Tony Juricic [ctb, cph] (Contributor to AGG),\n  Milan Marusinec [ctb, cph] (Contributor to AGG),\n  Spencer Garrett [ctb] (Contributor to AGG),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Repository": "RSPM",
         "Date/Publication": "2026-03-23 08:50:08 UTC",
-        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-11-22 05:16:07 UTC; unix"
+        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-04 09:04:41 UTC; unix"
       }
     },
     "rappdirs": {
@@ -2984,8 +2984,8 @@
       }
     },
     "sf": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/latest",
       "description": {
         "Package": "sf",
         "Version": "1.1-4",
@@ -3011,9 +3011,9 @@
         "Packaged": "2026-12-02 14:12:03 UTC; edzer",
         "Author": "Edzer Pebesma [aut, cre] (ORCID:\n    <https://orcid.org/0000-0001-8049-7069>),\n  Roger Bivand [ctb] (ORCID: <https://orcid.org/0000-0003-2392-6140>),\n  Etienne Racine [ctb],\n  Michael Sumner [ctb],\n  Ian Cook [ctb],\n  Tim Keitt [ctb],\n  Robin Lovelace [ctb],\n  Hadley Wickham [ctb],\n  Jeroen Ooms [ctb] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Kirill Müller [ctb],\n  Thomas Lin Pedersen [ctb],\n  Dan Baston [ctb],\n  Dewey Dunnington [ctb] (ORCID: <https://orcid.org/0000-0002-9415-4582>),\n  Alexandre Courtiol [ctb] (ORCID:\n    <https://orcid.org/0000-0003-0637-2959>)",
         "Maintainer": "Edzer Pebesma <edzer.pebesma@uni-muenster.de>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-03 13:50:02 UTC",
-        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-03 16:38:36 UTC; unix"
+        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-04 03:53:54 UTC; unix"
       }
     },
     "shiny": {
@@ -3266,8 +3266,8 @@
       }
     },
     "systemfonts": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/latest",
       "description": {
         "Type": "Package",
         "Package": "systemfonts",
@@ -3293,9 +3293,9 @@
         "Packaged": "2026-12-02 09:58:35 UTC; thomas",
         "Author": "Thomas Lin Pedersen [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  Jeroen Ooms [aut] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Devon Govett [aut] (Author of font-manager),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-03 03:40:02 UTC",
-        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-03 16:37:23 UTC; unix"
+        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-04 03:47:35 UTC; unix"
       }
     },
     "terra": {
@@ -3358,7 +3358,7 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "RSPM",
         "Date/Publication": "2026-11-20 14:50:02 UTC",
-        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-11-22 05:03:22 UTC; unix"
+        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-04 08:48:30 UTC; unix"
       }
     },
     "tibble": {
@@ -3745,8 +3745,8 @@
       }
     },
     "watcher": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/latest",
       "description": {
         "Type": "Package",
         "Package": "watcher",
@@ -3772,9 +3772,9 @@
         "Packaged": "2026-12-02 11:45:27 UTC; cg334",
         "Author": "Charlie Gao [aut, cre] (ORCID: <https://orcid.org/0000-0002-0750-061X>),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>),\n  Enrico M. Crisostomo [cph] (libfswatch library),\n  Alan Dipert [cph] (libfswatch library)",
         "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-03 04:00:02 UTC",
-        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-03 16:37:55 UTC; unix"
+        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-04 03:51:25 UTC; unix"
       }
     },
     "withr": {
@@ -3948,76 +3948,76 @@
   },
   "files": {
     "allnow_he.csv": {
-      "checksum": "446070ce849098b08727b63287c29a4a"
+      "checksum": "2d7bc5941d1d394c8c9186ff1e3ca47a"
     },
     "allnow.csv": {
-      "checksum": "e7772736afca51ad9e7d1c988f586aaa"
+      "checksum": "9f9916899e533126d42c516069926d58"
     },
     "allsum_he.csv": {
-      "checksum": "e45bb685d9e93aaf716a18a2a10e12af"
+      "checksum": "c2a234363d3ed769c7b3b583d8284db0"
     },
     "allsum.csv": {
-      "checksum": "95a456e3a17c263cd49c26e80b46bf73"
+      "checksum": "4be5da2beb5f9031f8ddc6172dfdbce4"
     },
     "app.R": {
       "checksum": "b34e12d9416b675eb92982a61eb54854"
     },
     "combinedclean.csv": {
-      "checksum": "c31a21ae2f0e5f0c70b0479fc821b966"
+      "checksum": "864eeab7bc857fb49e83dc84b27e0937"
     },
     "data_dictionary.csv": {
-      "checksum": "76a47f554557455098cd896b6e16e7a6"
+      "checksum": "a8d28e2b924b5a99baff3b817e636d89"
     },
     "district_towns.csv": {
       "checksum": "4d6e333b90f88ff9915711ff0d6aa962"
     },
     "facultydata.csv": {
-      "checksum": "73baa860a7320135e45a8f2cee986a66"
+      "checksum": "696182d249697e1d3893817ea0aa4d0b"
     },
     "he_institution_weekly_totals.csv": {
-      "checksum": "5f7f956b164a36a6ed4a82e2b60a276b"
+      "checksum": "b7a1c1116a8b22bed084bd520f2066f5"
     },
     "he_job_duration_spells.csv": {
-      "checksum": "815809270f4e2aa0a4d1278943c99562"
+      "checksum": "a6ffc8113ef478f269c35d57ba193559"
     },
     "he_jobtype_weekly_totals.csv": {
-      "checksum": "4acb5a9fbee63fdf181aea57a14768cd"
+      "checksum": "927f6a18abd5c8af0f94b3696273a42f"
     },
     "he_recent_postings.csv": {
-      "checksum": "71e3021bea749a73db1740e90358c4a4"
+      "checksum": "04e52e9c4d23a84384db916726c95ddc"
     },
     "hedata.xlsx": {
-      "checksum": "87a439b04f1589eaf79dd3d90c564181"
+      "checksum": "5d6fe7a6c25afe76fb680e26cbfdfc7c"
     },
     "ipeds_staff_salaries.csv": {
       "checksum": "a87128dc2e9046938dc7e5cf0397672f"
     },
     "job_duration_spells.csv": {
-      "checksum": "5cdf2d3f5e326d3a877174274ccda021"
+      "checksum": "52e2237c62eda9a1c09aea70b043b7c2"
     },
     "k12_district_weekly_totals.csv": {
-      "checksum": "5c2f760096eee2cc965885ae596eabfd"
+      "checksum": "192e4eddd2e2600dd75756842b5d7cbe"
     },
     "k12_jobtype_weekly_totals.csv": {
-      "checksum": "7ec5b7332b41dd80f32d52763c338b79"
+      "checksum": "411cc14777414dc7b62494fd67bb9da7"
     },
     "k12_recent_postings.csv": {
-      "checksum": "420ad8a8cf579b4a075413d099913e4e"
+      "checksum": "0f0e75252b4abd39cc71dbd2f1fb1fbf"
     },
     "k12_salary_history.csv": {
       "checksum": "250fdf03f0c20fa6a81cac62ad2eb6b2"
     },
     "k12jobanalysis.csv": {
-      "checksum": "8f383d425c2506428654306f0aec631b"
+      "checksum": "a4d40a48bb05e96e837b0b3f2d3e76c4"
     },
     "listing_durations_he.csv": {
-      "checksum": "3edf54ee909dbe02fc06cf9a6e7d508f"
+      "checksum": "9111c406d2dce972205c17922c9e0136"
     },
     "listing_durations_k12.csv": {
-      "checksum": "10911bf78b5da8dfe8c47e00de19fd13"
+      "checksum": "4c2bbfaa04103b4d58b3862d1482cfbd"
     },
     "llm_extract_shadow.csv": {
-      "checksum": "7ac8d18893c37f3eea3493da5e36c2cc"
+      "checksum": "275e053ca6dd3de5c8c2602e158bc95c"
     },
     "mt_district_crosswalk.csv": {
       "checksum": "375b4b5d216c0a38ff5fe0912309229a"
@@ -4029,10 +4029,10 @@
       "checksum": "989b4a9926d3effe643f7164971d08b2"
     },
     "opi_only_districts.csv": {
-      "checksum": "10da685e20812516107610d427a0d820"
+      "checksum": "69d6b03e44e9f4d7bdb957695c6b3bc3"
     },
     "posting_first_seen.csv": {
-      "checksum": "faf2393c194e0ffb9941af0f96852770"
+      "checksum": "e982a00992df556ffaad56ecd57dc3c1"
     },
     "qcew_county_school_pay.csv": {
       "checksum": "106d551bb8f080d6b5996612a408d163"
@@ -4041,10 +4041,10 @@
       "checksum": "d2a0da2764d7ca533ecd7a5e40eba732"
     },
     "salarymap2.csv": {
-      "checksum": "8863ccf02d1f8b6477512fb565db5ff4"
+      "checksum": "0f79527ea77b8ee3ac8abba2c1fecef7"
     },
     "source_retrieved_dates.csv": {
-      "checksum": "40511ebd0c1ead104892f1c0ab71e28c"
+      "checksum": "d4a10d3df5280ed6f66d7a265f699eb7"
     }
   },
   "users": null
