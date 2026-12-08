@@ -198,7 +198,7 @@ keyless) or an LLM vision call, not the text-extraction path.
 
 | District | County | Page | Note | Status |
 |---|---|---|---|---|
-| Box Elder Public Schools #13 | Hill | district site | real, separate district; employment "page" is a static flyer image with no real text | HELD (2026-12-08): AppliTrack tenant `boxelder` (Box Elder, MT 59521), 5 rows, but two are drafts ("test", "Copy Of Athletic Coach"); adopt once drafts are filtered |
+| Box Elder Public Schools #13 | Hill | district site | real, separate district; employment "page" is a static flyer image with no real text | ✅ **Adopted** (2026-12-08, after Batch 27): `AppliTrack` tenant `boxelder` (Box Elder, MT 59521), 5 rows. The draft titled "test" is dropped by edjobs 0.177.0 `is_placeholder_posting()`; "Copy Of ..." titles are real postings on AppliTrack boards. Both LEAs (Elem + H S) in `MT_CCD_LEA_MAP` |
 
 ---
 
@@ -299,7 +299,7 @@ TODO/RECHECK rows and the 100+ student districts, `small/` for the rest; `claude
 for the Drive-folder districts). Before the batch: 95.9% of CCD students under a registry board, 96 map entities
 (6,088 students) under none.
 - Adopted: Somers, Anderson, Harlowton, Geraldine, Melville (see their rows).
-- Held: Box Elder (AppliTrack drafts). Twin Bridges (reader unproven on a page with postings).
+- Box Elder adopted later the same day (edjobs 0.177.0 drops its "test" draft). Held: Twin Bridges (reader unproven on a page with postings).
 - Drive folders (Troy, Eureka, Plains): measured against OPI, not built. A folder doesn't say a job is still open;
   only Troy's football coach could be checked, and OPI already lists it. Revisit if a district states closing dates.
 - Site corrections: Fortine is Google Sites (`fortineschool.net`); Dodson is `dodson.k12.mt.us`; Vida is

@@ -4,11 +4,18 @@
 # district (live 2026-11-02), direct postings from the committed 2026-10-27
 # week, and the real registry.
 
-xw_fixture <- function() {
+# The registry as these fixtures see it: Box Elder Public Schools was added 2026-12-08, after the fixtures were
+# captured, and these tests use its LEAs as the example of a town no board covers.
+FIXTURE_UNSCRAPED <- "Box Elder Public Schools"
+fixture_registry <- function() {
+  reg <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
+  reg[!reg$District %in% FIXTURE_UNSCRAPED, , drop = FALSE]
+}
+xw_fixture <- function(registry = fixture_registry(),
+                       lea_map = MT_CCD_LEA_MAP[setdiff(names(MT_CCD_LEA_MAP), FIXTURE_UNSCRAPED)]) {
   build_mt_district_crosswalk(
     read.csv(test_path("fixtures", "ccd_mt_directory_2024_crosswalk_towns.csv"), stringsAsFactors = FALSE),
-    read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE),
-    MT_CCD_LEA_MAP)
+    registry, lea_map)
 }
 row_of <- function(xw, name) xw[xw$OPI_District == name, , drop = FALSE]
 
@@ -32,6 +39,13 @@ test_that("the crosswalk ties a town's other half to the registry district that 
   expect_false(any(c("Big Country Coop", "Yellowstone Boys & Girls Ranch", "Custer") %in% xw$OPI_District))
 })
 
+test_that("with the real registry, Box Elder's two LEAs are Box Elder Public Schools, not Rocky Boy's", {
+  xw <- xw_fixture(read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE), MT_CCD_LEA_MAP)
+  expect_equal(row_of(xw, "Box Elder Elem")$Registry_District, "Box Elder Public Schools")
+  expect_equal(row_of(xw, "Box Elder H S")$Registry_District, "Box Elder Public Schools")
+  expect_equal(row_of(xw, "Rocky Boy H S")$Registry_District, "Rocky Boy Public Schools")
+})
+
 test_that("a district name CCD gives twice resolves to the registry district, never to an extra map dot", {
   xw <- xw_fixture()
   cw <- row_of(xw, "Cottonwood Elem")
@@ -42,7 +56,7 @@ test_that("a district name CCD gives twice resolves to the registry district, ne
 reconcile_fixture <- function(direct = read.csv(test_path("fixtures", "direct_postings_2026-10-27_reconcile.csv"),
                                                 stringsAsFactors = FALSE),
                               today = as.Date("2026-11-02"),
-                              registry = read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)) {
+                              registry = fixture_registry()) {
   opi <- read.csv(test_path("fixtures", "opi_postings_2026-11-02_reconcile.csv"), stringsAsFactors = FALSE)
   opi$District <- opi$location
   list(opi = opi, direct = direct,
@@ -180,7 +194,9 @@ test_that("without OPI_District a posting falls back to its town, conservatively
 test_that("old OPI postings with no detail-page district get the one employer their location names", {
   # Locations as OPI wrote them in archives before 2026-11-01 (the 10-27 archive);
   # the 11-03 archive gives the same postings' districts. Places with two or more
-  # employers (Box Elder, Eureka, Troy, Itinerant) stay unresolved.
+  # employers (Eureka, Troy, Itinerant) stay unresolved. Box Elder has a registry district since 2026-12-08, so its
+  # town is that district's: the 7 archived "Box Elder" OPI postings (08-18 to 10-27) are all Box Elder Elem / H S
+  # on the 11-03 detail pages, none Rocky Boy's.
   xw <- read.csv(here::here("Mt_Ed_Jobs", "mt_district_crosswalk.csv"), stringsAsFactors = FALSE)
   reg <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
   loc <- c("Busby, Mt.", "Vida", "841 Bear Canyon Road", "10 miles North of Troy, MT", "Wilsall", "Montana City",
@@ -191,7 +207,8 @@ test_that("old OPI postings with no detail-page district get the one employer th
   expect_equal(a$Map_Entity[2:4], c("Vida Elem", "LaMotte Elem", "McCormick Elem"))
   expect_equal(a$Registry_District[5:7], c("Shields Valley Public Schools", "Montana City Elementary School District #27",
                                            "St. Ignatius School District"))
-  expect_true(all(is.na(a$Map_Entity[8:11]) & is.na(a$OPI_District_Used[8:11])))
+  expect_equal(a$Registry_District[8], "Box Elder Public Schools")
+  expect_true(all(is.na(a$Map_Entity[9:11]) & is.na(a$OPI_District_Used[8:11])))
   # A detail-page district always wins over the location.
   b <- assign_opi_districts(data.frame(location = "Vida", District = "Vida", OPI_District = "Circle Elem",
                                        stringsAsFactors = FALSE), xw, reg)

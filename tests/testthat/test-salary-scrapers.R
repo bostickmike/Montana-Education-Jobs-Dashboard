@@ -142,7 +142,8 @@ test_that("MT_DLI_DISTRICT_MAP covers a real subset of the registered districts,
                      "Savage Public Schools",
                      # Batch 27 (2026-12-08), DLI lookup not done yet:
                      "Anderson School District 41", "Somers Lakeside School District 29",
-                     "Harlowton Public Schools", "Geraldine Public Schools", "Melville School"))
+                     "Harlowton Public Schools", "Geraldine Public Schools", "Melville School",
+                     "Box Elder Public Schools"))
 })
 
 # ---------------------------------------------------------------------------
