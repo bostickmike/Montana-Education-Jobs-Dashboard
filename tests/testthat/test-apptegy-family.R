@@ -494,7 +494,7 @@ test_that("registry list rules: only on family districts, each rule a valid perl
   expect_equal(names(rules), c("District", "List_Start", "List_Stop", "List_Skip"))
   expect_false(anyDuplicated(rules$District) > 0)
   rules <- rules[!is.na(rules$List_Start) | !is.na(rules$List_Stop) | !is.na(rules$List_Skip), ]
-  expect_equal(nrow(rules), 10)
+  expect_equal(nrow(rules), 13)
   # Rules are read by the family routines that use the shared title line filter.
   rule_platforms <- c(names(APPTEGY_FAMILY_MODES), "GoogleSites", "Finalsite", "WordPress", "Edlio", "Joomla",
                       "CyberSchoolText", "GoogleDoc")
@@ -543,4 +543,30 @@ test_that("parse_apptegy_postings: Seeley Lake Elementary #34", {
 test_that("parse_apptegy_postings: Helena Flats School District #15", {
   r <- apptegy_parse("Helena Flats School District #15", test_path("fixtures", "apptegy_helenaflats_rendered_2026-11-14.txt"))
   expect_equal(r$Title, c("Maintenance/Custodial Supervisor", "Special Education Paraprofessional", "Substitutes Needed"))
+})
+
+# Batch 27 (2026-12-08; claude-notes/2026-12-08_mt-coverage/recheck/): today's page, and for the boards empty today a
+# web.archive.org copy from when they listed openings (text of the archived page, or its HTML for page-builder sites).
+test_that("parse_apptegy_postings: Somers Lakeside School District 29", {
+  r <- apptegy_parse("Somers Lakeside School District 29", test_path("fixtures", "apptegy_somers_rendered_2026-12-08.txt"))
+  expect_equal(r$Title, "Kitchen Help team member")   # the page names the opening in a sentence
+})
+
+test_that("parse_apptegy_postings: Harlowton Public Schools", {
+  expect_equal(nrow(apptegy_parse("Harlowton Public Schools", test_path("fixtures", "apptegy_harlowton_rendered_2026-12-08.txt"))), 0)
+  r <- apptegy_parse("Harlowton Public Schools", test_path("fixtures", "apptegy_harlowton_wayback_2023-06-02.txt"))
+  expect_equal(nrow(r), 11)
+  expect_true(all(c("Kitchen staff", "4th Grade Classroom Teacher at Hillcrest Elementary full time", "CTE Teacher") %in% r$Title))
+})
+
+test_that("parse_apptegy_postings: Geraldine Public Schools", {
+  expect_equal(nrow(apptegy_parse("Geraldine Public Schools", test_path("fixtures", "geraldine_apptegy_pagedata_2026-12-08.html"))), 0)
+  r <- apptegy_parse("Geraldine Public Schools", test_path("fixtures", "geraldine_apptegy_pagedata_wayback_2026-02-12.html"))
+  expect_equal(r$Title, c("Elementary Teacher", "Long Term Substitute Cook"))
+})
+
+test_that("parse_apptegy_postings: Melville School", {
+  expect_equal(nrow(apptegy_parse("Melville School", test_path("fixtures", "apptegy_melville_rendered_2026-12-08.txt"))), 0)
+  r <- apptegy_parse("Melville School", test_path("fixtures", "apptegy_melville_wayback_2025-07-11.txt"))
+  expect_equal(r$Title, c("Certified teacher", "Full-time paraprofessional"))
 })

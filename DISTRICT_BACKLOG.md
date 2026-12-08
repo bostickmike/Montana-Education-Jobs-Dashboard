@@ -102,10 +102,10 @@ named titles show up with a marker → direct scraper; without a marker → LLM.
 | Montana City Elementary School District #27 | Jefferson | `mtcityschool.net/District/Jobs/` | CyberSchool CMS (/District/Jobs/); read by the CyberSchool family since 2026-11-21 (board empty when adopted and since) | ✅ **Adopted** (2026-10-28, Batch 22) |
 | Circle Public Schools | McCone | `circleschools.org/employment-opportunities.html` | Weebly CMS; generic personnel application links only; checked 2026-10-21 | RECHECK |
 | Whitewater School District | Phillips | `whitewater.k12.mt.us/employment` | Finalsite CMS (#fsEl_3056); 3 active positions (substitutes, bus drivers, custodians) | ✅ **Adopted** (2026-10-21, Batch 9) |
-| Geraldine Public Schools | Chouteau | `geraldine.k12.mt.us/o/geraldine-ps/page/employment` | Apptegy; generic Teacher/Classified application forms only; checked 2026-10-21 | TODO |
+| Geraldine Public Schools | Chouteau | `geraldine.k12.mt.us/o/geraldine-ps/page/employment` | Apptegy; generic Teacher/Classified application forms only; checked 2026-10-21 | ✅ **Adopted** (2026-12-08, Batch 27): `ApptegyPageBuilder`; empty today, rules read 1-2 postings from each 2026 web.archive.org copy |
 | Denton Public Schools | Fergus | `denton.k12.mt.us/District/Jobs/` | CyberSchool CMS (/District/Jobs/); read by the CyberSchool family since 2026-11-21 (board empty when adopted and since) | ✅ **Adopted** (2026-10-28, Batch 22) |
 | Vaughn Elementary School District #74 | Cascade | `vaughnschool.com/District/Jobs/` | CyberSchool CMS; 1 active position (Substitutes Needed) | ✅ **Adopted** (2026-10-22, Batch 14) |
-| Harlowton Public Schools | Wheatland | `harlowton.k12.mt.us/page/employment` | Apptegy site with salary schedule; 0 active job titles under Certified Positions; rechecked 2026-10-21 | TODO |
+| Harlowton Public Schools | Wheatland | `harlowton.k12.mt.us/page/employment` | Apptegy site with salary schedule; 0 active job titles under Certified Positions; rechecked 2026-10-21 | ✅ **Adopted** (2026-12-08, Batch 27): `Apptegy`; empty today, a 2023 archived copy reads 11 postings |
 | Chester-Joplin-Inverness (CJI) | Liberty | `cji.k12.mt.us/page/employmentcji` | Apptegy site links live PDF vacancy notice; 5 active positions (Math Teacher, Activities Coord, Admin Assistant, Custodial/Teacher Subs) | ✅ **Adopted** (2026-10-28, Batch 23) |
 | Clancy Elementary School District #1 | Jefferson | `clancyschool.org/District/Jobs/` | CyberSchool CMS (/District/Jobs/); read by the CyberSchool family since 2026-11-21 (board empty when adopted and since) | ✅ **Adopted** (2026-10-28, Batch 22) |
 | Seeley Lake Elementary #34 | Missoula | `sleonline.org/page/join-our-team` | Apptegy site; 1 active position (Substitute (All Areas)); checked 2026-10-21 | ✅ **Adopted** (2026-10-21, Batch 12) |
@@ -128,17 +128,17 @@ named titles show up with a marker → direct scraper; without a marker → LLM.
 | Lavina Public Schools | Golden Valley | `lavinapublicschools.com/District/2269-Untitled.html` | CyberSchool CMS; 2 active positions (JH Assistant Volleyball/Football Coaches) | ✅ **Adopted** (2026-10-22, Batch 17) |
 | Pleasant Valley School District #27 | Flathead | `pvsmt.org/employment-opportunities.html` | Weebly CMS; clean page marker ("No opening at this time"); extracts postings on demand | ✅ **Adopted** (2026-10-22, Batch 18) |
 | Bainville K-12 Schools | Roosevelt | `bainvilleschool.com/page/employment` | Apptegy site links live Google Docs for certified/classified vacancies; 7 active positions (Art, History, Elem Teacher, Para, Subs) | ✅ **Adopted** (2026-10-28, Batch 23) |
-| Twin Bridges K-12 Schools | Madison | `twinbridges.k12.mt.us/page/employment-opportunities` | Apptegy site; 0 positions listed under 2026-2027 vacancies; checked 2026-10-21 | TODO |
+| Twin Bridges K-12 Schools | Madison | `twinbridges.k12.mt.us/page/employment-opportunities` | Apptegy site; 0 positions listed under 2026-2027 vacancies; checked 2026-10-21 | TODO (rechecked 2026-12-08: still 0 under its "positions open" line; no archived copy, so the reader is unproven on a page with postings) |
 | Troy School District #1 | Lincoln | `troyk12.org/documents/about-our-district/employment/377243` | Apptegy site; "Vacancy Announcements" links directly to Google Drive folder (`1CdUiMRs63JU5xLbNkLaJ1r3HndXnnQpS`); rechecked 2026-10-29 | BLOCKED (Group 6) |
 | Opheim Public Schools | Valley | `sites.google.com/site/opheimschool/office` | Google Sites; 3 active positions (Substitute Teacher, Substitute Bus Driver, Music Teacher) | ✅ **Adopted** (2026-10-22, Batch 15) |
-| Anderson School District #41 | Gallatin | `andersonmt.org/careers` | ParentSquare CMS; recruiting prose copy only ("Come Work With Us"), no specific openings listed; checked 2026-10-28 | RECHECK |
+| Anderson School District #41 | Gallatin | `andersonmt.org/careers` | ParentSquare CMS; recruiting prose copy only ("Come Work With Us"), no specific openings listed; checked 2026-10-28 | ✅ **Adopted** (2026-12-08, Batch 27): careers page now embeds BambooHR (`andersonmt.bamboohr.com`), 1 posting |
 | Marion School District #54 | Flathead | `sites.google.com/a/marionschoolmt.com/new-marion-school/district-information/employment` | Google Sites; extracts vacancies under VACANCIES; 1 active position (Guest Teacher / Pool of Substitutes) | ✅ **Adopted** (2026-10-28, Batch 23) |
 | Fortine School District #14 | Lincoln | Apptegy | real header, empty / "Coming Soon" beneath; rechecked 2026-10-20 | TODO |
-| Melville School District #16 | Sweet Grass | Apptegy | real header, empty beneath | TODO |
+| Melville School District #16 | Sweet Grass | Apptegy | real header, empty beneath | ✅ **Adopted** (2026-12-08, Batch 27): `Apptegy` with list rules; empty today, a 2025-07 archived copy reads 2 |
 | Superior School District #3 | Mineral | `ssd3.us/page/employment` | Apptegy page links Google Doc job board (`1ujnHba2a-gWdThpUB-T43LoCZoR_ViXzxZKTEuq67_g`); 3 active positions (bus drivers, substitutes, paraprofessionals) | ✅ **Adopted** (2026-10-21, Batch 9) |
 | Ashland Public School | Rosebud | `sites.google.com/ashlandpublicschool.com/aps-district-site/employment` | Published Google Sites; 7 active positions (Clerk, Specialists, Elementary Teacher, Para, SpEd Para, Counselor, Subs) | ✅ **Adopted** (2026-10-21, Batch 10) |
 | Rosebud School District | Rosebud | `sites.google.com/site/rosebudhs12` | Google Sites; employment page redirects out to OPI statewide portal; checked 2026-10-21 | TODO |
-| Absarokee School District | Stillwater | `absarokee.k12.mt.us` | Apptegy/Thrillshare site; all document folders and board notices link directly to Google Drive folders; rechecked 2026-10-29 | BLOCKED (Group 6) |
+| Absarokee School District | Stillwater | `absarokee.k12.mt.us` | Apptegy/Thrillshare site; all document folders and board notices link directly to Google Drive folders; rechecked 2026-10-29 | DECLINED (2026-12-08: its Drive folders hold board/notice/handbook files only, no vacancies; openings are on OPI) |
 | Simms / Sun River Valley #24 | Cascade | `srvs.k12.mt.us/apps/jobs/` | Educational Networks / Edlio CMS; clean jobs widget; extracts show_job postings on demand | ✅ **Adopted** (2026-10-22, Batch 18) |
 | Divide School District #4 | Silver Bow | `divideschool.org` | Squarespace "under construction" | TODO |
 | McCormick School District #22 | Petroleum | district site | site under active rebuild, no employment nav | TODO |
@@ -198,7 +198,7 @@ keyless) or an LLM vision call, not the text-extraction path.
 
 | District | County | Page | Note | Status |
 |---|---|---|---|---|
-| Box Elder Public Schools #13 | Hill | district site | real, separate district; employment "page" is a static flyer image with no real text | DEFERRED (not worth OCR for one district yet) |
+| Box Elder Public Schools #13 | Hill | district site | real, separate district; employment "page" is a static flyer image with no real text | HELD (2026-12-08): AppliTrack tenant `boxelder` (Box Elder, MT 59521), 5 rows, but two are drafts ("test", "Copy Of Athletic Coach"); adopt once drafts are filtered |
 
 ---
 
@@ -213,7 +213,7 @@ covers their teacher postings.
 | Eureka (Lincoln County #13) | Lincoln | "Job Openings" link → unstructured Google Drive folder | BLOCKED |
 | Troy School District #1 | Lincoln | "Vacancy Announcements" link → unstructured Google Drive folder (`1CdUiMRs63JU5xLbNkLaJ1r3HndXnnQpS`) | BLOCKED |
 | Plains School District #1 | Sanders | `plainsschools.net/employment/` embeds an unstructured Google Drive folder (`1PLQRtQHAjWSZxlyn3kcWtEp1N7crZh-m`) | BLOCKED |
-| Absarokee School District | Stillwater | Apptegy site (`absarokeesdmt.sites.thrillshare.com`); all district document folders and board notices link directly to Google Drive folders | BLOCKED |
+| Absarokee School District | Stillwater | Apptegy site (`absarokeesdmt.sites.thrillshare.com`); all district document folders and board notices link directly to Google Drive folders | DECLINED (2026-12-08: no vacancy files in its Drive folders; see Group 2 row) |
 
 ---
 
@@ -233,7 +233,7 @@ result. Very low priority — most are 1–2-room districts that don't maintain 
 jobs page at all. Recheck only if one grows.
 
 Ryegate, Highwood, Cardwell (~35 students), Kircher, LaMotte,
-Rau, Somers Lakeside #29 (HR folder contains only CBAs and generic application link; 0 openings),
+Rau, Somers Lakeside #29 (adopted 2026-12-08, Batch 27: its HR page now lists openings, read by `Apptegy` with list rules),
 Blue Creek School (employment folders empty; 0 openings), Fairfield (only generic application form PDFs), Morin.
 
 Long tail of tiny lone-elementary districts checked and declined the same way:
@@ -289,3 +289,20 @@ Districts previously registered on legacy platforms that migrated silently and h
 | Polson School District | SchoolSpring (`polson.schoolspring.com` returning 0) | Tyler Portico (`https://polsonschooldistrict23mt.tylerportico.com/tess/citizen/jobs/job-list/jobs`) | 3 active positions | 2026-10-29 |
 | Arrowhead Elementary School District #75 | ArrowheadHeuristic (Cloudflare HTTP 520 server error) | Cloudflare user-agent recovery (retired obsolete Windows Chrome UA header) | 3 active positions | 2026-10-29 |
 | Manhattan School District | TylerPortico (endpoint redirect; 2026-10-29 read its empty Positions list as "0 vacancies" -- wrong: the tenant is only the staff self-service portal) | Finalsite district page (`https://www.rollontigers.org/district/employment/current-openings`, ManhattanHeuristic, one PDF link per posting); found via OPI listing Manhattan openings our scrape never had | 11 active positions | 2026-11-02 |
+
+---
+
+## 2026-12-08 recheck (Batch 27)
+
+Three research passes over the districts no board covers (`claude-notes/2026-12-08_mt-coverage/`: `recheck/` for the
+TODO/RECHECK rows and the 100+ student districts, `small/` for the rest; `claude-notes/2026-12-08_mt-drive-folders/`
+for the Drive-folder districts). Before the batch: 95.9% of CCD students under a registry board, 96 map entities
+(6,088 students) under none.
+- Adopted: Somers, Anderson, Harlowton, Geraldine, Melville (see their rows).
+- Held: Box Elder (AppliTrack drafts). Twin Bridges (reader unproven on a page with postings).
+- Drive folders (Troy, Eureka, Plains): measured against OPI, not built. A folder doesn't say a job is still open;
+  only Troy's football coach could be checked, and OPI already lists it. Revisit if a district states closing dates.
+- Site corrections: Fortine is Google Sites (`fortineschool.net`); Dodson is `dodson.k12.mt.us`; Vida is
+  `vida.k12.mt.us`; Greenfield has its own CyberSchool site (`greenfield.k12.mt.us`, empty board, never seen used).
+- Small districts (`small/README.md`): 25 checked, none adoptable beyond Box Elder; most have no website.
+  Arrowhead was removed from the registry 2026-11-23 (commit 0287bd1; Cloudflare 520).

@@ -199,3 +199,8 @@
 "Lima School District #12","3016710","Lima","Beaverhead County","44.6339","-112.5908","LimaHeuristic","","https://www.limaschoolmt.org","","","","Lima district site (direct board)"
 "Savage Public Schools","3023520","Savage","Richland County","47.4533","-104.3414","ApptegyPageBuilder","","https://www.savagepublicschool.com/page/employment","","","",""
 "Olney-Bissell School District","3010950","Whitefish","Flathead County","48.3695","-114.458","ApptegyPageBuilder","","https://www.olneybissellschool.com/o/obs/page/employment","","","",""
+"Anderson School District 41","3002070","Bozeman","Gallatin County","45.599692","-111.103035","BambooHR","","https://andersonmt.bamboohr.com/careers","","","",""
+"Somers Lakeside School District 29","3000002","Somers","Flathead County","48.08754","-114.222066","Apptegy","","https://www.somersdist29.org/page/human-resources","^Employment Opportunities$","^Find Us$","",""
+"Harlowton Public Schools","3013470","Harlowton","Wheatland County","46.436026","-109.82866","Apptegy","","https://www.harlowton.k12.mt.us/page/employment","","","",""
+"Geraldine Public Schools","3012210","Geraldine","Chouteau County","47.603175","-110.269623","ApptegyPageBuilder","","https://www.geraldine.k12.mt.us/o/geraldine-ps/page/employment","^Currently Hiring$","^Teacher Application$","",""
+"Melville School","3018290","Melville","Sweet Grass County","46.097057","-109.948079","Apptegy","","https://www.melville.k12.mt.us/page/employment","^Position Openings:?$","^Applications:?$","",""
