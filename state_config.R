@@ -53,7 +53,8 @@ MT_DIRECT_BOARD_PLATFORMS <- list(
   jordan = "JordanHeuristic",
   pioneer = "PioneerHeuristic", opheim = "OpheimHeuristic",
   westglacier = "WestGlacierHeuristic", kila = "KilaHeuristic", pleasantvalley = "PleasantValleyHeuristic",
-  circle = "CircleHeuristic", cji = "CJIHeuristic", lima = "LimaHeuristic"
+  circle = "CircleHeuristic", cji = "CJIHeuristic", lima = "LimaHeuristic",
+  bamboohr = "BambooHR"
 )
 # The college boards Mt_ED_Jobs.Rmd reads with edjobs::scrape_registry_platforms() (0.94.0, 2026-11-24), in the
 # order the per-platform blocks they replaced were combined (he_dfs; Interfolio, UM's faculty board, isn't a
