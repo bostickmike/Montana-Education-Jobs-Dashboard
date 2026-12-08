@@ -47,6 +47,8 @@ MT_CCD_LEA_MAP <- list(
   "Lodge Grass Public Schools" = c("Lodge Grass Elem", "Lodge Grass H S"),
   "Wolf Point Public Schools" = c("Wolf Point Elem", "Wolf Point H S"),
   "Plentywood Public Schools" = c("Plentywood K-12 Schools"),
+  # Same town as Rocky Boy's schools, so the name rule alone isn't used (2026-12-08).
+  "Box Elder Public Schools" = c("Box Elder Elem", "Box Elder H S"),
   # Elementary-only district (its high schoolers attend Whitefish H S, a separate board).
   "Olney-Bissell School District" = c("Olney-Bissell Elem")
 )

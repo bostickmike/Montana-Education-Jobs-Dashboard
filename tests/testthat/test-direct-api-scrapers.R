@@ -27,6 +27,21 @@ test_that("AppliTrack postings get their own per-posting link and closing date",
   expect_equal(ids$Posting_ID[1], "applitrack:mcpsmt:1")
 })
 
+test_that("Box Elder's AppliTrack board: its draft titled \"test\" is dropped, its postings kept", {
+  # Real board output (tenant `boxelder`, Box Elder MT 59521; 2026-12-08): 5 entries, one a draft titled "test"
+  # (edjobs 0.177.0 is_placeholder_posting()). "Copy Of ..." titles are real postings on AppliTrack boards.
+  path <- test_path("fixtures", "applitrack_output_boxelder_2026-12-08.bin")
+  js <- iconv(readChar(path, file.size(path), useBytes = TRUE), "WINDOWS-1252", "UTF-8")
+  out <- parse_applitrack_output(js)
+  expect_equal(nrow(out), 5)
+  expect_true("test" %in% out$title)
+  kept <- out$title[!is_placeholder_posting(out$title)]
+  expect_setequal(kept, c("Copy Of Athletic Coach", "Girls Track and Field Coach", "High School Girls Basketball",
+                          "Custodian"))
+  reg <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
+  expect_equal(reg$Platform_Key[reg$District == "Box Elder Public Schools"], "boxelder")
+})
+
 test_that("St. Labre's board puts each posting under its school by town and drops volunteer openings", {
   mock_st_labre_board()
   p <- fetch_st_labre_postings(details = FALSE)

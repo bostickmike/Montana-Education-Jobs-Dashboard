@@ -8,7 +8,7 @@ covers the choices behind them and their limits.
 
 - **Postings, not vacancies.** A posting is one job advertisement listed on a board when the dashboard read it. A
   district can advertise one job twice, or keep an ad up after the job is filled; a vacancy can go unadvertised.
-- **K-12:** the job boards of 201 Montana public school districts, read directly, plus the Office of Public
+- **K-12:** the job boards of 202 Montana public school districts, read directly, plus the Office of Public
   Instruction's statewide board, [Jobs for Teachers](https://apps.opi.mt.gov/mtjobsforteachers/). Montana has about 398 districts; many small ones have no job
   board of their own and post only on OPI.
 - **Higher education:** the job boards of 23 colleges and universities. Four of them (Highlands College, Helena

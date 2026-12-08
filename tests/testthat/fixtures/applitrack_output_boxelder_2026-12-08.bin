@@ -1,0 +1,521 @@
+
+
+var addthis_config = {
+          services_compact: 'email, facebook, twitter, more',
+          services_exclude: 'print'
+}
+
+var VacanciesAreOnThisPage = true
+
+//window.onerror = function nada(){}
+
+function centerWin(zwidth,zheight){
+       var winHeight
+       var winWidth
+       winHeight = screen.availHeight
+       winWidth = screen.width
+       if (zwidth > winWidth){zwidth=winWidth}
+       if (zheight > winHeight){zheight=winHeight}
+       zleft = parseInt((winWidth/2)-(zwidth/2))
+       if (zleft < 10){zleft = 0}
+       ztop = parseInt((winHeight/2)-(zheight/2))
+       if (ztop < 25){ztop = 0}
+       var x = "width=" + zwidth + ",height=" + zheight + ",left=" + zleft + ",top=" + ztop
+       return x
+}
+
+function applyFor(posJobCode,posFirstChoice,posSpecialty){
+       var openwindow = false
+       if (document.layers){
+              alert("Please go back and then click 'Start an Application' to apply for this position.")
+              return false;
+       }
+       var OpenWin = true
+       try {
+              if (typeof self.opener.updateApp == "boolean"){
+                     OpenWin = false
+              }
+       } catch (e) {
+              OpenWin = true
+       }
+
+       if (OpenWin){
+              var applyFor = window.open("https://www.applitrack.com/boxelder/onlineapp/_application.aspx?posJobCodes=" + posJobCode + "&posFirstChoice=" + posFirstChoice + "&posSpecialty=" + posSpecialty + "","applyFor","location=no,resizable=yes,scrollbars=yes," + centerWin(795,550))
+              applyFor.focus()
+       } else {
+              window.opener.location = "javascript: applyFor('" + posJobCode + "','" + posFirstChoice + "','" + posSpecialty + "')"
+              self.close()
+       }
+}
+
+function oldWay(){
+       var openwindow = false
+       if (document.layers){
+              alert("Please go back and then click 'Start an Application' to apply for this position.")
+              return false;
+       }
+       if (opener == null){
+              var applyFor = window.open("https://www.applitrack.com/boxelder/onlineapp/_application.aspx?posJobCodes=" + posJobCode + "&posFirstChoice=" + posFirstChoice + "&posSpecialty=" + posSpecialty + "","applyFor","location=no,resizable=yes,scrollbars=yes," + centerWin(795,550))
+              applyFor.focus()
+       }else{
+              if (typeof self.opener == "undefined"){
+                     var applyFor = window.open("https://www.applitrack.com/boxelder/onlineapp/_application.aspx?posJobCodes=" + posJobCode + "&posFirstChoice=" + posFirstChoice + "&posSpecialty=" + posSpecialty + "","applyFor","location=no,resizable=yes,scrollbars=yes," + centerWin(795,550))
+                     applyFor.focus()
+              }else{
+                     if (typeof self.opener.updateApp == "boolean"){
+                           window.opener.location = "javascript: applyFor('" + posJobCode + "','" + posFirstChoice + "','" + posSpecialty + "')"
+                           self.close()
+                     }else{
+                           var applyFor = window.open("https://www.applitrack.com/boxelder/onlineapp/_application.aspx?posJobCodes=" + posJobCode + "&posFirstChoice=" + posFirstChoice + "&posSpecialty=" + posSpecialty + "","applyFor","location=no,resizable=yes,scrollbars=yes," + centerWin(795,550))
+                           applyFor.focus()
+                     }
+              }
+       }
+}
+function applyForInternal(posJobCode,posFirstChoice,posSpecialty){
+    var passDistrictCode;
+
+       var applyFor = window.open("https://www.applitrack.com/boxelder/onlineapp/_application.aspx?isInternal=1&posJobCodes=" + posJobCode + "&posFirstChoice=" + posFirstChoice + "&posSpecialty=" + posSpecialty + passDistrictCode + "","applyFor","location=no,resizable=yes,scrollbars=yes," + centerWin(795,550))
+       applyFor.focus()
+}
+
+function applyForOutsideDistrict(district,posJobCode,posFirstChoice,posSpecialty){
+    var applyPage;
+    var applyWinSize;
+    
+        applyPage = '_application.aspx';
+    
+       var applyFor = window.open("https://www.applitrack.com/" + district + "/onlineapp/" + applyPage + "?posJobCodes=" + posJobCode + "&posFirstChoice=" + posFirstChoice + "&posSpecialty=" + posSpecialty + "","applyFor","location=no,resizable=yes,scrollbars=yes," + centerWin(795,550))
+       applyFor.focus()
+}
+
+function toggle_block(i) {
+       if (AppliTrack_$(i).style.display == 'none'){ AppliTrack_$(i).style.display = 'block';} else {AppliTrack_$(i).style.display = 'none';}
+       setUpPageBreaks()
+       return false;
+}
+
+function submitAppliTrackSearch(){
+       AppliTrack_SearchExecute(null);
+}
+
+/* Deprecated; use AppliTrack_SearchExecute() */
+function AppliTrackSort(key){
+       winLoc = window.location.toString()
+       if (window.location.search == "") {
+              window.location = winLoc + "?AppliTrackSort=" + escape(key)
+       }else{
+              if (window.location.search.indexOf("AppliTrackSort=") > 0){
+                     var currLoc = winLoc.substring(0,winLoc.indexOf("AppliTrackSort="))
+                     window.location = winLoc.replace(/([^a-zA-Z0-9\-\.]+AppliTrackSort=)([a-zA-Z0-9\-\.]+)([&a-zA-Z0-9\-\.]*)/i,'$1' + escape(key) + '$3');
+              }else{
+                     window.location = winLoc + (winLoc.indexOf("?") < 0?"?":"&") + "AppliTrackSort=" + escape(key)
+              }
+       }
+}
+
+function AppliTrackSearchFocus(){
+    var e = AppliTrack_$('AppliTrackPostingSearchBasic');
+       if (e && e.value == "Search Postings"){
+              e.value = ""
+              e.style.color = "black"
+              e.style.fontStyle = "normal"
+       }
+}
+function AppliTrackSearchBlur(){
+    var e = AppliTrack_$('AppliTrackPostingSearchBasic');
+       if (e && e.value == ""){
+              e.value = "Search Postings"
+              e.style.color = "#999999"
+              e.style.fontStyle = "italic"
+       }
+}
+function AppliTrack_WatchForEnter(e){
+       if(window.event)
+        key = window.event.keyCode;     //IE
+    else
+        key = e.which;     //firefox
+
+    if (key == 13)
+    {
+              AppliTrack_SearchExecute(null);
+
+              if(window.event){
+                  window.event.cancelBubble = true;
+                  window.event.returnValue = false;
+              }
+
+              if (event && event.stopPropagation) {
+            event.stopPropagation();
+        }
+        if (event && event.preventDefault) {
+            event.preventDefault();
+        }
+        return false;
+    }
+}
+
+function AppliTrackInit(){
+       try{
+           var sf = AppliTrack_$('AppliTrackPostingSearchBasic');
+           var sc = AppliTrack_$('AppliTrackSearchSubCategory');
+           if(sf){sf.value = "Search Postings"}
+           if(sc){sc.disabled = true;}
+           if (window.location.search.indexOf("category") > 0 || window.location.search.indexOf("AppliTrackPostingSearchBasic") > 0){
+                  AppliTrack_$('AppliTrackPostings').scrollIntoView(true)
+           }
+       }
+    catch(e){}
+}
+setTimeout('AppliTrackInit()',100)
+function AppliTrack_ToggleAdvancedSearch(){
+    var hc = AppliTrack_$('AppliTrackSearchAdvancedHeaderCollapsed');
+    var he=AppliTrack_$('AppliTrackSearchAdvancedHeaderExpanded');
+    var c=AppliTrack_$('AppliTrackSearchAdvancedContainer');
+    var s=AppliTrack_$('AppliTrackSearchSimpleContainer');
+    if(!hc||!he||!c) return;
+    if(hc.style.display=='block'){
+        hc.style.display='none';
+        he.style.display='block';
+        c.style.display='block';
+        s.style.opacity='.5';
+        s.style.filter='alpha(opacity=50)';
+    }
+    else{
+        hc.style.display='block';
+        he.style.display='none';
+        c.style.display='none';
+        s.style.opacity='1';
+        s.style.filter='alpha(opacity=100)';
+    }
+}
+
+function AppliTrack_onKeyPressToggle(e){
+    if(window.event) {
+        key = window.event.keyCode;     //IE
+    } else {
+        key = e.which;     //firefox
+    }
+    //toggle advanced settings on 'enter' and 'space' keypress
+    if (key == 13 || key == 32) {
+        AppliTrack_ToggleAdvancedSearch();
+    }
+}
+
+function AppliTrack_SearchCategorySelect(){
+    var c = AppliTrack_$('AppliTrackSearchCategory');
+    var sc=AppliTrack_$('AppliTrackSearchSubCategory');
+    if(!c||!sc){return;}
+    if(c.options&&c.selectedIndex > 0){
+        sc.disabled=false;
+        var v = c.options[c.selectedIndex].value;
+        if(v!=''){
+            try{
+                eval('var g = '+v);
+                sc.options.length = 0;
+                sc.options[sc.options.length] = new Option('All ' + g.id + ' postings','');
+
+                for(var i=0;i < g.vals.length;i++){
+                    if(g.vals[i]==''){
+                        sc.options[sc.options.length] = new Option('All ' + g.id + ' postings','');
+                    }
+                    else{
+                        sc.options[sc.options.length] = new Option(g.vals[i],g.vals[i]);
+                    }
+                }
+            }catch(e){/*malformed option*/}
+        }
+    }
+    else{
+        sc.options.length = 0;
+        sc.disabled = true;
+    }
+
+}
+
+function AppliTrack_RadiusSelect(){
+    var l = AppliTrack_$('AppliTrackSearchLocation');
+    var sr=AppliTrack_$('AppliTrackSearchRadius');
+    var zct=AppliTrack_$('AppliTrackZipCode');
+    var zcv = AppliTrack_$('AppliTrackZipValidator');
+     if(!l||!sr){return;}
+      if(l.options[l.selectedIndex].value != ''){
+        sr.disabled = true;
+        zct.disabled = true;
+        zcv.style.visibility='hidden';
+        }
+        else
+        {
+          sr.disabled = false;
+          zct.disabled = false;
+        }
+}
+
+
+function AppliTrack_SearchExecute(f /*,execute search, default advanced form visible*/){
+
+  var ll = AppliTrack_$('AppliTrackSearchLocation');
+  var zct = AppliTrack_$('AppliTrackZipCode');
+  var zcv = AppliTrack_$('AppliTrackZipValidator');
+  var sbb = AppliTrack_$('AppliTrackPostingSearchBasic');
+  var validateZip =true;
+  if (zct !=null) {
+    if (zct.value != '' ){
+        validateZip =  /(^\d{5}$)|(^\d{5}-\d{4}$)/.test(zct.value);
+    }
+    else
+    {
+        validateZip = true;
+    }
+  }
+  else
+  {
+    validateZip = true;
+  }
+
+  if(( sbb.value !='Search Postings') || validateZip ){
+    var loc = window.location.search;
+       if(loc.substring(0,1) == '?'){
+        //always replace the current search - refactor this to eliminate compounding searching
+           loc = 'all=1';
+        //loc= loc.substring(1,loc.length);
+       }
+       if(f&&(f.tagName+'').toLowerCase()=='form')
+       { f.onSubmit = null; }
+
+       if(!arguments||arguments.length<2||arguments[1]){
+           //search
+        var k = AppliTrack_$('AppliTrackPostingSearchBasic');
+        var ak= AppliTrack_$('AppliTrackSearchKeyword');
+        var tt= AppliTrack_$('AppliTrackSearchTitle');
+        var d = AppliTrack_$('AppliTrackSearchDistrict');
+        var l = AppliTrack_$('AppliTrackSearchLocation');
+        var c = AppliTrack_$('AppliTrackSearchCategory');
+        var sc= AppliTrack_$('AppliTrackSearchSubCategory');
+        var pd= AppliTrack_$('AppliTrackSearchPostDateRange');
+        var sregion = AppliTrack_$('AppliTrackSearchRegion');
+        var zc =AppliTrack_$('AppliTrackZipCode');
+        var zipr = AppliTrack_$('AppliTrackSearchRadius');
+        var int = AppliTrack_$('internal');
+        var state= AppliTrack_$('AppliTrackSearchState');
+
+           var s = '';
+           if(!AppliTrack_isEmpty(k)&&'Search Postings'!=''+k.value)
+             {
+               s+=(s!=''?' ':'');
+               if(k.value !=''){ s+='title:' + k.value;}
+             }
+           if(!AppliTrack_isEmpty(ak)){s+=(s!=''?' ':'') + ak.value;}
+           if(d&&d.options&&d.selectedIndex>=0&&''!=''+d.options[d.selectedIndex].value){
+               for(var i=1;i < d.options.length;i++){
+                   if(d.options[i].selected && d.options[i].value+''!=''){
+                       s+=(s!=''?' ':'') + 'district:' + d.options[i].value;
+                   }
+               }
+               loc = AppliTrack_RemoveParam(loc,'district');
+           }
+        var radius='';
+        if (zipr != null)
+        {
+            if (zipr.value !='')
+            {
+            radius=' radius%3A"'+ zipr.value +'"';
+            }
+        }
+        if (l != null)
+        {
+               if(l&&l.options&&''!=''+l.options[l.selectedIndex].value){
+                   s+=(s!=''?' ':'') + 'location:"' + l.options[l.selectedIndex].value + '"';
+                   loc = AppliTrack_RemoveParam(loc,'location');
+               }
+        }
+           if(tt&&''!=''+tt.value){
+               s+=(s!=''?' ':'') + 'title:"' + tt.value + '"';
+               loc = AppliTrack_RemoveParam(loc,'title');
+           }
+        if(pd&&pd.options&&''!=''+pd.options[pd.selectedIndex].value){
+               s+=(s!=''?' ':'') + 'dateposted:' + pd.options[pd.selectedIndex].value + '';
+               loc = AppliTrack_RemoveParam(loc,'dateposted');
+           }
+           if(c&&c.options&&''!=''+c.options[c.selectedIndex].value){
+            try{
+                eval('var g = '+c.options[c.selectedIndex].value);
+                s+=(s!=''?' ':'') + 'category:"' + g.id + '"';
+                loc = AppliTrack_RemoveParam(loc,'category');
+            }catch(e){/*malformed option*/}
+           }
+
+           if(sregion && sregion.options && sregion.options[sregion.selectedIndex] != null && ''!=''+sregion.options[sregion.selectedIndex].text){
+                try{
+                    s+=(s!=''?' ':'') + 'region:"' + sregion.options[sregion.selectedIndex].text + '"';
+                    loc = AppliTrack_RemoveParam(loc,'region');
+                }catch(e){/*malformed option*/}
+           }
+
+           if(sc&&sc.options&&!sc.disabled&&sc.selectedIndex>=0&&'' != ''+sc.options[sc.selectedIndex].value){
+               s+=(s!=''?' ':'') + 'subcategory:"' + sc.options[sc.selectedIndex].value + '"';
+               loc = AppliTrack_RemoveParam(loc,'subcategory');
+           }
+
+           if (typeof CustomSearchFormExtender == 'function') {
+               s = s + CustomSearchFormExtender();
+           }
+           loc = AppliTrack_AddParam(loc,'AppliTrackPostingSearch',s);
+       }
+    if (zc != null){
+        loc = AppliTrack_AddParam(loc,'AppliTrackZipCode', zc.value);
+        loc = AppliTrack_AddParam(loc,'AppliTrackZipRadius', zipr.value);
+    }
+    if (state != null){
+        loc = AppliTrack_AddParam(loc,'AppliTrackSearchState', state.value);
+    }
+    if (int != null)
+    {
+        loc = AppliTrack_AddParam(loc,'internal', int.value);
+    }
+       //sort
+    var so = AppliTrack_$('AppliTrackSort');
+       if(so&&so.options&&''!=''+so.options[so.selectedIndex].value){
+           loc = AppliTrack_AddParam(loc ,'AppliTrackSort',''+so.options[so.selectedIndex].value);
+       }
+
+       //display
+    var m = AppliTrack_$('AppliTrackLayoutMode');
+       if(m&&m.options&&''!=''+m.options[m.selectedIndex].value){
+           loc = AppliTrack_AddParam(loc ,'AppliTrackLayoutMode',''+m.options[m.selectedIndex].value);
+       }
+
+    //expand/collapse
+    if(arguments&&arguments.length==3&&arguments[2]&&(navigator.vendor+'').indexOf('Apple')==-1){
+        loc = AppliTrack_AddParam(loc,'AppliTrackSearch','expanded');
+    }
+
+
+
+    //GET
+    if(loc.match(/^&/g))  {loc = loc.substring(1,loc.length);}
+    if(!loc.match(/^\?/g)){loc = '?' + loc;}
+    if(loc.match(/[&\?]$/)!=null){loc = loc.substr(0,loc.length-1);}
+        window.location = window.location.toString().replace(window.location.search,'') + loc;
+
+    }
+
+    // if no zip code show this
+    else
+    {
+        if (zcv != null){
+            zcv.style.visibility="visible";
+        }
+    }
+}
+
+
+function AppliTrack_isEmpty(s){
+    var st = (s&&s.value?s.value:s);
+    return !(st && ''!=''+st && 'undefined'!=''+st);
+}
+
+function AppliTrack_AddParam(loc,key,val){
+    var rv = loc+'';
+    if(!AppliTrack_isEmpty(key)&&!AppliTrack_isEmpty(val)){
+        if (rv.match(new RegExp(key+'=',"ig"))){
+            rv = AppliTrack_RemoveParam(rv,key);
+           }
+        if(rv.length>0 && !rv.match('&$')){rv += '&';}
+           rv += key + "=" + escape(val);
+
+    }
+    return rv;
+}
+
+function AppliTrack_RemoveParam(loc,key){
+
+    var rv = (loc+'').split('&');
+    if(key!= ''){
+        for(var i=0;i < rv.length;i++){
+           if(rv[i].substring(0,key.length) == key){
+                rv[i]='';
+            }
+        }
+    }
+    return (rv?rv.join('&').replace('&&','&'):'');
+}
+function AppliTrack_$(id) {
+    var o = null;
+    if( document.layers ) {
+        o = document.layers[id];
+    } else if( document.all ) {
+        o = document.all[id];
+    } else if( document.getElementById ) {
+        o = document.getElementById(id);
+    }
+    return o;
+}
+
+
+function updateEmailLinkFromCurrentWindowLocation(mailSubject, mailMsg, queryStrings)
+{
+    queryStrings = queryStrings.replace('default.aspx', 'JobPostings/view.asp');
+    var newLine = "%0D%0A";
+    var sanitizedUrl = sanitizeUrl(window.location.href, queryStrings)
+    window.location.href = mailSubject + mailMsg + newLine + newLine + encodeURIComponent(sanitizedUrl);
+}
+
+function updateHrefFromCurrentWindowLocation(queryStrings, isOpenInNewTab, isClearPreviousParams, isReplaceDefault){
+    var currentLocation = window.location.href;
+
+    if(isClearPreviousParams) currentLocation =  window.location.origin + window.location.pathname;
+
+    if(isReplaceDefault) currentLocation = currentLocation.replace('default.aspx', 'JobPostings/view.asp');
+
+    if (currentLocation.indexOf('?') == -1 && queryStrings.indexOf('?') == -1) {
+        currentLocation = currentLocation + "?";
+    }
+    else {
+        if (currentLocation.indexOf('?') != -1) currentLocation = currentLocation + '&';
+    }
+
+    if(isOpenInNewTab)
+        window.open(sanitizeUrl(currentLocation, queryStrings), '_blank' );
+    else
+        window.location.href = sanitizeUrl(currentLocation, queryStrings);
+}
+
+function sanitizeUrl(currentLocation, queryStrings){
+    queryStrings = queryStrings.replace("ApplitrackHardcodedURL?1=1", "");
+    queryStrings = queryStrings.replace("ApplitrackHardcodedURL", "");
+
+    return removeDuplicateQueryStringsFromUrl(currentLocation + queryStrings);
+}
+
+function removeDuplicateQueryStringsFromUrl(currentLocation)
+{
+	// Example : "http://qa4.applitrack.com/dex/jobhomepage.html?AppliTrackSort=newest&AppliTrackSort=newest"
+	var delimeter = '&';
+	var newUrl = [];
+	var urlArray = currentLocation.split(delimeter);
+
+	urlArray.forEach(function(urlParameter, index)
+	{
+		if (newUrl.indexOf(urlParameter) == -1 && urlParameter.indexOf('?') != 0)
+		{
+			if((urlParameter.indexOf('/') > 0 && index == 0) || urlParameter.indexOf('=') > 0)
+			{
+				newUrl.push(urlParameter);
+			}
+		}
+	});
+
+	return newUrl.join(delimeter);
+}
+
+document.write('<div id=\'AppliTrackOutput\'><form id=\'AppliTrackSearchForm\' name=\'AppliTrackSearchForm\' onsubmit=\'return false;\'><a name=AppliTrackPostings id=AppliTrackPostings></a><link rel=\'stylesheet\' type=\'text/css\' href=\'/olacommon/jobpostings/postingStyles.v3.css?v=8-17-2016\' /><div class=\'AppliTrackListHeader\'id=\'ApplicantMain\'><div>Openings as of 12/8/2026</div></div><br><div style=\'display: none;\'>force display?True</div><div id=\'AppliTrackSearchContainer\'><table width=\'100%\' class=\'AppliTrackSearchBG\'><tr><td class="normal" width="100%">Viewing All Types&nbsp;(<b>5</b> openings)</td><td align=right nowrap><div id=\'AppliTrackSearchSimpleContainer\'><label for=\'AppliTrackPostingSearchBasic\' class=\'HiddenButReadable\'>Search Postings:</label><input type=\'text\' size=\'15\' id=\'AppliTrackPostingSearchBasic\' style=\'font-style: italic; color: #999999\' onfocus=\'AppliTrackSearchFocus()\' onblur=\'AppliTrackSearchBlur()\' onKeyPress=\'return AppliTrack_WatchForEnter(event)\' /><input type=\'button\' value=\'Go\'&nbsp; class=\'button\' style=\'padding:0px 0px;\' onclick=\'submitAppliTrackSearch()\' /></div></td></tr></table><div id=\'AppliTrackSearchAdvancedHeaderCollapsed\' style=\'display:block;\' onclick=\'AppliTrack_ToggleAdvancedSearch()\' tabindex=\'0\' aria-role=\'button\' onkeydown=\'AppliTrack_onKeyPressToggle(event)\'>Options</div><div id=\'AppliTrackSearchAdvancedContainer\' style=\'display:none;\'><div class=\'section\' style=\'padding-bottom:4px;border-bottom:solid 1px #ddd;\'><div class=\'header\'>Search Job Postings</div><div><label for=\'AppliTrackSearchKeyword\'><span class=\'fixedCol1 label\' nowrap=\'nowrap\'><u>Posting</u> contains:</span></label><input style=\'width:250px;\' type=\'text\' name=\'AppliTrackSearchKeyword\' id=\'AppliTrackSearchKeyword\' onKeyPress=\'return AppliTrack_WatchForEnter(event)\'/></div><div><label for=\'AppliTrackSearchTitle\'><span class=\'fixedCol1 label\' nowrap=\'nowrap\'><u>Title</u> contains:</span></label><input style=\'width:250px;\' type=\'text\' name=\'AppliTrackSearchTitle\' id=\'AppliTrackSearchTitle\' onKeyPress=\'return AppliTrack_WatchForEnter(event)\' /></div><div><span class=\'fixedCol1 label\'>In Category:</span><select name=\'AppliTrackSearchCategory\' id=\'AppliTrackSearchCategory\' onchange=\'AppliTrack_SearchCategorySelect()\' onKeyPress=\'return AppliTrack_WatchForEnter(event)\'><option style=\'color:#666;font-style: italic;\'>Select Category</option><option value=\'{id:"Administration",vals:[""]}\'>Administration</option><option value=\'{id:"Athletics/Activities",vals:["","Coaching"]}\'>Athletics/Activities</option><option value=\'{id:"Maintenance/Custodial",vals:["Custodian"]}\'>Maintenance/Custodial</option></select><span class=\'label\'> and </span><span class=\'label\' style=\'white-space:nowrap\'>SubCategory:<select name=\'AppliTrackSearchSubCategory\' id=\'AppliTrackSearchSubCategory\' disabled=\'disabled\' onKeyPress=\'return AppliTrack_WatchForEnter(event)\'><option></option></select></span></div><div><span class=\'fixedCol1 label\'>At Location:</span><select name=\'AppliTrackSearchLocation\' id=\'AppliTrackSearchLocation\' onchange=\'AppliTrack_RadiusSelect()\' onKeyPress=\'return AppliTrack_WatchForEnter(event)\'><option value=\'\' style=\'font-style:italic;color:#999\'> -- Any Location -- </option><option value="Box Elder School">Box Elder School</option></select></div><div id="AppliTrackSearchZipCodeSection"><span class=\'fixedCol1 label\'>Within:</span><select name=\'AppliTrackSearchRadius\' id=\'AppliTrackSearchRadius\' onchange=\'AppliTrack_SearchCategorySelect()\' onKeyPress=\'return AppliTrack_WatchForEnter(event)\'><option value=\'5\'>5</option><option value=\'10\'>10</option><option value=\'15\'>15</option><option value=\'25\'>25</option><option value=\'50\'>50</option><option value=\'100\'>100</option><option value=\'150\'>150</option></select><span class=\'fixedCol1 label\' style=\'margin-left: -25px;\'>miles of Zip:</span><label for=\'AppliTrackZipCode\' class=\'HiddenButReadable\'>Zip Code</label><input style=\'width:70px;\' type=\'text\' name=\'AppliTrackZipCode\' id=\'AppliTrackZipCode\' onKeyPress=\'return AppliTrack_WatchForEnter(event)\' /><stronge name=\'AppliTrackZipValidator\' id=\'AppliTrackZipValidator\' style=\'visibility:hidden;text-align: left;color:red;\'>Invalid Zipcode</stronge><input style=\'width:250px;\' type=\'hidden\' name=\'internal\' id=\'internal\' value=\'\'&nbsp; /></div><button id="AppliTrackSearchButton" type="button" style=\'float:right;margin-right:10px;cursor:pointer;\' onclick=\'AppliTrack_SearchExecute(null)\'>Search</button><div><span class=\'label\' style=\'width:125px;text-align:right;\'>Posted in the last:</span><select name=\'AppliTrackSearchPostDateRange\' id=\'AppliTrackSearchPostDateRange\' onKeyPress=\'return AppliTrack_WatchForEnter(event)\'><option value=\'\'>All Dates</option><option value=\'7\'>7 Days</option><option value=\'14\'>14 Days</option><option value=\'30\'>30 Days</option></select></div></div><div class=\'section\' style=\'vertical-align: top;\'><span style=\'white-space:nowrap\'><span class=\'header\'>Sort Results By:</span><select name=\'AppliTrackSort\' id=\'AppliTrackSort\' class=\'data\'><option class=\'data\' value=\'type\' selected=\'selected\'>type</option><option class=\'data\' value=\'title\'>title</option><option class=\'data\' value=\'location\'>location</option><option class=\'data\' value=\'newest\'>newest</option><option class=\'data\' value=\'oldest\'>oldest</option></select></span><span style=\'white-space:nowrap\'><span class=\'header\'>Display as:</span><select name=\'AppliTrackLayoutMode\' id=\'AppliTrackLayoutMode\' class=\'data\'><option value=\'detail\' selected=\'selected\'>Detailed View</option><option value=\'condensed\'>Condensed View</option></select></span></div></div><div id=\'AppliTrackSearchAdvancedHeaderExpanded\' style=\'display:none;\' onclick=\'AppliTrack_ToggleAdvancedSearch()\'>Options</div></div><div id=\'AppliTrackListContent\'><p align=center class=noprint id=\'p257_h\'><span class=\'ListHeader\'>Openings as of 12/8/2026<br/></span></p><ul class=\'postingsList\' id=\'p257_\'><table class=\'title\' style=\'padding: 0px; width:99.2%\'><tr><td id=\'wrapword\' style=\'width: 950px; padding: 5px;\'>test</td><td style=\'width: 275px;\'><span class=\'title2\' style=\'float:right;text-align:right;margin-top: 8px;margin-right: 6px;\'> JobID: 257 <input type=\'button\' value=\' Apply \' onclick="applyFor(\'257\',\'Administration\',\'\')" class=\'screenOnly ApplyButton\' /></span></td></tr></table><div style=\'position:relative;\'><li><span class=\'label\'>Position Type:</span><br/>&nbsp;&nbsp;<span class=\'normal\'>Administration</span><br/><br/></li><li><span class="label" >Date Posted:</span><br/>&nbsp;&nbsp;<span class="normal">11/19/2026</span><br/><br/></li><li><span class="label" >Location:</span><br/>&nbsp;&nbsp;<span class="normal">Box Elder School</span><br/><br/></li><span>&nbsp&nbsp</span><br/><div class=\'label\' align=\'right\' style=\'position:absolute; top:0%;right:1%;\'><span class=\'s\'><div class="addthis_toolbox addthis_default_style "><a class="addthis_button_preferred_1"></a><a class="addthis_button_preferred_2"></a><a class="addthis_button_preferred_3"></a><a class="addthis_button_compact"></a><a class="addthis_counter addthis_bubble_style"></a></div><script type="text/javascript" src="https://s7.addthis.com/js/250/addthis_widget.js#pubid=ra-4dfeb954767d3dc8"></script><br><a href=\'javascript:updateEmailLinkFromCurrentWindowLocation("mailto:?subject=Job Posting&body=","I thought you would be interested in an employment opportunity I found at Box Elder Elementary District. The position is test. Please click the link below for more information about this vacancy.","ApplitrackHardcodedURL?1=1&AppliTrackJobId=257&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1")\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Email To A Friend</span></a><br/><a href=\'javascript:updateHrefFromCurrentWindowLocation("ApplitrackHardcodedURL?1=1&AppliTrackJobId=257&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1" , true, false, true)\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Print Version</span> </a><br/></span></div><br/></div></ul><div style=\'width: 100%; height: .75px; background: gray; overflow: hidden; margin-bottom:4px;\'></div><br /><p align=center class=noprint id=\'p255_h\'><span class=\'ListHeader\'>Openings as of 12/8/2026');
+document.write('<br/></span></p><ul class=\'postingsList\' id=\'p255_\'><table class=\'title\' style=\'padding: 0px; width:99.2%\'><tr><td id=\'wrapword\' style=\'width: 950px; padding: 5px;\'>Copy Of Athletic Coach</td><td style=\'width: 275px;\'><span class=\'title2\' style=\'float:right;text-align:right;margin-top: 8px;margin-right: 6px;\'> JobID: 255 <input type=\'button\' value=\' Apply \' onclick="applyFor(\'255\',\'Athletics/Activities\',\'\')" class=\'screenOnly ApplyButton\' /></span></td></tr></table><div style=\'position:relative;\'><li><span class=\'label\'>Position Type:</span><br/>&nbsp;&nbsp;<span class=\'normal\'>Athletics/Activities</span><br/><br/></li><li><span class="label" >Date Posted:</span><br/>&nbsp;&nbsp;<span class="normal">10/6/2026</span><br/><br/></li><li><span class="label" >Location:</span><br/>&nbsp;&nbsp;<span class="normal">Box Elder School</span><br/><br/></li><li><span class="label" >Date Available:</span><br/>&nbsp;&nbsp;<span class=\'normal\'>10/06/2026</span><br/><br/></li><li><span class="label" > Closing Date: </span><br/>&nbsp;&nbsp;<span class=\'normal\'>10/20/2026</span><br/><br/></li><span>&nbsp&nbsp</span><span class="label" >Additional Information: &nbsp;</span><span class="normal"><a href="javascript:void(toggle_block(\'DescriptionText255_\'))"><u>Show/Hide</u></a></span><br/><span id=\'DescriptionText255_\' style=\'border: 1px solid black; padding:5px; display:none; opacity:.8;\'><span class="normal"><p>QUALIFICATIONS:&nbsp;</p><p>1. Has the ability to organize and supervise a total sports program.&nbsp;</p><p>&nbsp;2. Has previous successful coaching experience in assigned sport. (Major sports)&nbsp;</p><p>3. The head coach must have substantial knowledge of the technical aspects of the sport&nbsp;</p><p>and, at the same time, must continue to examine new theories and procedures pertinent to&nbsp;</p><p>the field.&nbsp;</p><p>4. The head coach must serve as an appropriate role model for student athletes through&nbsp;</p><p>his/her instructions and actions.&nbsp;</p><p>REPORTS TO: The athletic director, who provides overall objectives and final evaluation in&nbsp;</p><p>conjunction with the high school principals&nbsp;</p><p>SUPERVISES: In several instances, the head coach must advise, coordinate and support a staff of&nbsp;</p><p>high school assistant coaches and middle school coaches in conjunction with the&nbsp;</p><p>athletic director and respective principal.&nbsp;</p><p>JOB GOAL: To instruct athletes in the fundamental skills, strategy and physical training&nbsp;</p><p>necessary for them to realize a degree of individual and team success. At the same&nbsp;</p><p>time, the coach must instruct and demonstrate behaviors that lead to socially&nbsp;</p><p>acceptable character development, self discipline, self confidence, and pride of&nbsp;</p><p>accomplishment in the student athletes. To upgrade his/her knowledge and skills&nbsp;</p><p>through coaching clinics, observations, consultation, etc.&nbsp;</p><p>GENERAL: 1. The success of athletic programs has a strong influence on the community\'s&nbsp;</p><p>image of the entire system. The public exposure is a considerable&nbsp;</p><p>responsibility and community/parent pressure for winning performance is&nbsp;</p><p>taxing, but must not override the objectives of good sportsmanship and good&nbsp;</p><p>mental health.&nbsp;</p><p>&nbsp;2. The position includes other unusual aspect such as extended time, risk injury&nbsp;</p><p>factor and due process predicaments.&nbsp;</p><p>&nbsp;3. It is the express intent of this job description to give sufficient guidance to&nbsp;</p><p>function. In cases not specifically covered, it shall be assumed that a coach&nbsp;</p><p>shall exercise common sense and good judgment.&nbsp;</p><p>DUTIES AND RESPONSIBILITIES:&nbsp;</p><p>1. Has a thorough knowledge of all the athletic policies approved by the Plainwell Community&nbsp;</p><p>Schools\' Board of Education and is responsible for their implementation by the entire staff of the&nbsp;</p><p>sports program.&nbsp;</p><p>2. Has knowledge of existing system, state and league regulations; implements same consistently and&nbsp;</p><p>interprets them for staff.&nbsp;</p><p>3. Understands the proper administrative line of command and refers all requests or grievances through&nbsp;</p><p>proper channels. Is aware of all public/staff/departmental meetings that require attendance.&nbsp;</p><p>STAFF RESPONSIBILITIES:&nbsp;</p><p>4. Established the fundamental philosophy, skills and techniques to be taught by staff. Designs&nbsp;</p><p>conferences, clinics and staff meetings to insure staff awareness of overall program.&nbsp;</p><p>5. Trains and informs staff, encourages professional growth by encouraging clinic attendance according&nbsp;</p><p>to local clinic policy.&nbsp;</p><p>6. Delegates specific duties, supervises implementation and, at season\'s end, analyzes staff&nbsp;</p><p>effectiveness and evaluates all assistants.&nbsp;</p><p>7. Maintains discipline, adjusts grievances and works to increase morale and cooperation.&nbsp;</p><p>8. Performs such other duties which may be assigned by the athletic director/principal.&nbsp;</p><p>ADMINISTRATIVE DUTIES:&nbsp;</p><p>9. Assists the athletic director in scheduling, providing transportation and requirements for tournament&nbsp;</p><p>and special sport events.&nbsp;</p><p>10. Assists in the necessary preparation to hold scheduled sport events or practices and adheres to&nbsp;</p><p>scheduled facility times. Coordinates program with maintenance and school employees.&nbsp;</p><p>11. Provides documentation to fulfill state and system requirements concerning physical examinations,&nbsp;</p><p>parental consent and eligibility.&nbsp;</p><p>12. Provides proper safeguards for maintenance and protection of assigned equipment sites.&nbsp;</p><p>13. Advises the athletic director and recommends policy, method or procedural changes.&nbsp;</p><p>STUDENT RESPONSIBILITIES:&nbsp;</p><p>14. Serves as a mentor to each athlete to promote the development and demonstration in student athletes&nbsp;</p><p>the character traits of trustworthiness, respect, responsibility, fairness, caring, and citizenship.&nbsp;</p><p>15. Gives constant attention to a student athlete\'s grades and conduct.&nbsp;</p><p>16. By his/her presence at all practices games and while traveling, provides assistance, guidance and&nbsp;</p><p>safeguards for each participant.&nbsp;</p><p>17. Provides training rules and any other unique regulations of the sport to each athlete who is&nbsp;</p><p>considered a participant.&nbsp;</p><p>18. Initiates programs and policies concerning injuries, medical attention and emergencies.&nbsp;</p><p>19. Completes paperwork on all disabling athletic injuries on proper forms and submits to athletic office&nbsp;</p><p>within 24 hours.&nbsp;</p><p>20. Directs student managers, assistants and statisticians.&nbsp;</p><p>21. Determines discipline, delineates procedures concerning due process when the enforcement of&nbsp;</p><p>discipline is necessary and contracts parents when a student is dropped or becomes ineligible.&nbsp;</p><p>22. Assists athletes in their college or advanced educational selection.&nbsp;</p><p>FINANCE AND EQUIPMENT:&nbsp;</p><p>23. Participates in the budgeting function with the athletic director by establishing requirements for the&nbsp;</p><p>next season. Recommends equipment guidelines as to type, style, color or technical specifications.&nbsp;</p><p>Is responsible for operating within budget appropriations.&nbsp;</p><p>24. Is accountable for all equipment and collects the cost of any equipment lost or not returned.&nbsp;</p><p>Arranges for issuing, storing and reconditioning of equipment and submits annual inventory and&nbsp;</p><p>current records concerning same.&nbsp;</p><p>25. Properly marks and identifies all equipment before issuing or storing.&nbsp;</p><p>26. Monitors equipment rooms and coaches\' offices, authorizes who may enter, issue or requisition&nbsp;</p><p>equipment.&nbsp;</p><p>27. Permits the athletes to only be in authorized areas of the building at the appropriate times.&nbsp;</p><p>28. Examines locker rooms before and after practices and games, checking on general cleanliness of the&nbsp;</p><p>facility. Responsible for cleanliness and maintenance of specific sport equipment.&nbsp;</p><p>29. Secures all doors, lights, windows and locks before leaving building if custodians are not on duty.&nbsp;</p><p>30. Instills in each player a respect for equipment and school property, its care and proper use.&nbsp;</p><p>PUBLIC RELATIONS:&nbsp;</p><p>31. Organizes parents, coaches, players and guests for preseason meetings.&nbsp;</p><p>32. Promotes the sport within the school through recruiting athletes who are not in another sports&nbsp;</p><p>program and promotes the sport outside the school through news media, little league programs, or in&nbsp;</p><p>any other feasible manner.&nbsp;</p><p>33. Responsible for the quality, effectiveness and validity of any oral or written release to local media.&nbsp;</p><p>34. Responsible for maintaining good public relations with news media, booster club, parents, officials,&nbsp;</p><p>volunteers and fans.&nbsp;</p><p>35. Presents information to news media concerning schedules, tournaments and results.&nbsp;</p></span><br /><img src=\'https://www.applitrack.com/clear.gif\' height=8><br /></span><br/><div class=\'label\' align=\'right\' style=\'position:absolute; top:0%;right:1%;\'><span class=\'s\'><div class="addthis_toolbox addthis_default_style "><a class="addthis_button_preferred_1"></a><a class="addthis_button_preferred_2"></a><a class="addthis_button_preferred_3"></a><a class="addthis_button_compact"></a><a class="addthis_counter addthis_bubble_style"></a></div><script type="text/javascript" src="https://s7.addthis.com/js/250/addthis_widget.js#pubid=ra-4dfeb954767d3dc8"></script><br><a href=\'javascript:updateEmailLinkFromCurrentWindowLocation("mailto:?subject=Job Posting&body=","I thought you would be interested in an employment opportunity I found at Box Elder Elementary District. The position is Copy Of Athletic Coach. Please click the link below for more information about this vacancy.","ApplitrackHardcodedURL?1=1&AppliTrackJobId=255&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1")\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Email To A Friend</span></a><br/><a href=\'javascript:updateHrefFromCurrentWindowLocation("ApplitrackHardcodedURL?1=1&AppliTrackJobId=255&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1" , true, false, true)\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Print Version</span> </a><br/></span></div>');
+document.write('<br/></div></ul><div style=\'width: 100%; height: .75px; background: gray; overflow: hidden; margin-bottom:4px;\'></div><br /><p align=center class=noprint id=\'p251_h\'><span class=\'ListHeader\'>Openings as of 12/8/2026<br/></span></p><ul class=\'postingsList\' id=\'p251_\'><table class=\'title\' style=\'padding: 0px; width:99.2%\'><tr><td id=\'wrapword\' style=\'width: 950px; padding: 5px;\'>Girls Track and Field Coach</td><td style=\'width: 275px;\'><span class=\'title2\' style=\'float:right;text-align:right;margin-top: 8px;margin-right: 6px;\'> JobID: 251 <input type=\'button\' value=\' Apply \' onclick="applyFor(\'251\',\'Athletics/Activities\',\'Coaching\')" class=\'screenOnly ApplyButton\' /></span></td></tr></table><div style=\'position:relative;\'><li><span class=\'label\'>Position Type:</span><br/>&nbsp;&nbsp;<span class=\'normal\'>Athletics/Activities/</span><span class=\'normal\'>Coaching</span><br/><br/></li><li><span class="label" >Date Posted:</span><br/>&nbsp;&nbsp;<span class="normal">9/29/2026</span><br/><br/></li><li><span class="label" >Location:</span><br/>&nbsp;&nbsp;<span class="normal">Box Elder School</span><br/><br/></li><li><span class="label" >Date Available:</span><br/>&nbsp;&nbsp;<span class=\'normal\'>ASAP</span><br/><br/></li><li><span class="label" > Closing Date: </span><br/>&nbsp;&nbsp;<span class=\'normal\'>Until Filled</span><br/><br/></li><span>&nbsp&nbsp</span><span class="label" >Additional Information: &nbsp;</span><span class="normal"><a href="javascript:void(toggle_block(\'DescriptionText251_\'))"><u>Show/Hide</u></a></span><br/><span id=\'DescriptionText251_\' style=\'border: 1px solid black; padding:5px; display:none; opacity:.8;\'><span class="normal"><p>Track and Field Coach</p><p>Position Summary</p><p>The Track and Field Coach is responsible for coaching, developing, and supporting athletes participating in the track and field program. The coach provides instruction in skills, techniques, conditioning, teamwork, and sportsmanship while promoting a positive, safe, and competitive environment.</p><p>Essential Duties and Responsibilities</p><ul><li data-list-item-id="e8248f37e54f77cfa3dd4d16bfbf1e8f9">Plan and conduct practices, training sessions, and competitions.</li><li data-list-item-id="ea17fd43dcd6bae620434433f31527456">Teach proper techniques, fundamentals, and strategies for track and field events.</li><li data-list-item-id="e492132161f1f60f60ad04128662bf893">Provide instruction and support to athletes of varying skill and experience levels.</li><li data-list-item-id="e7ab75ada2bac643258390ab58c060b21">Develop appropriate conditioning and training activities.</li><li data-list-item-id="ea69278f25d1666b3760e0733c587a0d3">Promote teamwork, sportsmanship, discipline, responsibility, and respect.</li><li data-list-item-id="edf9b591b271f77a98121912bcd7804ea">Establish and communicate expectations for athlete participation and conduct.</li><li data-list-item-id="e9b6080f7e67e161903f004a2bd75c133">Monitor athlete development and provide constructive feedback.</li><li data-list-item-id="e344189af2072fbbca1f7363a1ac20027">Supervise athletes during practices, competitions, and team activities.</li><li data-list-item-id="e0bcd4aab31a2d8cfdf883bd232991598">Assist with meet preparation, event assignments, and competition strategy.</li><li data-list-item-id="e0cce0c0a9fef9a6ff8276b16aed67af2">Maintain and properly use track and field equipment and facilities.</li><li data-list-item-id="e53082ddb33899931967c72f66940f3ee">Promote a safe environment and follow established safety procedures.</li><li data-list-item-id="e0ecf6f1a76d8545cfe29e55141300fd3">Communicate effectively with athletes, families, staff, officials, and other coaches.</li><li data-list-item-id="e5a8a07adcdd7847775f4a340f22201d7">Follow applicable organizational policies, procedures, and athletic rules.</li><li data-list-item-id="e6d37c9e4c0304d69ed15068f6dc1d3e2">Serve as a positive role model for athletes.</li><li data-list-item-id="e848d36534247acf7c468950c71c57265">Perform other related coaching duties as assigned.</li></ul><p>Qualifications</p><ul><li data-list-item-id="eab353c73b6ed244e65e27a744398e22c">Knowledge of track and field fundamentals, techniques, and rules.</li><li data-list-item-id="ec4ec1b93598ea3d308eb8627ef524abb">Ability to coach, motivate, and develop athletes.</li><li data-list-item-id="e22daf52d9b13809c8ce839dfaa8f60bd">Strong communication, leadership, and organizational skills.</li><li data-list-item-id="e78042d5eca61331e5dfe737dfa7db54a">Ability to work effectively with athletes, families, staff, and other coaches.</li><li data-list-item-id="edfd23b60955e14f103a00bfc07a6940e">Previous coaching or track and field experience preferred.</li><li data-list-item-id="e238b79a909bf67e6be45c033ea37ba4f">Ability to meet applicable coaching certification, background check, and training requirements.</li></ul><p>Physical Requirements</p><p>Ability to supervise and participate in practices and competitions in indoor and outdoor environments. The position may require extended periods of standing and walking, demonstrating athletic activities, and assisting with track and field equipment.</p><p>Schedule</p><p>Availability is required for scheduled practices, competitions, meetings, and other team activities, which may include evenings and weekends.</p></span><br /><img src=\'https://www.applitrack.com/clear.gif\' height=8><br /></span><br/><div class=\'label\' align=\'right\' style=\'position:absolute; top:0%;right:1%;\'><span class=\'s\'>');
+document.write('<div class="addthis_toolbox addthis_default_style "><a class="addthis_button_preferred_1"></a><a class="addthis_button_preferred_2"></a><a class="addthis_button_preferred_3"></a><a class="addthis_button_compact"></a><a class="addthis_counter addthis_bubble_style"></a></div><script type="text/javascript" src="https://s7.addthis.com/js/250/addthis_widget.js#pubid=ra-4dfeb954767d3dc8"></script><br><a href=\'javascript:updateEmailLinkFromCurrentWindowLocation("mailto:?subject=Job Posting&body=","I thought you would be interested in an employment opportunity I found at Box Elder Elementary District. The position is Girls Track and Field Coach. Please click the link below for more information about this vacancy.","ApplitrackHardcodedURL?1=1&AppliTrackJobId=251&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1")\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Email To A Friend</span></a><br/><a href=\'javascript:updateHrefFromCurrentWindowLocation("ApplitrackHardcodedURL?1=1&AppliTrackJobId=251&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1" , true, false, true)\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Print Version</span> </a><br/></span></div><br/></div></ul><div style=\'width: 100%; height: .75px; background: gray; overflow: hidden; margin-bottom:4px;\'></div><br /><p align=center class=noprint id=\'p254_h\'><span class=\'ListHeader\'>Openings as of 12/8/2026<br/></span></p><ul class=\'postingsList\' id=\'p254_\'><table class=\'title\' style=\'padding: 0px; width:99.2%\'><tr><td id=\'wrapword\' style=\'width: 950px; padding: 5px;\'>High School Girls Basketball</td><td style=\'width: 275px;\'><span class=\'title2\' style=\'float:right;text-align:right;margin-top: 8px;margin-right: 6px;\'> JobID: 254 <input type=\'button\' value=\' Apply \' onclick="applyFor(\'254\',\'Athletics/Activities\',\'Coaching\')" class=\'screenOnly ApplyButton\' /></span></td></tr></table><div style=\'position:relative;\'><li><span class=\'label\'>Position Type:</span><br/>&nbsp;&nbsp;<span class=\'normal\'>Athletics/Activities/</span><span class=\'normal\'>Coaching</span><br/><br/></li><li><span class="label" >Date Posted:</span><br/>&nbsp;&nbsp;<span class="normal">10/6/2026</span><br/><br/></li><li><span class="label" >Location:</span><br/>&nbsp;&nbsp;<span class="normal">Box Elder School</span><br/><br/></li><li><span class="label" >Date Available:</span><br/>&nbsp;&nbsp;<span class=\'normal\'>10/06/2026</span><br/><br/></li><li><span class="label" > Closing Date: </span><br/>&nbsp;&nbsp;<span class=\'normal\'>10/20/2026</span><br/><br/></li><span>&nbsp&nbsp</span><span class="label" >Additional Information: &nbsp;</span><span class="normal"><a href="javascript:void(toggle_block(\'DescriptionText254_\'))"><u>Show/Hide</u></a></span><br/><span id=\'DescriptionText254_\' style=\'border: 1px solid black; padding:5px; display:none; opacity:.8;\'>');
+document.write('<span class="normal"><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:11pt;"><strong>REPORTS TO:</strong>&nbsp;</span><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Athletic Director</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:11pt;"><strong><u>ESSENTIAL FUNCTIONS:</u></strong></span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;Coaches participants in the skills necessary for the sport/activity assigned.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;Must maintain competency in rules, regulations, and coaching techniques for the sport/activity.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;Establishes a schedule of practices.&nbsp;</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;Maintains discipline and sportsmanlike conduct of all participants and enforces the policies of he District&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;uniformly when disciplining participants.&nbsp;</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;In addition to those established by MHSA and Board policy, establishes performance criteria for eligibility.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;Responsible for the inventory of equipment and supplies.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;Responsible for making recommendations to the administration for equipment and supplies needed for the&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ensuing season.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;Works with the athletic director in scheduling intramural and inter scholastic contests.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;In team activities, teaches/coaches the importance of team work.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">&nbsp;&nbsp;&nbsp;&nbsp;Supervises participants and assistant coaches.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;"><i>&nbsp;&nbsp;&nbsp;&nbsp;Only minimum duties are listed. Other functions may be required as given or assigned.</i></span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:11pt;"><strong><u>DESIRED MINIMUM QUALIFICATIONS:</u></strong></span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Meet MHSA requirements (if applicable).</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Holds a currently valid American Red Cross First Aid card (for those coaching athletics).</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Ability to read and interpret documents such as safety rules, operating and maintenance instructions, and procedure manuals.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Ability to write routine reports and correspondence.&nbsp;</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Ability to effectively communicate, orally and in writing, with students, parents, staff, and the community in general.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Ability to handle stressful situations.&nbsp;</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Ability to maintain confidentiality of employment and student matters.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Ability to perform duties with an awareness of all District requirements and Board policies.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Ability to effectively manage time and responsibilities.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:11pt;"><strong><u>EQUIPMENT USED:</u></strong></span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">Stopwatch, calculator, computer, copy machine, fax machine, telephone/voice mail, score keeping equipment or other equipment germane to the sport/activity.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:11pt;"><strong><u>WORK ENVIRONMENT:</u></strong></span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">The employee constantly works around others, works with the public, and works inside and outside. The noise level in the work environment varies, but is frequently loud. The employee must be able to meet deadlines with severe time constraints.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:11pt;"><strong><u>PHYSICAL DEMANDS:</u></strong></span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">The employee is frequently required to walk and continuously required to stand. The employee will frequently bend or twist at the neck and waist while performing the duties of this position. The employee will occasionally be required to reach with hands and arms and stoop, kneel, crouch, or crawl. The employee continuously uses hand strength to grasp tools. The employee must occasionally lift and/or move up to 50 pounds. Specific vision abilities required by this position include close vision, depth perception, and peripheral vision.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:11pt;"><strong><u>MENTAL/MOTOR DEMANDS:</u></strong></span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;">While performing the duties of this job, the employee rarely performs routine work. The employee exercises flexibility (ability to shift from one task to another). Guidance and reinforcement are infrequently available. The employee frequently works within time constraints and must maintain attentiveness intensity. The employee is frequently involved in social interaction which require oral and written communication. Reasoning and exercising judgment are constantly used/required on the job.</span></p><p><span style="background-color:transparent;color:#000000;font-family:\'Times New Roman\',serif;font-size:10pt;"><i>The physical demands, work-environment characteristics, and mental/motor demands described within this job description are representative of those that must be met by an employee to successfully perform the essential functions of this job. Reasonable accommodations may be made to enable individuals with disabilities to perform the essential functions.&nbsp;</i></span></p></span><br /><img src=\'https://www.applitrack.com/clear.gif\' height=8><br /></span><br/><div class=\'label\' align=\'right\' style=\'position:absolute; top:0%;right:1%;\'><span class=\'s\'><div class="addthis_toolbox addthis_default_style "><a class="addthis_button_preferred_1"></a><a class="addthis_button_preferred_2"></a><a class="addthis_button_preferred_3"></a><a class="addthis_button_compact"></a><a class="addthis_counter addthis_bubble_style"></a></div><script type="text/javascript" src="https://s7.addthis.com/js/250/addthis_widget.js#pubid=ra-4dfeb954767d3dc8"></script><br><a href=\'javascript:updateEmailLinkFromCurrentWindowLocation("mailto:?subject=Job Posting&body=","I thought you would be interested in an employment opportunity I found at Box Elder Elementary District. The position is High School Girls Basketball. Please click the link below for more information about this vacancy.","ApplitrackHardcodedURL?1=1&AppliTrackJobId=254&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1")\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Email To A Friend</span></a><br/><a href=\'javascript:updateHrefFromCurrentWindowLocation("ApplitrackHardcodedURL?1=1&AppliTrackJobId=254&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1" , true, false, true)\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Print Version</span> </a><br/></span></div><br/></div></ul><div style=\'width: 100%; height: .75px; background: gray; overflow: hidden; margin-bottom:4px;\'></div><br /><p align=center class=noprint id=\'p256_h\'><span class=\'ListHeader\'>Openings as of 12/8/2026<br/></span></p><ul class=\'postingsList\' id=\'p256_\'><table class=\'title\' style=\'padding: 0px; width:99.2%\'><tr><td id=\'wrapword\' style=\'width: 950px; padding: 5px;\'>Custodian</td><td style=\'width: 275px;\'><span class=\'title2\' style=\'float:right;text-align:right;margin-top: 8px;margin-right: 6px;\'> JobID: 256 <input type=\'button\' value=\' Apply \' onclick="applyFor(\'256\',\'Maintenance/Custodial\',\'Custodian\')" class=\'screenOnly ApplyButton\' /></span></td></tr></table><div style=\'position:relative;\'><li><span class=\'label\'>Position Type:</span><br/>&nbsp;&nbsp;<span class=\'normal\'>Maintenance/Custodial/</span><span class=\'normal\'>Custodian</span><br/><br/></li><li><span class="label" >Date Posted:</span><br/>&nbsp;&nbsp;<span class="normal">10/6/2026</span><br/><br/></li><li><span class="label" >Location:</span><br/>&nbsp;&nbsp;<span class="normal">Box Elder School</span><br/><br/></li><li><span class="label" >Date Available:</span><br/>&nbsp;&nbsp;<span class=\'normal\'>11/04/2026</span><br/><br/></li><li><span class="label" > Closing Date: </span><br/>&nbsp;&nbsp;');
+function setUpPageBreaks(){h = 0; try{AppliTrack_$('p255_h').className = 'noprint'; if (h + AppliTrack_$('p255_').clientHeight > 775){h = 0; AppliTrack_$('p255_h').className = 'printOnly'; } h = h + AppliTrack_$('p255_').clientHeight; AppliTrack_$('p251_h').className = 'noprint'; if (h + AppliTrack_$('p251_').clientHeight > 775){h = 0; AppliTrack_$('p251_h').className = 'printOnly'; } h = h + AppliTrack_$('p251_').clientHeight; AppliTrack_$('p254_h').className = 'noprint'; if (h + AppliTrack_$('p254_').clientHeight > 775){h = 0; AppliTrack_$('p254_h').className = 'printOnly'; } h = h + AppliTrack_$('p254_').clientHeight; AppliTrack_$('p256_h').className = 'noprint'; if (h + AppliTrack_$('p256_').clientHeight > 775){h = 0; AppliTrack_$('p256_h').className = 'printOnly'; } h = h + AppliTrack_$('p256_').clientHeight; }catch(ex){}}
+var h = 0
+setTimeout("setUpPageBreaks()",100)
+document.write('<span class=\'normal\'>10/20/2026</span><br/><br/></li><span>&nbsp&nbsp</span><span class="label" >Additional Information: &nbsp;</span><span class="normal"><a href="javascript:void(toggle_block(\'DescriptionText256_\'))"><u>Show/Hide</u></a></span><br/><span id=\'DescriptionText256_\' style=\'border: 1px solid black; padding:5px; display:none; opacity:.8;\'><span class="normal"><p>Custodian&nbsp;<br><br><strong>Position Function:</strong>&nbsp;<br>Under the direct supervision of the Principal, Director of Facilities, and Business Manager, performs general cleaning and maintenance in school buildings and grounds; maintains equipment in functional condition; and provides cleaning and custodial assistance to students, teachers, visitors and others as necessary.<br><br>Performs related duties and general maintenance work as required.<br><br><strong>Essential Functions:</strong></p><ul><li data-list-item-id="e5f12351a93316b5998f18d818372fa56">Checks and secures building at beginning and end of shift for the purpose of ensuring the safety and cleanliness of the building.</li><li data-list-item-id="e17e9ed003c8d2721c2d15f4c44318dd9">Cleans rooms, hallways, cafeterias, restrooms, offices, stairways, and other areas of building according to school district standards.</li><li data-list-item-id="e6492e130ee6bfdb109ad542cfbf67838">Sweeps, mops, buffs, strips, and waxes floors.</li><li data-list-item-id="e99c26b218109e65a5a1de279c83cd1ae">Cleans rugs, carpets, upholstered furniture, and blinds.</li><li data-list-item-id="e1937f0b083d5c84d3c5c9c3561d5ad08">Washes walls, ceilings, woodwork, windows, doors, and sills.</li><li data-list-item-id="ebffb2895e5b237e856487543708f30dc">Removes graffiti, cleans glass areas.</li><li data-list-item-id="ed03026629bb4cfa321b4ec078a40ceba">Replaces light bulbs.</li><li data-list-item-id="e09e18f951f65e7ff568fe7be6f1d6ca8">Sets up and breaks down chairs, tables and equipment in meeting rooms, and functional rooms.</li><li data-list-item-id="ec21e796fd13183fba2021a859875fe12">Clears snow from entrances and walks, and spreads sand and ice melting chemicals.</li><li data-list-item-id="e72f944361864ab37023dab2329f3a4f5">Performs grounds-keeping duties, clears debris and maintains grounds.</li><li data-list-item-id="e9f8e1b09fc3769b3dda0422b5c225496">Receives deliveries and assists in unloading trucks and storing supplies.</li><li data-list-item-id="ef1f2bc322139961a5951ae679df5d1f0">Delivers supplies and materials to classrooms, bathrooms and other areas of the building.</li><li data-list-item-id="e3b64cb37e502cca3729ce8e2bf573000">Empties wastebaskets; picks up and removes trash and assists in recycling program.</li></ul><p><strong>Additional Duties:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong><br>&nbsp;</p><ul><li data-list-item-id="eca8635cb2b347da54a71c548e1c58c21">Performs general cleaning, and repair work, particularly during school vacations.</li><li data-list-item-id="efbe6b86fff4db2cbfae4ea352a2f19ae">Assists parents and other visitors to school buildings with special events and programs.</li><li data-list-item-id="e4c16f8a73a40bb4525deaa2d8ad8b003">Performs other related tasks as assigned by supervisor<strong>.</strong></li></ul><p><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Note:</strong>&nbsp; The above description is illustrative of tasks and responsibilities.&nbsp; It is not meant to be all inclusive of every task or responsibility.&nbsp;<br><br><strong>Equipment</strong>&nbsp;<br>Uses hand tools of trade and related power equipment, including brooms, mops, floor cleaning and waxing machines, vacuum cleaners, snow blowers, shovels, power mower and hand tools.&nbsp;<br><br><strong>Safety Requirements</strong>&nbsp;<br>Follows all applicable safety rules, procedures and regulations governing the proper use of tools and power equipment used in the performance of duties.&nbsp;<br>Wears appropriate safety gear, including masks.&nbsp;<br>Must comply with school district\'s chemical hygiene program and follow MSDS sheets.&nbsp;<br><br><strong>Travel Requirements</strong>&nbsp;<br>Occasional travel between schools, or between schools and central office, may be required.&nbsp;<br><br><strong>Knowledge, Skills and Abilities</strong></p><ul><li data-list-item-id="eb1ea08b648a9120689c9eed8cc9c7055">Ability to follow oral or written work orders from supervisor, and to coordinate work with principal and others.</li><li data-list-item-id="ef3236060ec29b5f5db0509ebe7a9b815">Ability to read, write and speak English fluently.</li><li data-list-item-id="e02edb30cd45246b1d021d5c87fa55a1f">Ability to describe orally or in writing cleaning, maintenance or repair problems as needed.</li><li data-list-item-id="e26d0122febe721d5135cee2ebacae207">Ability to establish and maintain cooperative working relationships with students, staff and others contacted in the course of work.</li><li data-list-item-id="ed5fd449ad301b06d0ff89dd161aa3572">Ability to add, subtract, multiply and divide all units of measure.</li><li data-list-item-id="e6d0bee124dd2b4cab3ea3e1228984c82">Ability to work in poor weather conditions, including heat, cold, rain, or snow.</li><li data-list-item-id="e7033359cb7b832379111e47a70a16253">Ability to work above ground from ladders and automatic lifts.</li><li data-list-item-id="e36ea841a7fbd4692bd0b2cb7511d2603">Ability to perform work according to standard procedures and schedule set forth by supervisor(s).</li></ul><p><strong>Physical and Mental Demands, Work Hazards</strong></p><ul><li data-list-item-id="e46a6b0d1e2b22d5d51e1dd099e55b771">Works in standard office and school building environments.</li><li data-list-item-id="e5236a38f18d58a1940447245595a5053">Ability to work outdoors in inclement weather conditions.</li><li data-list-item-id="eee8bc118dbd5e7624369988da75d1a2f">Exposure to cleaning chemicals, solvents and contaminated trash, grasses, pollens, etc.</li></ul><p>See the Summary of Physical, Sensory and Environmental Requirements Needed to Perform Essential Job Duties for this position.&nbsp;<br><br><strong>Qualifications Profile:</strong></p><ul><li data-list-item-id="ec36b1bb6fed16b2a15d4e2750d67d368">Any combination of education and experience providing the required skill and knowledge for successful performance would be qualifying.<br>Typical qualifications would be equivalent to:</li><li data-list-item-id="ec561e1953f137f61d885f9d32f9abd6d">High School Diploma or completion of sufficient education to successfully perform the duties of the position.</li><li data-list-item-id="e4efa6d56b8f99fd1044805ac0e4ca792">Previous experience in building and cleaning maintenance desirable.</li><li data-list-item-id="e234f6a8565125b621cdad78829b164ed">[State] Motor Vehicle Operator\'s license or ability to provide own transportation.</li></ul><p><strong>FLSA Status:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </strong>Non-exempt</p></span><br /><img src=\'https://www.applitrack.com/clear.gif\' height=8><br /></span><br/><div class=\'label\' align=\'right\' style=\'position:absolute; top:0%;right:1%;\'><span class=\'s\'><div class="addthis_toolbox addthis_default_style "><a class="addthis_button_preferred_1"></a><a class="addthis_button_preferred_2"></a><a class="addthis_button_preferred_3"></a><a class="addthis_button_compact"></a><a class="addthis_counter addthis_bubble_style"></a></div><script type="text/javascript" src="https://s7.addthis.com/js/250/addthis_widget.js#pubid=ra-4dfeb954767d3dc8"></script><br><a href=\'javascript:updateEmailLinkFromCurrentWindowLocation("mailto:?subject=Job Posting&body=","I thought you would be interested in an employment opportunity I found at Box Elder Elementary District. The position is Custodian. Please click the link below for more information about this vacancy.","ApplitrackHardcodedURL?1=1&AppliTrackJobId=256&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1")\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Email To A Friend</span></a><br/><a href=\'javascript:updateHrefFromCurrentWindowLocation("ApplitrackHardcodedURL?1=1&AppliTrackJobId=256&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1" , true, false, true)\'><span style=\'color:#4c4c4c;font-size:.9em;font-weight:normal;\'>Print Version</span> </a><br/></span></div><br/></div></ul><div style=\'width: 100%; height: .75px; background: gray; overflow: hidden; margin-bottom:4px;\'></div><br /></div><span class=\'screenOnly\'><div class="subnotetext"></div></span><noscript>Powered by Aspex Solutions - AppliTrack, Applicant Tracking for Educators. Online Job Employment Applications, Web Based Employment Applications for School Districts and Educational Institutions - <a href=http://www.aspexsolutions.com/home/>www.aspexsolutions.com</a></noscript><noscript>You can also view <a href=\'http://www.k12jobspot.com/montana-teaching-jobs\'>Montana teaching jobs</a> at www.k12jobspot.com. K12JobSpot is a site that has thousands of teaching jobs - all from AppliTrack school districts.</noscript></form></div>');
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www."); document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));try {var pageTracker = _gat._getTracker("UA-12436368-1");pageTracker._trackPageview();} catch(err) {}
