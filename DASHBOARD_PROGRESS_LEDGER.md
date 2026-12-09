@@ -375,6 +375,16 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   `Board_Unchanged_Since`); the 3 files still off are the adoption renames in
   `claude-notes/2026-12-09_common-code-scan/DECISION_mt-history-restate.md` (Mike). Manifest: edjobs entry + app.R
   checksum. Suite 3,756 passed, 0 failed (with the app boot smoke).
+- [x] ADP Workforce Now and JazzHR readers moved to edjobs 0.182.0 (2026-12-09, bostickmike/edjobs#188, for Utah's
+  private colleges; `claude-notes/2026-12-09_private-colleges/DECISION_private-colleges.md`). The local
+  `fetch_/parse_jazzhr_postings()`, `JAZZHR_HIGHLANDS_COLLEGE_DEPARTMENT`, `fetch_/parse_adp_workforcenow_postings()`
+  and their two test files are deleted (the tests moved to edjobs with these fixtures). Highlands College's split is
+  the JazzHR spec's third argument (`department_institutions`); ADP uses edjobs's default spec. Identical rows old vs
+  new on Montana Tech's live board (20) and on three ADP captures (Providence 4, Westminster 7, Rocky Mountain 15).
+  Montana's private colleges were already read (Carroll, Rocky Mountain College, Providence). Montana Bible College
+  (Billings, nonprofit) is not added: its page has said "no openings" in all 11 web.archive.org copies (2023-05 to
+  2026-07), so no rule can be checked. Pima Medical Institute-Dillon (for-profit): 0 Dillon jobs on jobs.pmi.edu,
+  would need a new reader; recheck later. Pin 0.181.0 -> 0.182.1 (manifest: edjobs entry; 0.182.1 blanks a Pell share over 1, none in MT). Suite 3,738 passed, 0 failed.
 - [x] History restated under the adopted districts' registry names (2026-12-09; Mike chose A in
   `claude-notes/2026-12-09_common-code-scan/DECISION_mt-history-restate.md`). The rebuild alone renamed only the
   archives before 11-03 (counted by town), leaving Geraldine and Box Elder under their OPI-only map names
