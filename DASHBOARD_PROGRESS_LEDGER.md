@@ -349,6 +349,16 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   was due (GitHub delays reached ~26 h: Utah's Wed 2026-12-02 run started Thu 02:03 MST and wrote a Thursday update).
   Two backup crons on the run days, 13:17 and 19:17 UTC (06:17 / 12:17 MST); the same-day guard skips them once the
   day's update is on main. Manifest pinned by hand (edjobs entry only). edjobs suite 4,248 passed, 0 failed.
+- [x] Maintenance scripts in edjobs 0.179.0 (2026-12-09; bostickmike/edjobs#185; workspace `claude-notes/2026-12-09_common-code-scan/README.md`): pin 0.178.0 -> 0.179.0.
+  `scripts/probe_district.R`, `classifier_archive_diff.R`, `reclassify_committed_data.R`, `repro_scraper.R` and the two
+  Vacancy Spells generators are short calls to edjobs functions (same output as before: probe on 86 saved pages, the
+  title review over 3 states' archives, spells byte-identical); new `scripts/rebuild_history_from_archive.R` is the
+  rebuild entry the reclassify runs (Utah's design: previous pin as guard, new pin as result). `mt_css_board_rules()`
+  / `mt_text_board_rules()` gone (edjobs readers default to the CSVs; Carroll College 13 postings live). Found: the
+  committed history is not in rebuild parity since #210 (old archives' bare "Box Elder" OPI rows now go to Box Elder
+  Public Schools; combinedclean 127, k12jobanalysis 323, allsum 95, district totals 57 rows differ, same on unchanged
+  main), so the reclassify guard stops until it is restated (decision for Mike). Suite 3,707 passed, 0 failed (same
+  as main).
 - [x] Interactive Leaflet Map Position & Keyword Search with Suggestion Chips and Multi-Basemap Controls:
   * **Interactive Keyword / Subject Search**: Added instant full-text query matching (`match_job_query`) supporting compound terms, educational abbreviations ("special ed", "sped", "math", "pe", "cte"), and multi-word token matching across both K-12 and Higher Education postings.
   * **Dynamic Employer Filtering & Marker Scaling**: Map marker locations automatically filter to only employers with active matching openings, dynamically scaling circle marker radius proportional to matching vacancy counts.

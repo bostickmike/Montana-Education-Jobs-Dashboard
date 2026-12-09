@@ -1007,7 +1007,7 @@
       "description": {
         "Package": "edjobs",
         "Title": "Shared Code for State Education Jobs Dashboards",
-        "Version": "0.178.0",
+        "Version": "0.179.0",
         "Authors@R": "person(\"Mike\", \"Bostick\", email = \"michael.bostick@montana.edu\", role = c(\"aut\", \"cre\"))",
         "Description": "Code shared by state education jobs dashboards (today Montana\n    and Wyoming): platform and site-family scrapers, posting classification and\n    posted pay, posting spells and listing durations, federal context sources,\n    the daily presence check, the checks each weekly run makes on its own output,\n    and shared app helpers. What differs by state comes in as data through\n    state_config(). Each state repository pins a tagged version.",
         "License": "MIT + file LICENSE",
@@ -1015,7 +1015,7 @@
         "Encoding": "UTF-8",
         "Roxygen": "list(markdown = TRUE)",
         "Imports": "datasets, dplyr, htmltools, httr2, jsonlite, lubridate,\nmagrittr, readxl, rvest, scales, stringr, stats, survival,\ntidyr, tools, utils, xml2",
-        "Suggests": "bslib, chromote, codetools, curl, DT, ggplot2, grid, knitr,\nleaflet, plotly, rmarkdown, shiny, shinycssloaders,\nshinyWidgets, testthat (>= 3.0.0), withr, writexl, yaml",
+        "Suggests": "bslib, chromote, codetools, curl, DT, ggplot2, grid, knitr,\npak, leaflet, plotly, rmarkdown, shiny, shinycssloaders,\nshinyWidgets, testthat (>= 3.0.0), withr, writexl, yaml",
         "VignetteBuilder": "knitr",
         "Config/testthat/edition": "3",
         "Config/testthat/parallel": "true",
@@ -1026,18 +1026,18 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "edjobs",
         "RemoteUsername": "bostickmike",
-        "RemotePkgRef": "bostickmike/edjobs@v0.178.0",
-        "RemoteRef": "v0.178.0",
-        "RemoteSha": "2a3ceae278ac1da62bcd691e5f8b1f04339fccca",
+        "RemotePkgRef": "bostickmike/edjobs@v0.179.0",
+        "RemoteRef": "v0.179.0",
+        "RemoteSha": "b49dda56fb80c85a6994ef514ceb3586490e4a68",
         "GithubRepo": "edjobs",
         "GithubUsername": "bostickmike",
-        "GithubRef": "v0.178.0",
-        "GithubSHA1": "2a3ceae278ac1da62bcd691e5f8b1f04339fccca",
+        "GithubRef": "v0.179.0",
+        "GithubSHA1": "b49dda56fb80c85a6994ef514ceb3586490e4a68",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-09 06:16:23 UTC; mikebostick",
+        "Packaged": "2026-12-09 07:41:45 UTC; mikebostick",
         "Author": "Mike Bostick [aut, cre]",
         "Maintainer": "Mike Bostick <michael.bostick@montana.edu>",
-        "Built": "R 4.6.2; ; 2026-12-09 06:16:24 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-09 07:41:47 UTC; unix"
       }
     },
     "evaluate": {
