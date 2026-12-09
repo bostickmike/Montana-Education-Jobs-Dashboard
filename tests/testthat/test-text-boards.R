@@ -3,7 +3,7 @@
 # parsers gave the same Title / Location / Link on every fixture and on 2026-11-25's live pages, except where a test says
 # so (claude-notes/2026-11-25_step8-tail/parity.R).
 
-text_rules <- mt_text_board_rules()
+text_rules <- text_board_rules()
 text_registry <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
 # Blocks are titled "fetch_text_board_postings: <registry name>" and name their fixtures with test_path(), so the auto-fix
 # issue lists each source's own (test-drift-check.R checks it), as in test-css-boards.R.
