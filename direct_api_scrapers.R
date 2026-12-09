@@ -293,71 +293,12 @@ opi_close_date <- function(x) {
 }
 
 # ---------------------------------------------------------------------------
-# JazzHR -- Montana Tech (and Highlands College, which shares Montana Tech's
-# board rather than having its own -- see parse_jazzhr_postings() below)
+# JazzHR -- Montana Tech (and Highlands College, which shares its board)
 # ---------------------------------------------------------------------------
 
-# JazzHR's default hosted careers page lives at
-# https://<subdomain>.applytojob.com/apply -- Montana Tech's is
-# "montanatechuniversity" (confirmed via web search, not guessed). The
-# listing is plain server-rendered HTML (unlike Tyler Portico's SPA above),
-# so no API reverse-engineering was needed here.
-fetch_jazzhr_postings <- function(subdomain, institution_name) {
-  base_url <- paste0("https://", subdomain, ".applytojob.com/apply")
-  resp <- request(base_url) %>% perform_with_retry()
-  parse_jazzhr_postings(resp_body_string(resp), institution_name)
-}
-
-# Highlands College's real department label on Montana Tech's own JazzHR
-# board -- exact match, not a substring/regex (confirmed live 2026-08-06,
-# re-confirmed 2026-08-07 when this became a real Institution split
-# instead of just a Location value; see this file's header for how the
-# other 3 "rides a parent's board" institutions -- Helena College, UM
-# Western, Missoula College -- get the same treatment on the NEOGOV
-# side).
-JAZZHR_HIGHLANDS_COLLEGE_DEPARTMENT <- "Highlands College"
-
-# Each posting shows a city (always "Butte, MT" here -- Montana Tech has one
-# campus, so it carries no distinguishing signal) and a department (e.g.
-# "Admissions", "Petroleum Engineering", "Highlands College") -- Location
-# uses the department, the more useful field, the same choice already made
-# for Montana's PeopleAdmin institutions above. Institution is derived
-# per-posting from that same department field (2026-08-07): every posting
-# whose department is exactly "Highlands College" is attributed to
-# Highlands College's own registry row rather than lumped into Montana
-# Tech's count -- previously Location carried this distinction but every
-# posting was still counted/mapped under whatever institution_name the
-# caller passed in.
-#
-# No Posted_Date field exists anywhere on this listing page (confirmed real
-# absence, not a parsing gap -- same as some AppliTrack districts' missing
-# closing_date) -- left NA.
-parse_jazzhr_postings <- function(html_text, institution_name) {
-  empty <- data.frame(Title = character(0), Location = character(0),
-                       Posted_Date = character(0), Link = character(0),
-                       Institution = character(0), stringsAsFactors = FALSE)
-
-  page <- rvest::read_html(html_text)
-  items <- rvest::html_elements(page, ".jobs-list li.list-group-item")
-  if (length(items) == 0) return(empty)
-
-  do.call(rbind, lapply(items, function(item) {
-    title <- rvest::html_text2(rvest::html_element(item, "h3 a"))
-    link <- rvest::html_attr(rvest::html_element(item, "h3 a"), "href")
-    detail_fields <- rvest::html_text2(rvest::html_elements(item, "ul.list-group-item-text > li"))
-    department <- if (length(detail_fields) >= 2) detail_fields[2] else institution_name
-
-    data.frame(
-      Title = title,
-      Location = department,
-      Posted_Date = NA_character_,
-      Link = link,
-      Institution = ifelse(identical(department, JAZZHR_HIGHLANDS_COLLEGE_DEPARTMENT),
-                            JAZZHR_HIGHLANDS_COLLEGE_DEPARTMENT, institution_name),
-      stringsAsFactors = FALSE
-    )
-  }))
-}
+# fetch_jazzhr_postings() and parse_jazzhr_postings() are in edjobs since 0.182.0 (2026-12-09, for Utah's Noorda
+# College); Highlands College's split is their `department_institutions` argument, passed by the JazzHR spec in
+# state_config.R. The local copies (and their tests, now edjobs's) were deleted with the pin.
 
 # ---------------------------------------------------------------------------
 # Paycom -- Flathead Valley Community College
@@ -502,65 +443,9 @@ parse_interfolio_postings <- function(json_text) {
 # ADP Workforce Now (careercenter) -- University of Providence
 # ---------------------------------------------------------------------------
 
-# The public recruitment page (e.g.
-# https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid={cid}&ccId={cc_id}&type=JS&lang=en_US)
-# is a client-rendered app shell -- ADP's frontend bundle varies between
-# page loads (observed both a "synerg-web-components" build and an
-# "mdf-wc" build fetching the same recruitment.html, an A/B-tested rollout
-# apparently keyed off something other than the URL) but both call the
-# same real, unauthenticated JSON API underneath:
-# mascsr/default/careercenter/public/events/staffing/v1/job-requisitions.
-# Requires cid (the employer's ADP client ID) and ccId (career-center ID,
-# "19000101_000001" for every real career-center site checked so far, but
-# treated as a real per-institution parameter rather than hardcoded, in
-# case a future institution's differs). Each posting's real detail-page
-# URL isn't returned in the JSON directly -- confirmed live with chromote
-# that clicking a posting appends "&jobId={ExternalJobID}" to the
-# recruitment.html URL itself (client-side routing, not a separate page),
-# where ExternalJobID is a stringField buried in each job's
-# customFieldGroup, not a top-level field.
-fetch_adp_workforcenow_postings <- function(cid, cc_id, institution_name, top = 100) {
-  resp <- request("https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions") %>%
-    req_url_query(cid = cid, ccId = cc_id, lang = "en_US", locale = "en_US", `$top` = top) %>%
-    perform_with_retry()
-  parse_adp_workforcenow_postings(resp_body_string(resp), cid, cc_id)
-}
-
-adp_extract_external_job_id <- function(job) {
-  string_fields <- job$customFieldGroup$stringFields
-  for (field in string_fields) {
-    if (identical(field$nameCode$codeValue, "ExternalJobID")) return(field$stringValue)
-  }
-  NA_character_
-}
-
-parse_adp_workforcenow_postings <- function(json_text, cid, cc_id) {
-  empty <- data.frame(Title = character(0), Location = character(0),
-                       Posted_Date = character(0), Link = character(0),
-                       stringsAsFactors = FALSE)
-
-  parsed <- jsonlite::fromJSON(json_text, simplifyVector = FALSE)
-  jobs <- parsed$jobRequisitions
-  if (is.null(jobs) || length(jobs) == 0) return(empty)
-
-  base_url <- paste0("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=",
-                      cid, "&ccId=", cc_id, "&type=JS&lang=en_US")
-
-  rows <- lapply(jobs, function(job) {
-    city <- tryCatch(job$requisitionLocations[[1]]$address$cityName, error = function(e) NA_character_)
-    if (is.null(city)) city <- NA_character_
-    ext_id <- adp_extract_external_job_id(job)
-
-    data.frame(
-      Title = job$requisitionTitle,
-      Location = city,
-      Posted_Date = substr(job$postDate, 1, 10),
-      Link = paste0(base_url, "&jobId=", ext_id),
-      stringsAsFactors = FALSE
-    )
-  })
-  do.call(rbind, rows)
-}
+# fetch_adp_workforcenow_postings() and parse_adp_workforcenow_postings() are in edjobs since 0.182.0 (2026-12-09,
+# for Utah's Westminster University and Rocky Mountain University), unchanged; edjobs's default spec reads
+# "cid:ccId" from Feed_URL as this state's did.
 
 # ---------------------------------------------------------------------------
 # St. Labre Indian School's Trakstar board (edjobs::fetch_trakstar_postings(), 0.85.0)

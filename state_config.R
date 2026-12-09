@@ -23,12 +23,13 @@ MT_SCRAPER_SPECS <- scraper_specs(
   LimaHeuristic = scraper_spec("fetch_lima_postings"),
   # Reads its openings-PDF link from the rendered page (2026-11-05).
   CJIHeuristic = scraper_spec("fetch_cji_postings", "Job_Link", session = TRUE),
-  JazzHR       = scraper_spec("fetch_jazzhr_postings",       c("Feed_URL", "Institution")),
-  # "a:b" in Feed_URL: the two parts (IsolvedHire subdomain:domain_id, ADP cid:ccId); with the institution.
+  # Montana Tech's board carries Highlands College's postings under department "Highlands College" (edjobs
+  # fetch_jazzhr_postings(), 0.182.0; the reader was this repo's until then). AdpWorkforceNow is edjobs's default spec.
+  JazzHR       = scraper_spec("fetch_jazzhr_postings",
+                              list("Feed_URL", "Institution", function(row) "Highlands College")),
+  # "a:b" in Feed_URL: the two parts (IsolvedHire subdomain:domain_id); with the institution.
   IsolvedHire  = scraper_spec("fetch_isolvedhire_postings", list(function(row) strsplit(row$Feed_URL, ":")[[1]][1],
                                                                  function(row) strsplit(row$Feed_URL, ":")[[1]][2], "Institution")),
-  AdpWorkforceNow = scraper_spec("fetch_adp_workforcenow_postings", list(function(row) strsplit(row$Feed_URL, ":")[[1]][1],
-                                                                        function(row) strsplit(row$Feed_URL, ":")[[1]][2], "Institution")),
   Paycom       = scraper_spec("fetch_paycom_postings",       c("Feed_URL", "Institution")),
   MilesCCHeuristic   = scraper_spec("fetch_miles_cc_postings",   "Feed_URL"),
   DawsonCCHeuristic  = scraper_spec("fetch_dawson_cc_postings",  "Feed_URL"),
