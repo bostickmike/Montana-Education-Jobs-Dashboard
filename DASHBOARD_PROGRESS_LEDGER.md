@@ -375,6 +375,20 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   `Board_Unchanged_Since`); the 3 files still off are the adoption renames in
   `claude-notes/2026-12-09_common-code-scan/DECISION_mt-history-restate.md` (Mike). Manifest: edjobs entry + app.R
   checksum. Suite 3,756 passed, 0 failed (with the app boot smoke).
+- [x] History restated under the adopted districts' registry names (2026-12-09; Mike chose A in
+  `claude-notes/2026-12-09_common-code-scan/DECISION_mt-history-restate.md`). The rebuild alone renamed only the
+  archives before 11-03 (counted by town), leaving Geraldine and Box Elder under their OPI-only map names
+  ("Geraldine K-12", "Box Elder Elem / Box Elder H S") for 11-03 to 12-07, whose archives carry `OPI_Counted` and
+  the name as counted. New `adopted_opi_entity_district()` (`opi_reconcile.R`, called by
+  `read_counted_archive_week()`): a counted OPI row under an OPI-only map entity that a registry district now covers
+  (crosswalk `Registry_District`, or the LEAID in the registry's `NCES_LEAID`, since the committed crosswalk is
+  refreshed only by the weekly run) counts under the registry name; the archived counting decisions stand.
+  Written with `scripts/reclassify_committed_data.R --skip-guard --apply`: k12jobanalysis.csv 363 rows,
+  allsum.csv 124, k12_district_weekly_totals.csv 75, combinedclean.csv 5, allnow.csv 3, every one at Geraldine,
+  Box Elder, Harlowton or Melville; each now has one name from 08-06 to 12-07. Spells refreshed: posting_spells_k12.csv
+  3,164 -> 3,161 (the split Geraldine/Box Elder spells rejoin; elsewhere only `Last_Seen_Day`, 634 rows, from the
+  daily presence data since the last build). New test in `test-opi-reconcile.R` on the committed 12-07 archive.
+  Rebuild parity: all 11 files. Suite 3,711 passed, 0 failed.
 - [x] Interactive Leaflet Map Position & Keyword Search with Suggestion Chips and Multi-Basemap Controls:
   * **Interactive Keyword / Subject Search**: Added instant full-text query matching (`match_job_query`) supporting compound terms, educational abbreviations ("special ed", "sped", "math", "pe", "cte"), and multi-word token matching across both K-12 and Higher Education postings.
   * **Dynamic Employer Filtering & Marker Scaling**: Map marker locations automatically filter to only employers with active matching openings, dynamically scaling circle marker radius proportional to matching vacancy counts.

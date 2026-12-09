@@ -976,6 +976,24 @@ build_opi_crosscheck_markdown <- function(qc, adoption, backlog_text = character
 # restate = FALSE reads an old archive as it was counted (forward-only).
 # keep_stale = TRUE keeps the flagged rows, with the column (the posting
 # spells, which follow what each board listed).
+# An archive counts an OPI-only district's postings under its crosswalk Map_Entity (CCD's names, " / "-joined:
+# "Box Elder Elem / Box Elder H S"). Once that district has a registry row, its archived OPI postings count under
+# the registry name, so the district keeps one name across its history (Geraldine, Box Elder, adopted 2026-12;
+# the counting decisions stay as archived). The registry row is found by the crosswalk's Registry_District or by
+# its LEAID in the registry's NCES_LEAID (the crosswalk is refreshed only by the weekly run).
+adopted_opi_entity_district <- function(district, is_opi, crosswalk, registry) {
+  leaid_district <- registry$District[match(as.character(crosswalk$LEAID), as.character(registry$NCES_LEAID),
+                                            incomparables = c(NA, ""))]
+  reg <- ifelse(!is.na(crosswalk$Registry_District), crosswalk$Registry_District, leaid_district)
+  names_in <- unique(district[is_opi & !is.na(district) & !district %in% registry$District])
+  for (nm in names_in) {
+    parts <- trimws(strsplit(nm, " / ", fixed = TRUE)[[1]])
+    hit <- unique(stats::na.omit(reg[crosswalk$OPI_District %in% parts | crosswalk$Map_Entity %in% nm]))
+    if (length(hit) == 1 && all(parts %in% crosswalk$OPI_District)) district[is_opi & district %in% nm] <- hit
+  }
+  district
+}
+
 read_counted_archive_week <- function(path, crosswalk, registry, recompute = FALSE, keep_stale = FALSE, restate = TRUE) {
   w <- utils::read.csv(path, colClasses = c(Archive_Date = "character"), stringsAsFactors = FALSE,
                        check.names = FALSE)
@@ -1003,7 +1021,7 @@ read_counted_archive_week <- function(path, crosswalk, registry, recompute = FAL
     rule$District[released] <- with$District[released]
   }
   w$Is_OPI <- rule$Is_OPI
-  w$District <- canonicalize_k12_district(rule$District)
+  w$District <- adopted_opi_entity_district(canonicalize_k12_district(rule$District), rule$Is_OPI, crosswalk, registry)
   stale <- if ("Stale_Reason" %in% names(w) && !keep_stale) edjobs::is_stale_flagged(w$Stale_Reason) else rep(FALSE, nrow(w))
   w[rule$Counted & !stale & !is_placeholder_posting(w$title), , drop = FALSE]
 }
