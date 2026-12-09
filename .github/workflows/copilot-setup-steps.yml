@@ -9,9 +9,9 @@ name: Copilot setup steps
 on:
   workflow_dispatch:
   push:
-    paths: [.github/workflows/copilot-setup-steps.yml, .github/actions/setup-r-env/action.yml]
+    paths: [.github/workflows/copilot-setup-steps.yml, EDJOBS_VERSION]
   pull_request:
-    paths: [.github/workflows/copilot-setup-steps.yml, .github/actions/setup-r-env/action.yml]
+    paths: [.github/workflows/copilot-setup-steps.yml, EDJOBS_VERSION]
 
 jobs:
   copilot-setup-steps:
@@ -22,8 +22,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # edjobs's setup action at the pinned tag (2026-12-09; it was a copy in each state), then out of the tree.
+      - name: Pinned edjobs version
+        id: pin
+        run: echo "version=$(head -1 EDJOBS_VERSION | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: bostickmike/edjobs
+          ref: v${{ steps.pin.outputs.version }}
+          path: .edjobs-ci
+          sparse-checkout: .github/actions
       - id: setup
-        uses: ./.github/actions/setup-r-env
+        uses: ./.edjobs-ci/.github/actions/setup-r-env
+      - run: rm -rf .edjobs-ci
 
       - name: Expose Chrome to chromote
         run: echo "CHROMOTE_CHROME=${{ steps.setup.outputs.chrome-path }}" >> "$GITHUB_ENV"

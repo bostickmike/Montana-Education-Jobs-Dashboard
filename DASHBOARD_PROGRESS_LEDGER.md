@@ -359,6 +359,13 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   Public Schools; combinedclean 127, k12jobanalysis 323, allsum 95, district totals 57 rows differ, same on unchanged
   main), so the reclassify guard stops until it is restated (decision for Mike). Suite 3,707 passed, 0 failed (same
   as main).
+- [x] Shared CI from edjobs 0.180.0 (2026-12-09; bostickmike/edjobs#186): pin 0.179.0 -> 0.180.0. `pr-tests.yml` and
+  `claude-autofix.yml` call edjobs's reusable workflows of the same names (the auto-fix passes this repo's
+  `allowed_paths` and `secrets: inherit`; checked on WY with a dispatch for a missing issue: refused at its first
+  step); `copilot-setup-steps.yml` uses edjobs's `setup-r-env` at the pin; this repo's `.github/actions/setup-r-env`
+  removed (`apt-mirror-fallback` stays: the weekly run uses it). `presence.yml`, `live-check.yml`, `upkeep.yml`
+  call edjobs at the pin (were v0.15.0 / v0.104.0 / v0.12.1; same files). New test: every edjobs reference in
+  `.github/` is at the pin. Suite 3,708 passed, 0 failed.
 - [x] Interactive Leaflet Map Position & Keyword Search with Suggestion Chips and Multi-Basemap Controls:
   * **Interactive Keyword / Subject Search**: Added instant full-text query matching (`match_job_query`) supporting compound terms, educational abbreviations ("special ed", "sped", "math", "pe", "cte"), and multi-word token matching across both K-12 and Higher Education postings.
   * **Dynamic Employer Filtering & Marker Scaling**: Map marker locations automatically filter to only employers with active matching openings, dynamically scaling circle marker radius proportional to matching vacancy counts.
