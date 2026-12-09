@@ -4,7 +4,7 @@
 # parsers gave these same rows on every fixture (claude-notes/2026-11-24_css-board/parity.R and
 # claude-notes/2026-11-24_css-board-k12/parity.R).
 
-css_rules <- mt_css_board_rules()
+css_rules <- css_board_rules()
 css_registry <- read.csv(here::here("he_institution_registry.csv"), stringsAsFactors = FALSE)
 # The auto-fix issue lists a source's fixtures from these blocks (edjobs fixtures_used_by_tests()): a block counts
 # when its description has the entry point `fetch_css_board_postings` and the source's registry name, and its

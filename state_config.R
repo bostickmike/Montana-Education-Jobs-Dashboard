@@ -34,7 +34,7 @@ MT_SCRAPER_SPECS <- scraper_specs(
   DawsonCCHeuristic  = scraper_spec("fetch_dawson_cc_postings",  "Feed_URL"),
   # Job pages read by CSS selectors (edjobs 0.87.0): each one's selectors are its row of
   # css_board_rules.csv, keyed by Institution here; the K-12 registry's own spec below reads District.
-  CSSBoard           = css_board_spec(function() mt_css_board_rules(), "Feed_URL", "Town", "Institution"),
+  CSSBoard           = css_board_spec(css_board_rules, "Feed_URL", "Town", "Institution"),
   AnCollegeHeuristic = scraper_spec("fetch_ancollege_postings",  "Feed_URL"),
   CDKCHeuristic      = scraper_spec("fetch_cdkc_postings",       "Feed_URL")
 )
@@ -75,16 +75,8 @@ MT_APPTEGY_MAP_SPEC <- scraper_spec(APPTEGY_DISPATCH_FN, "District", session = T
                                     defined_in = "misc_district_scrapers.R")
 # The registries are read with edjobs::read_k12_registry() / read_he_registry() (edjobs 0.113.0; text columns,
 # blanks "", NCES_LEAID as 7-digit text), which find the repository-root file from tests/testthat too.
-# The CSS-board rules (css_board_rules.csv, edjobs css_board_rules()), read when a source is looked up.
-mt_css_board_rules <- function() {
-  file <- "css_board_rules.csv"
-  css_board_rules(if (file.exists(file)) file else here::here(file))
-}
-# The text-board rules (text_board_rules.csv, edjobs text_board_rules(), 0.99.0), read when a source is looked up.
-mt_text_board_rules <- function() {
-  file <- "text_board_rules.csv"
-  text_board_rules(if (file.exists(file)) file else here::here(file))
-}
+# The CSS-board and text-board rules (css_board_rules.csv, text_board_rules.csv) are read when a source is looked
+# up, by edjobs css_board_rules() / text_board_rules(), which default to these files (0.179.0).
 
 # The K-12 board scrape and build settings (edjobs scrape_k12() + build_k12(), gap 3 slices 2 & 4, 2026-11-28):
 # the five board platforms in the order the Rmd bound them, each with its expected columns and the columns it keeps
@@ -263,8 +255,8 @@ set_state_config(state_config(
     scraper_registry(read_k12_registry, "District", "k12_district_registry.csv",
       # CSSBoard districts (since 2026-11-24) and TextBoard districts (2026-11-25): the page, City and rule keyed by District.
       specs = scraper_specs(ApptegyBespoke = MT_APPTEGY_MAP_SPEC,
-                            CSSBoard = css_board_spec(function() mt_css_board_rules(), "Job_Link", "City", "District"),
-                            TextBoard = text_board_spec(function() mt_text_board_rules(), "Job_Link", "City", "District"),
+                            CSSBoard = css_board_spec(css_board_rules, "Job_Link", "City", "District"),
+                            TextBoard = text_board_spec(text_board_rules, "Job_Link", "City", "District"),
                             defaults = MT_SCRAPER_SPECS),
       # Every other K-12 "<Name>Heuristic" platform is fetch_<lowercase name>_postings(Job_Link).
       fallback = function(platform, row) {
