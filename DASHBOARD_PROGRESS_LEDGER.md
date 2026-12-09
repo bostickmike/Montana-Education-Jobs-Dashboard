@@ -384,7 +384,7 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   Montana's private colleges were already read (Carroll, Rocky Mountain College, Providence). Montana Bible College
   (Billings, nonprofit) is not added: its page has said "no openings" in all 11 web.archive.org copies (2023-05 to
   2026-07), so no rule can be checked. Pima Medical Institute-Dillon (for-profit): 0 Dillon jobs on jobs.pmi.edu,
-  would need a new reader; recheck later. Pin 0.181.0 -> 0.182.0 (manifest: edjobs entry). Suite 3,738 passed, 0 failed.
+  would need a new reader; recheck later. Pin 0.181.0 -> 0.182.1 (manifest: edjobs entry; 0.182.1 blanks a Pell share over 1, none in MT). Suite 3,738 passed, 0 failed.
 - [x] History restated under the adopted districts' registry names (2026-12-09; Mike chose A in
   `claude-notes/2026-12-09_common-code-scan/DECISION_mt-history-restate.md`). The rebuild alone renamed only the
   archives before 11-03 (counted by town), leaving Geraldine and Box Elder under their OPI-only map names
