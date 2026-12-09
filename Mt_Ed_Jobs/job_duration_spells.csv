@@ -102,12 +102,9 @@
 "Bonner School District #14",3004260,"Special Education","Special Education - General","Special Education - General","Teacher","2026-11-03","2026-11-19",3,18,"Closed / Filled",0,1,0,0,0,0
 "Boulder Elementary",3004380,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-09-22","2026-10-20",5,32,"Closed / Filled",0,0,1,0,0,0
 "Boulder Elementary",3004380,"Mathematics","Mathematics Education","Math","Teacher","2026-08-06","2026-09-08",6,37,"Closed / Filled",1,0,0,0,0,0
-"Box Elder",3004440,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-10-27",13,86,"Closed / Filled",0,0,1,0,0,0
-"Box Elder",3004440,"English","English Language Arts Education","English Language Arts Secondary","Teacher","2026-08-06","2026-10-27",13,86,"Closed / Filled",0,0,0,1,0,0
-"Box Elder",3004440,"Mathematics","Mathematics Education","Math","Teacher","2026-08-06","2026-10-27",13,86,"Closed / Filled",1,0,0,0,0,0
-"Box Elder Elem / Box Elder H S",,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-11-03","2026-12-07",6,34,"Still Active",0,0,1,0,0,0
-"Box Elder Elem / Box Elder H S",,"English","English Language Arts Education","English Language Arts Secondary","Teacher","2026-11-03","2026-11-10",2,11,"Closed / Filled",0,0,0,1,0,0
-"Box Elder Elem / Box Elder H S",,"Mathematics","Mathematics Education","Math","Teacher","2026-11-03","2026-12-07",6,34,"Still Active",1,0,0,0,0,0
+"Box Elder Public Schools",3004440,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-12-07",19,123,"Still Active",0,0,1,0,0,0
+"Box Elder Public Schools",3004440,"English","English Language Arts Education","English Language Arts Secondary","Teacher","2026-08-06","2026-11-10",15,100,"Closed / Filled",0,0,0,1,0,0
+"Box Elder Public Schools",3004440,"Mathematics","Mathematics Education","Math","Teacher","2026-08-06","2026-12-07",19,123,"Still Active",1,0,0,0,0,0
 "Bozeman Public Schools",3004560,"3RD GRADE TEACHER - remainder of the year","Elementary Education","Elementary","Teacher","2026-11-10","2026-12-07",5,27,"Still Active",0,0,1,0,0,0
 "Bozeman Public Schools",3004560,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-11","2026-10-27",12,81,"Closed / Filled",0,0,1,0,0,0
 "Bozeman Public Schools",3004560,"English","English Language Arts Education","English Language Arts Secondary","Teacher","2026-09-22","2026-10-27",6,39,"Closed / Filled",0,0,0,1,0,0
@@ -277,8 +274,8 @@
 "Gardiner Public Schools",3011820,"Intervention Teacher","English Language Arts Education","English Language Arts Secondary","Teacher","2026-09-01","2026-11-19",12,81,"Closed / Filled",0,0,0,1,0,0
 "Gardiner Public Schools",3011820,"JH/HS Family & Consumer Science Teacher","Family and Consumer Science","CTE - Business & Family Sciences","Teacher","2026-09-01","2026-12-07",15,97,"Still Active",1,0,0,0,0,0
 "Gardiner Public Schools",3011820,"K-8 Elementary Teacher","Elementary Education","Elementary","Teacher","2026-09-01","2026-11-19",12,81,"Closed / Filled",0,0,1,0,0,0
-"Geraldine K-12",,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-09-08",6,37,"Closed / Filled",0,0,1,0,0,0
-"Geraldine K-12",,"Physical Ed","Physical Education","Physical Education","Teacher","2026-08-06","2026-12-07",19,123,"Still Active",0,0,0,0,0,0
+"Geraldine Public Schools",3012210,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-09-08",6,37,"Closed / Filled",0,0,1,0,0,0
+"Geraldine Public Schools",3012210,"Physical Ed","Physical Education","Physical Education","Teacher","2026-08-06","2026-12-07",19,123,"Still Active",0,0,0,0,0,0
 "Geyser Public Schools",3012300,"English","English Language Arts Education","English Language Arts Secondary","Teacher","2026-08-06","2026-10-27",13,86,"Closed / Filled",0,0,0,1,0,0
 "Geyser Public Schools",3012300,"Industrial Arts/Agriculture Teacher","Technical Education","CTE - Trades, Ag & Technical","Teacher","2026-09-01","2026-12-07",15,97,"Still Active",0,0,0,0,0,0
 "Geyser Public Schools",3012300,"Physical Ed","Physical Education","Physical Education","Teacher","2026-08-06","2026-10-13",11,72,"Closed / Filled",0,0,0,0,0,0
@@ -332,7 +329,7 @@
 "Harlem Public Schools",3013395,"Industrial Arts Teacher","Technical Education","CTE - Trades, Ag & Technical","Teacher","2026-11-17","2026-12-07",4,20,"Still Active",0,0,0,0,0,0
 "Harlem Public Schools",3013395,"Mathematics","Mathematics Education","Math","Teacher","2026-09-01","2026-11-10",11,74,"Closed / Filled",1,0,0,0,0,0
 "Harlem Public Schools",3013395,"Title I Teacher","English Language Arts Education","English Language Arts Secondary","Teacher","2026-10-27","2026-12-07",7,41,"Still Active",0,0,0,1,0,0
-"Harlowton K-12",,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-10-13",11,72,"Closed / Filled",0,0,1,0,0,0
+"Harlowton Public Schools",3013470,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-10-13",11,72,"Closed / Filled",0,0,1,0,0,0
 "Harrison K-12 Schools",,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-08-18",3,16,"Closed / Filled",0,0,1,0,0,0
 "Harrison K-12 Schools",,"Science (Broadfield)","Science Education","Science","Teacher","2026-08-06","2026-12-07",18,123,"Still Active",1,0,0,0,0,0
 "Havre Public Schools",3013560,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-11","2026-10-27",12,81,"Closed / Filled",0,0,1,0,0,0
@@ -492,7 +489,7 @@
 "McLeod Elem",,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-10-20",12,79,"Closed / Filled",0,0,1,0,0,0
 "Medicine Lake K-12 Schools",,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-10-20",12,79,"Closed / Filled",0,0,1,0,0,0
 "Melstone Public Schools",3018240,"English","English Language Arts Education","English Language Arts Secondary","Teacher","2026-08-06","2026-09-01",5,29,"Closed / Filled",0,0,0,1,0,0
-"Melville Elem",,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-10-20",12,79,"Closed / Filled",0,0,1,0,0,0
+"Melville School",3018290,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-08-06","2026-10-20",12,79,"Closed / Filled",0,0,1,0,0,0
 "Miami Elementary School District #31",3021150,"Elementary Curriculum","Elementary Education","Elementary","Teacher","2026-11-03","2026-11-19",3,18,"Closed / Filled",0,0,1,0,0,0
 "Miles City Unified School District 1",3018410,"Business Teacher","Business and Economics","CTE - Business & Family Sciences","Teacher","2026-08-25","2026-10-06",7,46,"Closed / Filled",1,0,0,0,0,0
 "Miles City Unified School District 1",3018410,"CTE – Agricultural Education","Agriculture Education","CTE - Trades, Ag & Technical","Teacher","2026-08-06","2026-08-18",3,16,"Closed / Filled",0,0,0,0,0,0

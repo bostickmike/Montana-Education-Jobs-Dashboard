@@ -227,6 +227,27 @@ test_that("an archive written with OPI_Counted is taken as written", {
   expect_equal(r$Is_OPI, c(TRUE, FALSE))
 })
 
+test_that("an archived OPI-only map entity counts under the registry district that has since adopted it", {
+  # The committed 2026-12-07 week counted Geraldine and Box Elder as OPI-only districts (adopted 2026-12-08); the
+  # committed crosswalk (refreshed 2026-11-26) doesn't tie them to the registry yet, so the registry's NCES ids do.
+  xw <- read.csv(here::here("Mt_Ed_Jobs", "mt_district_crosswalk.csv"), stringsAsFactors = FALSE,
+                 colClasses = c(LEAID = "character"))
+  reg <- edjobs::read_k12_registry(here::here("k12_district_registry.csv"))
+  path <- here::here("Archivek12_Data", "combined_2026-12-07.csv")
+  raw <- read.csv(path, stringsAsFactors = FALSE)
+  expect_true(all(c("Geraldine K-12", "Box Elder Elem / Box Elder H S") %in% raw$District))
+  w <- read_counted_archive_week(path, xw, reg)
+  expect_false(any(c("Geraldine K-12", "Box Elder Elem / Box Elder H S") %in% w$District))
+  expect_true(all(c("Geraldine Public Schools", "Box Elder Public Schools") %in% w$District))
+  # Only the names change: the archived counting decisions stand.
+  expect_equal(nrow(w), nrow(read_counted_archive_week(path, xw, reg[!reg$District %in%
+    c("Geraldine Public Schools", "Box Elder Public Schools"), ])))
+  # A map entity no registry row covers, and a board posting, keep their names.
+  expect_equal(adopted_opi_entity_district(c("Absarokee Elem / Absarokee H S", "Geraldine K-12", "Geraldine K-12"),
+                                           c(TRUE, FALSE, TRUE), xw, reg),
+               c("Absarokee Elem / Absarokee H S", "Geraldine K-12", "Geraldine Public Schools"))
+})
+
 test_that("every DLI school system is read, so districts we don't scrape get teacher pay", {
   dli <- parse_dli_all_systems(readLines(test_path("fixtures", "dli_northeast_page2.txt")) |> paste(collapse = "\n"))
   expect_equal(dli$Teacher_Avg_Salary[dli$DLI_Name == "Frontier Elementary"], 51400)

@@ -356,27 +356,6 @@
 "Boulder Elementary","2026-11-19",2,0
 "Boulder Elementary","2026-11-23",2,0
 "Boulder Elementary","2026-11-26",2,0
-"Box Elder","2026-08-06",7,7
-"Box Elder","2026-08-07",7,7
-"Box Elder","2026-08-11",7,7
-"Box Elder","2026-08-18",7,7
-"Box Elder","2026-08-25",7,7
-"Box Elder","2026-09-01",7,7
-"Box Elder","2026-09-07",7,7
-"Box Elder","2026-09-08",7,7
-"Box Elder","2026-09-15",7,7
-"Box Elder","2026-09-22",7,7
-"Box Elder","2026-09-29",7,7
-"Box Elder","2026-10-06",7,7
-"Box Elder","2026-10-13",7,7
-"Box Elder","2026-10-20",7,7
-"Box Elder","2026-10-27",7,7
-"Box Elder Elem / Box Elder H S","2026-11-03",6,6
-"Box Elder Elem / Box Elder H S","2026-11-10",6,6
-"Box Elder Elem / Box Elder H S","2026-11-17",4,4
-"Box Elder Elem / Box Elder H S","2026-11-19",4,4
-"Box Elder Elem / Box Elder H S","2026-11-23",4,4
-"Box Elder Elem / Box Elder H S","2026-11-26",4,4
 "Bozeman Public Schools","2026-08-11",8,8
 "Bozeman Public Schools","2026-08-18",7,7
 "Bozeman Public Schools","2026-08-25",8,8
@@ -1380,27 +1359,6 @@
 "Gardiner Public Schools","2026-11-19",5,4
 "Gardiner Public Schools","2026-11-23",3,2
 "Gardiner Public Schools","2026-11-26",3,2
-"Geraldine K-12","2026-08-06",25,25
-"Geraldine K-12","2026-08-07",25,25
-"Geraldine K-12","2026-08-11",26,26
-"Geraldine K-12","2026-08-18",26,26
-"Geraldine K-12","2026-08-25",26,26
-"Geraldine K-12","2026-09-01",25,25
-"Geraldine K-12","2026-09-07",21,21
-"Geraldine K-12","2026-09-08",21,21
-"Geraldine K-12","2026-09-15",1,1
-"Geraldine K-12","2026-09-22",1,1
-"Geraldine K-12","2026-09-29",1,1
-"Geraldine K-12","2026-10-06",1,1
-"Geraldine K-12","2026-10-13",1,1
-"Geraldine K-12","2026-10-20",1,1
-"Geraldine K-12","2026-10-27",1,1
-"Geraldine K-12","2026-11-03",1,1
-"Geraldine K-12","2026-11-10",1,1
-"Geraldine K-12","2026-11-17",1,1
-"Geraldine K-12","2026-11-19",1,1
-"Geraldine K-12","2026-11-23",1,1
-"Geraldine K-12","2026-11-26",1,1
 "Geyser Public Schools","2026-08-06",3,3
 "Geyser Public Schools","2026-08-07",3,3
 "Geyser Public Schools","2026-08-11",3,3
@@ -1560,19 +1518,6 @@
 "Harlem Public Schools","2026-11-19",8,2
 "Harlem Public Schools","2026-11-23",8,2
 "Harlem Public Schools","2026-11-26",8,2
-"Harlowton K-12","2026-08-06",2,2
-"Harlowton K-12","2026-08-07",2,2
-"Harlowton K-12","2026-08-11",2,2
-"Harlowton K-12","2026-08-18",2,2
-"Harlowton K-12","2026-08-25",1,1
-"Harlowton K-12","2026-09-01",1,1
-"Harlowton K-12","2026-09-07",1,1
-"Harlowton K-12","2026-09-08",1,1
-"Harlowton K-12","2026-09-15",1,1
-"Harlowton K-12","2026-09-22",1,1
-"Harlowton K-12","2026-09-29",1,1
-"Harlowton K-12","2026-10-06",1,1
-"Harlowton K-12","2026-10-13",1,1
 "Harrison K-12 Schools","2026-08-06",3,3
 "Harrison K-12 Schools","2026-08-07",3,3
 "Harrison K-12 Schools","2026-08-11",3,3
@@ -2328,20 +2273,6 @@
 "Melstone Public Schools","2026-11-19",8,3
 "Melstone Public Schools","2026-11-23",8,3
 "Melstone Public Schools","2026-11-26",8,3
-"Melville Elem","2026-08-06",1,1
-"Melville Elem","2026-08-07",1,1
-"Melville Elem","2026-08-11",1,1
-"Melville Elem","2026-08-18",1,1
-"Melville Elem","2026-08-25",1,1
-"Melville Elem","2026-09-01",1,1
-"Melville Elem","2026-09-07",1,1
-"Melville Elem","2026-09-08",1,1
-"Melville Elem","2026-09-15",1,1
-"Melville Elem","2026-09-22",1,1
-"Melville Elem","2026-09-29",1,1
-"Melville Elem","2026-10-06",1,1
-"Melville Elem","2026-10-13",1,1
-"Melville Elem","2026-10-20",1,1
 "Miami Elementary School District #31","2026-08-25",1,0
 "Miami Elementary School District #31","2026-09-01",1,0
 "Miami Elementary School District #31","2026-09-07",1,0
@@ -3863,18 +3794,67 @@
 "Wyola Elem","2026-08-06",3,3
 "Wyola Elem","2026-08-07",3,3
 "Wyola Elem","2026-08-11",3,3
+"Box Elder Public Schools","2026-08-11",7,7
+"Geraldine Public Schools","2026-08-11",26,26
+"Harlowton Public Schools","2026-08-11",2,2
+"Melville School","2026-08-11",1,1
 "Wyola Elem","2026-08-18",2,2
+"Box Elder Public Schools","2026-08-18",7,7
+"Geraldine Public Schools","2026-08-18",26,26
+"Harlowton Public Schools","2026-08-18",2,2
+"Melville School","2026-08-18",1,1
 "Wyola Elem","2026-08-25",2,2
+"Box Elder Public Schools","2026-08-25",7,7
+"Geraldine Public Schools","2026-08-25",26,26
+"Harlowton Public Schools","2026-08-25",1,1
+"Melville School","2026-08-25",1,1
 "Wyola Elem","2026-09-01",2,2
+"Box Elder Public Schools","2026-09-01",7,7
+"Geraldine Public Schools","2026-09-01",25,25
+"Harlowton Public Schools","2026-09-01",1,1
+"Melville School","2026-09-01",1,1
 "Wyola Elem","2026-09-07",2,2
+"Box Elder Public Schools","2026-09-07",7,7
+"Geraldine Public Schools","2026-09-07",21,21
+"Harlowton Public Schools","2026-09-07",1,1
+"Melville School","2026-09-07",1,1
 "Wyola Elem","2026-09-08",2,2
+"Box Elder Public Schools","2026-09-08",7,7
+"Geraldine Public Schools","2026-09-08",21,21
+"Harlowton Public Schools","2026-09-08",1,1
+"Melville School","2026-09-08",1,1
 "Wyola Elem","2026-09-15",2,2
+"Box Elder Public Schools","2026-09-15",7,7
+"Geraldine Public Schools","2026-09-15",1,1
+"Harlowton Public Schools","2026-09-15",1,1
+"Melville School","2026-09-15",1,1
 "Wyola Elem","2026-09-22",2,2
+"Box Elder Public Schools","2026-09-22",7,7
+"Geraldine Public Schools","2026-09-22",1,1
+"Harlowton Public Schools","2026-09-22",1,1
+"Melville School","2026-09-22",1,1
 "Wyola Elem","2026-09-29",2,2
+"Box Elder Public Schools","2026-09-29",7,7
+"Geraldine Public Schools","2026-09-29",1,1
+"Harlowton Public Schools","2026-09-29",1,1
+"Melville School","2026-09-29",1,1
 "Wyola Elem","2026-10-06",2,2
+"Box Elder Public Schools","2026-10-06",7,7
+"Geraldine Public Schools","2026-10-06",1,1
+"Harlowton Public Schools","2026-10-06",1,1
+"Melville School","2026-10-06",1,1
 "Wyola Elem","2026-10-13",2,2
+"Box Elder Public Schools","2026-10-13",7,7
+"Geraldine Public Schools","2026-10-13",1,1
+"Harlowton Public Schools","2026-10-13",1,1
+"Melville School","2026-10-13",1,1
 "Wyola Elem","2026-10-20",1,1
+"Box Elder Public Schools","2026-10-20",7,7
+"Geraldine Public Schools","2026-10-20",1,1
+"Melville School","2026-10-20",1,1
 "Wyola Elem","2026-10-27",1,1
+"Box Elder Public Schools","2026-10-27",7,7
+"Geraldine Public Schools","2026-10-27",1,1
 "Wyola Elem","2026-11-03",1,1
 "Wyola Elem","2026-11-10",1,1
 "Wyola Elem","2026-11-17",1,1
@@ -3882,13 +3862,33 @@
 "Wyola Elem","2026-11-23",1,1
 "Wyola Elem","2026-11-26",1,1
 "Yaak","2026-08-06",1,1
+"Box Elder Public Schools","2026-08-06",7,7
+"Geraldine Public Schools","2026-08-06",25,25
+"Harlowton Public Schools","2026-08-06",2,2
+"Melville School","2026-08-06",1,1
 "Yaak","2026-08-07",1,1
+"Box Elder Public Schools","2026-08-07",7,7
+"Geraldine Public Schools","2026-08-07",25,25
+"Harlowton Public Schools","2026-08-07",2,2
+"Melville School","2026-08-07",1,1
 "Yellowstone Academy Elem","2026-11-03",1,1
+"Box Elder Public Schools","2026-11-03",6,6
+"Geraldine Public Schools","2026-11-03",1,1
 "Yellowstone Academy Elem","2026-11-10",1,1
+"Box Elder Public Schools","2026-11-10",6,6
+"Geraldine Public Schools","2026-11-10",1,1
 "Yellowstone Academy Elem","2026-11-17",1,1
+"Box Elder Public Schools","2026-11-17",4,4
+"Geraldine Public Schools","2026-11-17",1,1
 "Yellowstone Academy Elem","2026-11-19",1,1
+"Box Elder Public Schools","2026-11-19",4,4
+"Geraldine Public Schools","2026-11-19",1,1
 "Yellowstone Academy Elem","2026-11-23",1,1
+"Box Elder Public Schools","2026-11-23",4,4
+"Geraldine Public Schools","2026-11-23",1,1
 "Yellowstone Academy Elem","2026-11-26",1,1
+"Box Elder Public Schools","2026-11-26",4,4
+"Geraldine Public Schools","2026-11-26",1,1
 "Absarokee Elem / Absarokee H S","2026-12-01",1,0
 "Alberton School District","2026-12-01",3,2
 "Amsterdam Elem","2026-12-01",1,0
@@ -3909,7 +3909,6 @@
 "Blue Creek Elem","2026-12-01",2,2
 "Bonner School District #14","2026-12-01",1,0
 "Boulder Elementary","2026-12-01",2,0
-"Box Elder Elem / Box Elder H S","2026-12-01",4,4
 "Bozeman Public Schools","2026-12-01",48,38
 "Bridger School District 2","2026-12-01",7,0
 "Broadus Public Schools","2026-12-01",5,3
@@ -3966,7 +3965,6 @@
 "Frontier Elementary School","2026-12-01",2,2
 "Gallatin Gateway School","2026-12-01",3,2
 "Gardiner Public Schools","2026-12-01",3,2
-"Geraldine K-12","2026-12-01",1,1
 "Geyser Public Schools","2026-12-01",5,5
 "Glasgow School District 1-A","2026-12-01",9,4
 "Glendive Public Schools","2026-12-01",15,9
@@ -4111,6 +4109,8 @@
 "Woodman Elementary School District #3","2026-12-01",1,0
 "Wyola Elem","2026-12-01",1,1
 "Yellowstone Academy Elem","2026-12-01",1,1
+"Box Elder Public Schools","2026-12-01",4,4
+"Geraldine Public Schools","2026-12-01",1,1
 "Absarokee Elem / Absarokee H S","2026-12-03",1,0
 "Alberton School District","2026-12-03",3,2
 "Amsterdam Elem","2026-12-03",1,0
@@ -4131,7 +4131,6 @@
 "Blue Creek Elem","2026-12-03",2,2
 "Bonner School District #14","2026-12-03",1,0
 "Boulder Elementary","2026-12-03",2,0
-"Box Elder Elem / Box Elder H S","2026-12-03",4,4
 "Bozeman Public Schools","2026-12-03",48,38
 "Bridger School District 2","2026-12-03",6,0
 "Broadus Public Schools","2026-12-03",5,3
@@ -4184,7 +4183,6 @@
 "Frontier Elementary School","2026-12-03",2,2
 "Gallatin Gateway School","2026-12-03",3,2
 "Gardiner Public Schools","2026-12-03",3,2
-"Geraldine K-12","2026-12-03",1,1
 "Geyser Public Schools","2026-12-03",5,5
 "Glasgow School District 1-A","2026-12-03",9,4
 "Glendive Public Schools","2026-12-03",15,9
@@ -4323,6 +4321,8 @@
 "Woodman Elementary School District #3","2026-12-03",1,0
 "Wyola Elem","2026-12-03",1,1
 "Yellowstone Academy Elem","2026-12-03",1,1
+"Box Elder Public Schools","2026-12-03",4,4
+"Geraldine Public Schools","2026-12-03",1,1
 "Absarokee Elem / Absarokee H S","2026-12-07",1,0
 "Alberton School District","2026-12-07",3,2
 "Amsterdam Elem","2026-12-07",1,0
@@ -4343,7 +4343,6 @@
 "Blue Creek Elem","2026-12-07",2,2
 "Bonner School District #14","2026-12-07",1,0
 "Boulder Elementary","2026-12-07",2,0
-"Box Elder Elem / Box Elder H S","2026-12-07",4,4
 "Bozeman Public Schools","2026-12-07",46,37
 "Bridger School District 2","2026-12-07",6,0
 "Broadus Public Schools","2026-12-07",5,3
@@ -4398,7 +4397,6 @@
 "Frontier Elementary School","2026-12-07",2,2
 "Gallatin Gateway School","2026-12-07",3,2
 "Gardiner Public Schools","2026-12-07",3,2
-"Geraldine K-12","2026-12-07",1,1
 "Geyser Public Schools","2026-12-07",5,5
 "Glasgow School District 1-A","2026-12-07",9,4
 "Glendive Public Schools","2026-12-07",15,9
@@ -4539,3 +4537,5 @@
 "Woodman Elementary School District #3","2026-12-07",1,0
 "Wyola Elem","2026-12-07",1,1
 "Yellowstone Academy Elem","2026-12-07",1,1
+"Box Elder Public Schools","2026-12-07",4,4
+"Geraldine Public Schools","2026-12-07",1,1
