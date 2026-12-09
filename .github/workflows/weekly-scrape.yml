@@ -15,6 +15,11 @@ on:
     # days keep both pipelines' Census ACS/SAIPE calls apart (user request,
     # 2026-08-06; days chosen 2026-11-13).
     - cron: '17 7 * * 1,4'
+    # Backups later the same Mountain day (06:17 and 12:17 MST; Mike 2026-12-09): GitHub starts scheduled runs up to
+    # ~26 h late. edjobs 0.178.0's guard skips a run that starts on a later day than its cron was due, and the
+    # same-day guard skips the backups once the day's update is on main.
+    - cron: '17 13 * * 1,4'
+    - cron: '17 19 * * 1,4'
   workflow_dispatch: {}
 
 # One weekly run at a time: on 2026-11-03 a scheduled run that GitHub started
@@ -31,7 +36,7 @@ permissions:
 
 jobs:
   weekly:
-    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.177.0
+    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.178.0
     with:
       app_dir: Mt_Ed_Jobs
       rmd: Mt_ED_Jobs.Rmd
