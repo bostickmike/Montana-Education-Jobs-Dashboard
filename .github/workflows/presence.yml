@@ -26,7 +26,7 @@ jobs:
   presence:
     permissions:
       contents: write
-    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.180.0
+    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.181.0
     with:
       platforms: AppliTrack,SchoolSpring,TedK12,TylerPortico,RedRoverK12
       setup_files: state_config.R direct_api_scrapers.R presence_feeds.R

@@ -109,49 +109,12 @@ if (file.exists(data_file("opi_only_districts.csv"))) {
 }
 relabel_employer <- function(d) ifelse(d %in% names(employer_names), unname(employer_names[d]), d)
 combineddata$District <- relabel_employer(combineddata$District)
-# Posted-pay columns are optional (absent from files written before the
-# pipeline captured pay) -- padded here rather than in validate_and_pad_schema(),
-# which would flag their absence as a schema problem on the Home tab.
-# The BLS estimate columns (Est_*) are optional the same way.
-for (col in c("Feed_District", "Also_On_Feed", "Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text",
-              "Est_Pay", "Est_Pay_Unit", "Est_Occupation", "Est_Area", "Est_Year", "Role_Hint", "Board_Unchanged_Since")) {
-  if (!col %in% names(combineddata)) combineddata[[col]] <- NA
-}
+# The Jobs tab's rows (edjobs k12_postings_table(), 0.181.0): MT keeps each posting's board and identity method, notes a
+# board posting OPI also lists, and labels an OPI posting from before this school year (is_old_opi_posting() above;
+# OPI still lists it, so it counts, but many such postings are filled and left up: claude-notes/2026-11-22_opi-spring).
 oews_year <- na.omit(combineddata$Est_Year)[1]
-combineddata <- combineddata %>%
-  validate_and_pad_schema(c("District", "title", "position", "location", "date_posted", "url", "Archive_Date",
-                            "Posting_Source", "Posting_Identity_Method", "Posting_ID"),
-                          "combinedclean.csv", on_missing = note_load_issue) %>%
-  mutate(`Posted Pay` = format_posted_pay(Pay_Min, Pay_Max, Pay_Unit),
-         `Typical pay (BLS est.)` = format_bls_estimate(Est_Pay, Est_Pay_Unit, Est_Occupation, Est_Area, !is.na(Pay_Min)),
-         # Home page job-type tables: TRUE unless edjobs classify_work_schedule() marks the posting as a substitute,
-         # extra duty, part-time, student or temporary job (the same call as the pipeline's
-         # k12_jobtype_weekly_totals.csv, so the counts agree).
-         .Not_Marked = is.na(classify_work_schedule(title, k12_position = position, role_hint = Role_Hint)),
-         # "Last seen on its board" (edjobs 0.168.0): the daily presence check's key and the run date.
-         .Link_Key = k12_link_posting_id(url), .Run_Date = Archive_Date) %>%
-  select(District, title, position, location, `Posted Pay`, `Typical pay (BLS est.)`, date_posted, url, Archive_Date,
-         Posting_Source, Posting_Identity_Method, Posting_ID, Also_On_Feed, Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit,
-         .Not_Marked, .Link_Key, .Run_Date, Board_Unchanged_Since) %>%
-  # A direct posting OPI also lists (counted once, from our scrape).
-  mutate(Posting_Source = ifelse(Also_On_Feed %in% c(TRUE, "TRUE"), paste0(Posting_Source, " \u00b7 also on OPI"), Posting_Source)) %>%
-  distinct(Posting_ID, .keep_all = TRUE) %>%
-  mutate(District = str_squish(as.character(District))) %>%
-  mutate(.old_opi = is_old_opi_posting(Posting_Source, date_posted, Archive_Date)) %>%
-  mutate(date_posted = format_posted_or_listed_date(date_posted)) %>%
-  mutate(date_posted = fill_first_seen(date_posted, District, title, url, "K-12", lookup = first_seen_table)) %>%
-  # An undated posting on a board whose postings haven't changed in 8+ weeks (edjobs 0.170.0; Mike 12-05, option B).
-  mutate(date_posted = note_board_unchanged(date_posted, Board_Unchanged_Since)) %>%
-  select(-Board_Unchanged_Since) %>%
-  # An OPI posting from before this school year (posted before July 1; flagged above, before the date is
-  # reformatted) still counts, since OPI still lists it, but many such postings are filled and left up
-  # (claude-notes/2026-11-22_opi-spring): say so after its date, so the column sorts as before.
-  mutate(date_posted = ifelse(.old_opi, paste0(date_posted, OLD_OPI_LABEL), date_posted)) %>%
-  arrange(District, title) %>%
-  mutate(url = paste0('<a href="', url, '" target="_blank">', url, '</a>')) %>%
-  rename(Title = title, Position = position, Location = location,
-         `Posted / listed` = date_posted, Link = url,
-         Source = Posting_Source, `Identity method` = Posting_Identity_Method)
+combineddata <- k12_postings_table(combineddata, first_seen_table, on_missing = note_load_issue, keep_source = TRUE,
+                                   feed_name = "OPI", old_feed = is_old_opi_posting, old_feed_label = OLD_OPI_LABEL)
 
 mapdata2_k12 <- read.csv(data_file("salarymap2.csv"), fileEncoding = "UTF-8")
 # The districts whose board blocked the latest update's request (Data_Coverage = BLOCKED_COVERAGE, set by the
@@ -247,35 +210,12 @@ combineddata <- combineddata %>%
 # Twice-weekly runs (2026-11-17): every history file the charts read is rolled up to each ISO week's last run
 # (latest_snapshot_per_week()), so a chart has one point a week and "new this week" compares with a week ago.
 # k12_district_weekly_totals, job_duration_spells, k12nowsum, k12_history and k12_teacher_current_counts: edjobs
-# k12_history_tables() (0.158.0); relabel_employer() merges the tribal schools' rows.
+# k12_history_tables() (0.158.0; k12sum, the trend lines, since 0.181.0); relabel_employer() merges the tribal schools' rows.
 list2env(k12_history_tables(app_dir = DATA_DIR, on_missing = note_load_issue, relabel = relabel_employer), environment())
 
 
 
 
-k12sum <- read.csv(data_file("allsum.csv"), fileEncoding = "UTF-8") %>%
-  validate_and_pad_schema(c("Broad_Category", "Archive_Date", "District", "sum"), "allsum.csv", on_missing = note_load_issue) %>%
-  mutate(District = relabel_employer(str_squish(as.character(District)))) %>%
-  group_by(Broad_Category, Archive_Date, District) %>%
-  summarise(sum = sum(sum), .groups = "drop") %>%
-  mutate(
-         Broad_Category = dplyr::recode(Broad_Category,
-                                        "English Language Arts Secondary" = "Engl. LA",
-                                        "Secondary Social Studies" = "Soc. St.",
-                                        "Special Education - General" = "SpEd - General",
-                                        "Special Education - Resource/Life Skills" = "SpEd - Resource/LS",
-                                        "CTE - Trades, Ag & Technical" = "CTE - Trades/Ag",
-                                        "CTE - Business & Family Sciences" = "CTE - Biz/Family")) %>%
-  filter(Broad_Category != "Other")
-
-k12sum$Archive_Date <- as.Date(k12sum$Archive_Date)
-k12sum <- latest_snapshot_per_week(k12sum)
-
-# A week with zero postings for a category is simply absent from the source
-# aggregation, not an explicit 0 -- geom_line() would silently connect
-# through the gap. tidyr::complete() fills every combination with a real 0.
-k12sum <- k12sum %>%
-  tidyr::complete(Broad_Category, Archive_Date, District, fill = list(sum = 0))
 
 
 

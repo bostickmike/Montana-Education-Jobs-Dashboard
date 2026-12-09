@@ -366,6 +366,15 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   removed (`apt-mirror-fallback` stays: the weekly run uses it). `presence.yml`, `live-check.yml`, `upkeep.yml`
   call edjobs at the pin (were v0.15.0 / v0.104.0 / v0.12.1; same files). New test: every edjobs reference in
   `.github/` is at the pin. Suite 3,708 passed, 0 failed.
+- [x] App K-12 data loading from edjobs 0.181.0 (2026-12-09; bostickmike/edjobs#187): pin 0.180.0 -> 0.181.0. app.R builds the
+  Jobs tab's K-12 rows with edjobs `k12_postings_table(keep_source = TRUE, feed_name = "OPI", old_feed =
+  is_old_opi_posting)` and takes `k12sum` from `k12_history_tables(relabel = )` (66 lines out). Checked: app.R's top
+  through the K-12 data, old and new, gives 47 identical objects on the committed data.
+  `scripts/rebuild_k12_history_from_archive.R` marks the latest run's unchanged boards as the weekly run does
+  (`add_board_unchanged_since()`): combinedclean.csv now rebuilds exactly (was 127 rows off on
+  `Board_Unchanged_Since`); the 3 files still off are the adoption renames in
+  `claude-notes/2026-12-09_common-code-scan/DECISION_mt-history-restate.md` (Mike). Manifest: edjobs entry + app.R
+  checksum. Suite 3,756 passed, 0 failed (with the app boot smoke).
 - [x] Interactive Leaflet Map Position & Keyword Search with Suggestion Chips and Multi-Basemap Controls:
   * **Interactive Keyword / Subject Search**: Added instant full-text query matching (`match_job_query`) supporting compound terms, educational abbreviations ("special ed", "sped", "math", "pe", "cte"), and multi-word token matching across both K-12 and Higher Education postings.
   * **Dynamic Employer Filtering & Marker Scaling**: Map marker locations automatically filter to only employers with active matching openings, dynamically scaling circle marker radius proportional to matching vacancy counts.
