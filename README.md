@@ -21,7 +21,7 @@ A port of the [Wyoming Education Jobs Dashboard](https://github.com/bostickmike/
 
 K-12 reads 202 district job boards directly, plus OPI's statewide feed. The registry lists 206 districts: 4 of them have no board of their own, so their postings come from OPI. Montana has about 398 legally separate districts, many of them elementary and high-school districts that share one board (see `RESEARCH_NOTES.md`). Higher ed covers 23 institutions (19 independently scraped, plus Highlands College, Helena College, University of Montana Western, and Missoula College, which ride a parent institution's shared job board and are attributed per-posting to their own real institution rather than getting their own scrape target). The job-board platforms (`k12_district_registry.csv` / `he_institution_registry.csv`) are AppliTrack, SchoolSpring, Red Rover, TedK12, Tyler Portico, Paycom, BambooHR, JazzHR, NEOGOV, PeopleAdmin, Interfolio (University of Montana's faculty jobs), ADP Workforce Now and isolved Hire. Districts and colleges with no job-board platform are read from their own websites (`misc_district_scrapers.R` / `misc_college_scrapers.R`).
 
-Many small districts run their websites on a school website system. Of the registry's 206 districts, 53 are on Apptegy (44 `Apptegy`, 7 `ApptegyPageBuilder`, 2 `ApptegyBespoke` with readers of their own), as is one college (Stone Child College); 20 are on Google Sites, 12 on CyberSchool (`CyberSchool`, `CyberSchoolText`), 12 on Finalsite, 7 on WordPress, 5 on Edlio and 5 on Joomla. Apptegy pages show no postings to a plain web request, so a headless Chrome opens them during each update. Each website family has one reader in edjobs (for example `fetch_apptegy_postings()`), and each district's list rules are in the registry's `List_Start` / `List_Stop` / `List_Skip` columns.
+Many small districts run their websites on a school website system. Of the registry's 206 districts, 53 are on Apptegy (44 `Apptegy`, 7 `ApptegyPageBuilder`, 2 `ApptegyBespoke` with readers of their own), as is one college (Stone Child College); 19 are on Google Sites, 12 on CyberSchool (`CyberSchool`, `CyberSchoolText`), 12 on Finalsite, 7 on WordPress, 5 on Edlio and 5 on Joomla. Apptegy pages show no postings to a plain web request, so a headless Chrome opens them during each update. Each website family has one reader in edjobs (for example `fetch_apptegy_postings()`), and each district's list rules are in the registry's `List_Start` / `List_Stop` / `List_Skip` columns.
 
 | Data | Source |
 |---|---|
@@ -41,7 +41,7 @@ MT DLI publishes only the current year's Teacher Compensation Report with no pub
 
 ### K-12 coverage and scope
 
-The K-12 Jobs Table combines 196 district job boards read directly with OPI's statewide Jobs for Teachers feed. Its `Source` column/export explicitly labels OPI rows. OPI is a valuable statewide source, but this project has not independently established its publication rules or coverage as a complete census of Montana vacancies. An absent posting therefore does not establish that no vacancy exists.
+The K-12 Jobs Table combines 202 district job boards read directly with OPI's statewide Jobs for Teachers feed. Its `Source` column/export explicitly labels OPI rows. OPI is a valuable statewide source, but this project has not independently established its publication rules or coverage as a complete census of Montana vacancies. An absent posting therefore does not establish that no vacancy exists.
 
 Each OPI posting's own page names its district, so OPI postings at districts this dashboard doesn't scrape directly also appear on the Map and in the Districts directory, badged "Postings via OPI's statewide board", with the same CCD, salary, finance and Census context where those sources cover them. Private and tribal schools, co-ops and other employers outside the public district list appear in the Jobs table only.
 
@@ -49,7 +49,7 @@ K-12 current counts, vacancy numerators, longitudinal totals, and New This Week 
 
 ## Automation
 
-A GitHub Actions workflow runs twice a week (Mondays and Thursdays since 2026-11-17; never on Wyoming's Tuesdays and Fridays, since the two projects share one `CENSUS_API_KEY`), re-scrapes every source, regenerates every derived dataset, and commits and pushes if anything changed, which also redeploys the dashboard on Posit Connect Cloud. The workflow is a short caller of edjobs's reusable `weekly-run.yml`.
+A GitHub Actions workflow runs twice a week just after midnight Mountain time (Mondays and Thursdays since 2026-11-17; never on Wyoming's Tuesdays and Fridays or Utah's Wednesdays and Saturdays, since the three dashboards share one `CENSUS_API_KEY`), re-scrapes every source, regenerates every derived dataset, and commits the new files to `main`. It then publishes the app's data files to the `data` branch, which the live dashboard reads when it starts, and moves the `deploy` branch (the one Posit Connect Cloud deploys from) up to `main`, so the app redeploys once per update rather than on every push. The workflow is a short caller of edjobs's reusable `weekly-run.yml`.
 
 These steps stop the run before anything is committed:
 
@@ -65,7 +65,7 @@ These only report (in a rolling "Scraper drift check" GitHub issue), so one find
 - OPI cross-check: OPI postings the district scrapes missed, empty scrapes, and districts worth adopting.
 - A rebuild from the raw archives must reproduce the committed files; the run is checked against `run_expectations.csv`; and a meta-check reports any of these steps that crashed.
 
-Two smaller workflows: `presence.yml` records once a day which postings the platform boards and OPI's list carry (list pages only; nothing uses it yet: the plan is to date postings' endings to the day), and `upkeep.yml` keeps the schedule from being switched off by GitHub's 60-day inactivity rule and warns before a token expires.
+Two smaller workflows: `presence.yml` records once a day which postings the platform boards and OPI's list carry (list pages only): it gives the Jobs table's "Last seen on its board" and, from December 2026, dates a posting's end to the day on the boards it reads (see METHODS.md), and `upkeep.yml` keeps the schedule from being switched off by GitHub's 60-day inactivity rule and warns before a token expires.
 
 ## Repository layout
 
@@ -76,7 +76,7 @@ Two smaller workflows: `presence.yml` records once a day which postings the plat
 - `opi_finance_scraper.R` — OPI's per-district General Fund expenditure data, a Montana-only data category.
 - `salary_scrapers.R`, `ccd_lea_pairs.R`, `ipeds_unitids.R` — the salary/staffing/Census data pipeline (the CCD, IPEDS, Pell, ACS and SAIPE fetchers are in edjobs).
 - `k12_he_classification.R`, `drift_check.R`, `scrape_helpers.R`, `schema_check.R` — Montana's own parts of classification and monitoring (name corrections, posting identity, its schemas); each attaches edjobs, which holds the shared classifier and checks.
-- `EDJOBS_VERSION` — the [edjobs](https://github.com/bostickmike/edjobs) version this repo pins: the R package with the code Montana and Wyoming share (platform scrapers, classifier, posting spells, the weekly run's checks, the dashboard's tabs).
+- `EDJOBS_VERSION` — the [edjobs](https://github.com/bostickmike/edjobs) version this repo pins: the R package with the code Montana, Wyoming and Utah share (platform scrapers, classifier, posting spells, the weekly run's checks, the dashboard's tabs).
 - `history_accumulator.R` — adds each update's newly classified rows to the accumulated datasets (a same-day re-run replaces that day's rows; a column mismatch stops the run) instead of reprocessing the whole raw archive each time.
 - `k12_district_registry.csv` / `he_institution_registry.csv` — the hand-maintained list of every directly-scraped district/institution, its platform, and its real feed/job-board URL.
 - `METHODS.md` — how the numbers are made: what counts as a posting, OPI de-duplication, categories, pay, vacancy rate, listing duration, context data.
@@ -128,6 +128,17 @@ The Census county-context chunk needs a free `CENSUS_API_KEY` environment variab
 ```r
 testthat::test_dir("tests/testthat")
 ```
+
+## Other states
+
+| State | Dashboard | Repository |
+|---|---|---|
+| Montana | [live](https://bostickmike-montana-education-jobs-dashboard.share.connect.posit.cloud) | [bostickmike/Montana-Education-Jobs-Dashboard](https://github.com/bostickmike/Montana-Education-Jobs-Dashboard) |
+| Wyoming | [live](https://bostickmike-wyoming-education-jobs-dashboard.share.connect.posit.cloud) | [bostickmike/Wyoming-Education-Jobs-Dashboard](https://github.com/bostickmike/Wyoming-Education-Jobs-Dashboard) |
+| Utah | [live](https://bostickmike-utah-education-jobs-dashboard.share.connect.posit.cloud) (since 2026-12-10) | [bostickmike/Utah-Education-Jobs-Dashboard](https://github.com/bostickmike/Utah-Education-Jobs-Dashboard) |
+
+All three run on [edjobs](https://github.com/bostickmike/edjobs). The plan is to add more Mountain West states, then
+work toward national coverage.
 
 ## Licensing
 

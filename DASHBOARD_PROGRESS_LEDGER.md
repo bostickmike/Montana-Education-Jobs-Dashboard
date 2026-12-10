@@ -2598,3 +2598,4 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   type and district (a hard-to-fill signal; relistings censored, not linked); (10) board health: a board the daily
   check can't read flagged within a day.
 
+- [x] README current (2026-12-10): counts from the registry (202 boards read directly, not 196; 19 Google Sites districts, not 20); schedule and shared Census key name all three states (MT Mon/Thu, WY Tue/Fri, UT Wed/Sat), the weekly run's `data` and `deploy` branches replace "commits, which redeploys", the presence check feeds "Last seen on its board" and day-dated endings, an Other states table links MT, WY and UT (live since 2026-12-10) and the goal (more Mountain West states, then national); edjobs docs: bostickmike/edjobs#192.
