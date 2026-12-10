@@ -52,13 +52,13 @@
 "CTE - Health Sciences","2026-09-29","Total","Adjunct/Part-Time Faculty",17
 "CTE - Health Sciences","2026-09-29","Total","Instructor/Teacher/Faculty",7
 "CTE - Health Sciences","2026-10-06","Total","Adjunct/Part-Time Faculty",17
-"CTE - Health Sciences","2026-10-06","Total","Instructor/Teacher/Faculty",5
+"CTE - Health Sciences","2026-10-06","Total","Instructor/Teacher/Faculty",6
 "CTE - Health Sciences","2026-10-13","Total","Adjunct/Part-Time Faculty",17
-"CTE - Health Sciences","2026-10-13","Total","Instructor/Teacher/Faculty",7
+"CTE - Health Sciences","2026-10-13","Total","Instructor/Teacher/Faculty",8
 "CTE - Health Sciences","2026-10-20","Total","Adjunct/Part-Time Faculty",17
-"CTE - Health Sciences","2026-10-20","Total","Instructor/Teacher/Faculty",7
+"CTE - Health Sciences","2026-10-20","Total","Instructor/Teacher/Faculty",8
 "CTE - Health Sciences","2026-10-27","Total","Adjunct/Part-Time Faculty",17
-"CTE - Health Sciences","2026-10-27","Total","Instructor/Teacher/Faculty",6
+"CTE - Health Sciences","2026-10-27","Total","Instructor/Teacher/Faculty",7
 "CTE - Trades & Engineering","2026-08-06","Total","Adjunct/Part-Time Faculty",15
 "CTE - Trades & Engineering","2026-08-06","Total","Instructor/Teacher/Faculty",6
 "CTE - Trades & Engineering","2026-08-07","Total","Adjunct/Part-Time Faculty",15
@@ -152,13 +152,13 @@
 "Education","2026-09-29","Total","Adjunct/Part-Time Faculty",5
 "Education","2026-09-29","Total","Instructor/Teacher/Faculty",5
 "Education","2026-10-06","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-10-06","Total","Instructor/Teacher/Faculty",6
+"Education","2026-10-06","Total","Instructor/Teacher/Faculty",5
 "Education","2026-10-13","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-10-13","Total","Instructor/Teacher/Faculty",6
+"Education","2026-10-13","Total","Instructor/Teacher/Faculty",5
 "Education","2026-10-20","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-10-20","Total","Instructor/Teacher/Faculty",6
+"Education","2026-10-20","Total","Instructor/Teacher/Faculty",5
 "Education","2026-10-27","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-10-27","Total","Instructor/Teacher/Faculty",7
+"Education","2026-10-27","Total","Instructor/Teacher/Faculty",6
 "History","2026-08-06","Total","Adjunct/Part-Time Faculty",1
 "History","2026-08-07","Total","Adjunct/Part-Time Faculty",1
 "History","2026-08-11","Total","Adjunct/Part-Time Faculty",1
@@ -938,22 +938,18 @@
 "Education","2026-09-29","Miles Community College","Instructor/Teacher/Faculty",1
 "Education","2026-09-29","Montana State University","Adjunct/Part-Time Faculty",4
 "Education","2026-09-29","Montana State University","Instructor/Teacher/Faculty",3
-"Education","2026-10-06","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-10-06","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-10-06","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-10-06","Montana State University","Adjunct/Part-Time Faculty",4
 "Education","2026-10-06","Montana State University","Instructor/Teacher/Faculty",4
-"Education","2026-10-13","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-10-13","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-10-13","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-10-13","Montana State University","Adjunct/Part-Time Faculty",4
 "Education","2026-10-13","Montana State University","Instructor/Teacher/Faculty",4
-"Education","2026-10-20","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-10-20","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-10-20","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-10-20","Montana State University","Adjunct/Part-Time Faculty",4
 "Education","2026-10-20","Montana State University","Instructor/Teacher/Faculty",4
-"Education","2026-10-27","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-10-27","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-10-27","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-10-27","Montana State University","Adjunct/Part-Time Faculty",4
@@ -1445,35 +1441,39 @@
 "Uncategorized","2026-10-06","Montana State University Billings","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-06","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-10-06","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-10-06","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Uncategorized","2026-10-13","Great Falls College MSU","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-13","Miles Community College","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-13","Montana State University","Adjunct/Part-Time Faculty",2
 "Uncategorized","2026-10-13","Montana State University Billings","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-13","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-10-13","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-10-13","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Uncategorized","2026-10-20","Great Falls College MSU","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-20","Miles Community College","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-20","Montana State University","Adjunct/Part-Time Faculty",2
 "Uncategorized","2026-10-20","Montana State University Billings","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-20","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-10-20","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-10-20","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Uncategorized","2026-10-27","Great Falls College MSU","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-27","Miles Community College","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-27","Montana State University","Adjunct/Part-Time Faculty",2
 "Uncategorized","2026-10-27","Montana State University Billings","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-10-27","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-10-27","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-10-27","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-11-03","Total","Adjunct/Part-Time Faculty",10
 "CTE - Business & Computing","2026-11-03","Total","Instructor/Teacher/Faculty",6
 "CTE - Health Sciences","2026-11-03","Total","Adjunct/Part-Time Faculty",17
-"CTE - Health Sciences","2026-11-03","Total","Instructor/Teacher/Faculty",8
+"CTE - Health Sciences","2026-11-03","Total","Instructor/Teacher/Faculty",9
 "CTE - Trades & Engineering","2026-11-03","Total","Adjunct/Part-Time Faculty",17
 "CTE - Trades & Engineering","2026-11-03","Total","Instructor/Teacher/Faculty",9
 "Criminal Justice","2026-11-03","Total","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-11-03","Total","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-03","Total","Adjunct/Part-Time Faculty",4
 "Education","2026-11-03","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-11-03","Total","Instructor/Teacher/Faculty",9
+"Education","2026-11-03","Total","Instructor/Teacher/Faculty",8
 "History","2026-11-03","Total","Adjunct/Part-Time Faculty",2
 "History","2026-11-03","Total","Instructor/Teacher/Faculty",2
 "Human Services","2026-11-03","Total","Adjunct/Part-Time Faculty",2
@@ -1524,7 +1524,6 @@
 "Criminal Justice","2026-11-03","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-03","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-11-03","Montana State University","Adjunct/Part-Time Faculty",3
-"Education","2026-11-03","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-11-03","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-11-03","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-11-03","Montana State University","Adjunct/Part-Time Faculty",4
@@ -1570,17 +1569,18 @@
 "Uncategorized","2026-11-03","Montana State University Billings","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-11-03","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-11-03","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-11-03","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-11-10","Total","Adjunct/Part-Time Faculty",10
 "CTE - Business & Computing","2026-11-10","Total","Instructor/Teacher/Faculty",7
 "CTE - Health Sciences","2026-11-10","Total","Adjunct/Part-Time Faculty",15
-"CTE - Health Sciences","2026-11-10","Total","Instructor/Teacher/Faculty",9
+"CTE - Health Sciences","2026-11-10","Total","Instructor/Teacher/Faculty",10
 "CTE - Trades & Engineering","2026-11-10","Total","Adjunct/Part-Time Faculty",17
 "CTE - Trades & Engineering","2026-11-10","Total","Instructor/Teacher/Faculty",11
 "Criminal Justice","2026-11-10","Total","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-11-10","Total","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-10","Total","Adjunct/Part-Time Faculty",4
 "Education","2026-11-10","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-11-10","Total","Instructor/Teacher/Faculty",9
+"Education","2026-11-10","Total","Instructor/Teacher/Faculty",8
 "History","2026-11-10","Total","Adjunct/Part-Time Faculty",2
 "History","2026-11-10","Total","Instructor/Teacher/Faculty",3
 "Human Services","2026-11-10","Total","Adjunct/Part-Time Faculty",2
@@ -1631,7 +1631,6 @@
 "Criminal Justice","2026-11-10","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-10","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-11-10","Montana State University","Adjunct/Part-Time Faculty",3
-"Education","2026-11-10","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-11-10","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-11-10","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-11-10","Montana State University","Adjunct/Part-Time Faculty",4
@@ -1677,17 +1676,18 @@
 "Uncategorized","2026-11-10","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-11-10","Carroll College","Instructor/Teacher/Faculty",1
 "Humanities","2026-11-10","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-11-10","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-11-17","Total","Adjunct/Part-Time Faculty",10
 "CTE - Business & Computing","2026-11-17","Total","Instructor/Teacher/Faculty",7
 "CTE - Health Sciences","2026-11-17","Total","Adjunct/Part-Time Faculty",13
-"CTE - Health Sciences","2026-11-17","Total","Instructor/Teacher/Faculty",9
+"CTE - Health Sciences","2026-11-17","Total","Instructor/Teacher/Faculty",10
 "CTE - Trades & Engineering","2026-11-17","Total","Adjunct/Part-Time Faculty",16
 "CTE - Trades & Engineering","2026-11-17","Total","Instructor/Teacher/Faculty",13
 "Criminal Justice","2026-11-17","Total","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-11-17","Total","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-17","Total","Adjunct/Part-Time Faculty",4
 "Education","2026-11-17","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-11-17","Total","Instructor/Teacher/Faculty",10
+"Education","2026-11-17","Total","Instructor/Teacher/Faculty",9
 "History","2026-11-17","Total","Adjunct/Part-Time Faculty",2
 "History","2026-11-17","Total","Instructor/Teacher/Faculty",3
 "Human Services","2026-11-17","Total","Adjunct/Part-Time Faculty",2
@@ -1739,7 +1739,6 @@
 "Criminal Justice","2026-11-17","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-17","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-11-17","Montana State University","Adjunct/Part-Time Faculty",3
-"Education","2026-11-17","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-11-17","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-11-17","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-11-17","Montana State University","Adjunct/Part-Time Faculty",4
@@ -1788,17 +1787,18 @@
 "Uncategorized","2026-11-17","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-11-17","Carroll College","Instructor/Teacher/Faculty",1
 "Humanities","2026-11-17","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-11-17","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-11-19","Total","Adjunct/Part-Time Faculty",10
 "CTE - Business & Computing","2026-11-19","Total","Instructor/Teacher/Faculty",7
 "CTE - Health Sciences","2026-11-19","Total","Adjunct/Part-Time Faculty",13
-"CTE - Health Sciences","2026-11-19","Total","Instructor/Teacher/Faculty",9
+"CTE - Health Sciences","2026-11-19","Total","Instructor/Teacher/Faculty",10
 "CTE - Trades & Engineering","2026-11-19","Total","Adjunct/Part-Time Faculty",16
 "CTE - Trades & Engineering","2026-11-19","Total","Instructor/Teacher/Faculty",13
 "Criminal Justice","2026-11-19","Total","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-11-19","Total","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-19","Total","Adjunct/Part-Time Faculty",4
 "Education","2026-11-19","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-11-19","Total","Instructor/Teacher/Faculty",10
+"Education","2026-11-19","Total","Instructor/Teacher/Faculty",9
 "History","2026-11-19","Total","Adjunct/Part-Time Faculty",2
 "History","2026-11-19","Total","Instructor/Teacher/Faculty",3
 "Human Services","2026-11-19","Total","Adjunct/Part-Time Faculty",2
@@ -1850,7 +1850,6 @@
 "Criminal Justice","2026-11-19","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-19","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-11-19","Montana State University","Adjunct/Part-Time Faculty",3
-"Education","2026-11-19","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-11-19","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-11-19","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-11-19","Montana State University","Adjunct/Part-Time Faculty",4
@@ -1900,17 +1899,18 @@
 "Uncategorized","2026-11-19","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-11-19","Carroll College","Instructor/Teacher/Faculty",1
 "Humanities","2026-11-19","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-11-19","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-11-23","Total","Adjunct/Part-Time Faculty",10
 "CTE - Business & Computing","2026-11-23","Total","Instructor/Teacher/Faculty",8
 "CTE - Health Sciences","2026-11-23","Total","Adjunct/Part-Time Faculty",13
-"CTE - Health Sciences","2026-11-23","Total","Instructor/Teacher/Faculty",12
+"CTE - Health Sciences","2026-11-23","Total","Instructor/Teacher/Faculty",13
 "CTE - Trades & Engineering","2026-11-23","Total","Adjunct/Part-Time Faculty",17
 "CTE - Trades & Engineering","2026-11-23","Total","Instructor/Teacher/Faculty",13
 "Criminal Justice","2026-11-23","Total","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-11-23","Total","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-23","Total","Adjunct/Part-Time Faculty",4
 "Education","2026-11-23","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-11-23","Total","Instructor/Teacher/Faculty",11
+"Education","2026-11-23","Total","Instructor/Teacher/Faculty",10
 "History","2026-11-23","Total","Adjunct/Part-Time Faculty",2
 "History","2026-11-23","Total","Instructor/Teacher/Faculty",3
 "Human Services","2026-11-23","Total","Adjunct/Part-Time Faculty",2
@@ -1964,7 +1964,6 @@
 "Criminal Justice","2026-11-23","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-23","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-11-23","Montana State University","Adjunct/Part-Time Faculty",3
-"Education","2026-11-23","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-11-23","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-11-23","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-11-23","Montana State University","Adjunct/Part-Time Faculty",4
@@ -2020,17 +2019,18 @@
 "Uncategorized","2026-11-23","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-11-23","Carroll College","Instructor/Teacher/Faculty",1
 "Humanities","2026-11-23","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-11-23","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-11-26","Total","Adjunct/Part-Time Faculty",10
 "CTE - Business & Computing","2026-11-26","Total","Instructor/Teacher/Faculty",8
 "CTE - Health Sciences","2026-11-26","Total","Adjunct/Part-Time Faculty",13
-"CTE - Health Sciences","2026-11-26","Total","Instructor/Teacher/Faculty",12
+"CTE - Health Sciences","2026-11-26","Total","Instructor/Teacher/Faculty",13
 "CTE - Trades & Engineering","2026-11-26","Total","Adjunct/Part-Time Faculty",17
 "CTE - Trades & Engineering","2026-11-26","Total","Instructor/Teacher/Faculty",13
 "Criminal Justice","2026-11-26","Total","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-11-26","Total","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-26","Total","Adjunct/Part-Time Faculty",4
 "Education","2026-11-26","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-11-26","Total","Instructor/Teacher/Faculty",11
+"Education","2026-11-26","Total","Instructor/Teacher/Faculty",10
 "History","2026-11-26","Total","Adjunct/Part-Time Faculty",2
 "History","2026-11-26","Total","Instructor/Teacher/Faculty",3
 "Human Services","2026-11-26","Total","Adjunct/Part-Time Faculty",2
@@ -2084,7 +2084,6 @@
 "Criminal Justice","2026-11-26","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-11-26","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-11-26","Montana State University","Adjunct/Part-Time Faculty",3
-"Education","2026-11-26","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-11-26","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-11-26","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-11-26","Montana State University","Adjunct/Part-Time Faculty",4
@@ -2140,17 +2139,18 @@
 "Uncategorized","2026-11-26","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-11-26","Carroll College","Instructor/Teacher/Faculty",1
 "Humanities","2026-11-26","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-11-26","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-12-01","Total","Adjunct/Part-Time Faculty",10
 "CTE - Business & Computing","2026-12-01","Total","Instructor/Teacher/Faculty",8
 "CTE - Health Sciences","2026-12-01","Total","Adjunct/Part-Time Faculty",13
-"CTE - Health Sciences","2026-12-01","Total","Instructor/Teacher/Faculty",11
+"CTE - Health Sciences","2026-12-01","Total","Instructor/Teacher/Faculty",12
 "CTE - Trades & Engineering","2026-12-01","Total","Adjunct/Part-Time Faculty",17
 "CTE - Trades & Engineering","2026-12-01","Total","Instructor/Teacher/Faculty",13
 "Criminal Justice","2026-12-01","Total","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-12-01","Total","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-12-01","Total","Adjunct/Part-Time Faculty",4
 "Education","2026-12-01","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-12-01","Total","Instructor/Teacher/Faculty",11
+"Education","2026-12-01","Total","Instructor/Teacher/Faculty",10
 "History","2026-12-01","Total","Adjunct/Part-Time Faculty",2
 "History","2026-12-01","Total","Instructor/Teacher/Faculty",3
 "Human Services","2026-12-01","Total","Adjunct/Part-Time Faculty",2
@@ -2204,7 +2204,6 @@
 "Criminal Justice","2026-12-01","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-12-01","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-12-01","Montana State University","Adjunct/Part-Time Faculty",3
-"Education","2026-12-01","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-12-01","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-12-01","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-12-01","Montana State University","Adjunct/Part-Time Faculty",4
@@ -2261,17 +2260,18 @@
 "Uncategorized","2026-12-01","Montana Tech","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-12-01","Carroll College","Instructor/Teacher/Faculty",1
 "Humanities","2026-12-01","Carroll College","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-12-01","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-12-03","Total","Adjunct/Part-Time Faculty",10
 "CTE - Business & Computing","2026-12-03","Total","Instructor/Teacher/Faculty",8
 "CTE - Health Sciences","2026-12-03","Total","Adjunct/Part-Time Faculty",13
-"CTE - Health Sciences","2026-12-03","Total","Instructor/Teacher/Faculty",11
+"CTE - Health Sciences","2026-12-03","Total","Instructor/Teacher/Faculty",12
 "CTE - Trades & Engineering","2026-12-03","Total","Adjunct/Part-Time Faculty",17
 "CTE - Trades & Engineering","2026-12-03","Total","Instructor/Teacher/Faculty",15
 "Criminal Justice","2026-12-03","Total","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-12-03","Total","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-12-03","Total","Adjunct/Part-Time Faculty",4
 "Education","2026-12-03","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-12-03","Total","Instructor/Teacher/Faculty",12
+"Education","2026-12-03","Total","Instructor/Teacher/Faculty",11
 "History","2026-12-03","Total","Adjunct/Part-Time Faculty",2
 "History","2026-12-03","Total","Instructor/Teacher/Faculty",3
 "Human Services","2026-12-03","Total","Adjunct/Part-Time Faculty",2
@@ -2327,7 +2327,6 @@
 "Criminal Justice","2026-12-03","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-12-03","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-12-03","Montana State University","Adjunct/Part-Time Faculty",3
-"Education","2026-12-03","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-12-03","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-12-03","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-12-03","Montana State University","Adjunct/Part-Time Faculty",4
@@ -2386,17 +2385,18 @@
 "Uncategorized","2026-12-03","Montana State University Billings","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-12-03","Montana State University Billings","Instructor/Teacher/Faculty",1
 "Uncategorized","2026-12-03","Montana Tech","Adjunct/Part-Time Faculty",1
+"CTE - Health Sciences","2026-12-03","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-12-07","Total","Adjunct/Part-Time Faculty",10
 "CTE - Business & Computing","2026-12-07","Total","Instructor/Teacher/Faculty",8
 "CTE - Health Sciences","2026-12-07","Total","Adjunct/Part-Time Faculty",13
-"CTE - Health Sciences","2026-12-07","Total","Instructor/Teacher/Faculty",11
+"CTE - Health Sciences","2026-12-07","Total","Instructor/Teacher/Faculty",12
 "CTE - Trades & Engineering","2026-12-07","Total","Adjunct/Part-Time Faculty",18
 "CTE - Trades & Engineering","2026-12-07","Total","Instructor/Teacher/Faculty",15
 "Criminal Justice","2026-12-07","Total","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-12-07","Total","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-12-07","Total","Adjunct/Part-Time Faculty",4
 "Education","2026-12-07","Total","Adjunct/Part-Time Faculty",5
-"Education","2026-12-07","Total","Instructor/Teacher/Faculty",12
+"Education","2026-12-07","Total","Instructor/Teacher/Faculty",11
 "History","2026-12-07","Total","Adjunct/Part-Time Faculty",2
 "History","2026-12-07","Total","Instructor/Teacher/Faculty",3
 "Human Services","2026-12-07","Total","Adjunct/Part-Time Faculty",2
@@ -2453,7 +2453,6 @@
 "Criminal Justice","2026-12-07","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Culinary/Hospitality","2026-12-07","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-12-07","Montana State University","Adjunct/Part-Time Faculty",3
-"Education","2026-12-07","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
 "Education","2026-12-07","Flathead Valley Community College","Adjunct/Part-Time Faculty",1
 "Education","2026-12-07","Great Falls College MSU","Instructor/Teacher/Faculty",1
 "Education","2026-12-07","Miles Community College","Instructor/Teacher/Faculty",1
@@ -2513,3 +2512,4 @@
 "Uncategorized","2026-12-07","Montana State University Billings","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-12-07","Montana State University Billings","Instructor/Teacher/Faculty",2
 "Uncategorized","2026-12-07","Montana Tech","Adjunct/Part-Time Faculty",1
+"CTE - Health Sciences","2026-12-07","Aaniiih Nakoda College","Instructor/Teacher/Faculty",1
