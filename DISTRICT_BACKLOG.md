@@ -255,7 +255,8 @@ Consistent with `RESEARCH_NOTES.md`'s original K-12 scoping decision.
 
 | Entity | Why |
 |---|---|
-| Busby (Northern Cheyenne Tribal School) | BIE-funded tribal school |
+| ~~Busby (Northern Cheyenne Tribal School)~~ | BIE-funded tribal school. **In since 11-09:** its OPI postings ("Northern Cheyenne Trib HS", "North Cheyenne Trib Elem") are placed at Busby through `other_employers.csv` (rechecked 2026-12-10, `claude-notes/2026-12-10_tribal-bie-schools/`) |
+| Two Eagle River School (Pablo) | BIE-funded, run by the Confederated Salish and Kootenai Tribes. Not on OPI; its jobs are PDFs on cskt.org, which answered Cloudflare's "you have been blocked" on 2026-12-10 (bot protection, no workaround). Recheck if it starts posting on OPI |
 | Billings Christian School, other private schools | private |
 | Bear Paw, Yellowstone Academy (YWCCSSC) | special-education cooperatives, not independent LEAs |
 | OPI codes ≥ 4000 in the district dropdown | Head Start, co-ops, colleges, associations — never a real K-12 LEA |

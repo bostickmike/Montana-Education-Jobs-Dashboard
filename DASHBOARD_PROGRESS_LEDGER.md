@@ -399,6 +399,12 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   3,164 -> 3,161 (the split Geraldine/Box Elder spells rejoin; elsewhere only `Last_Seen_Day`, 634 rows, from the
   daily presence data since the last build). New test in `test-opi-reconcile.R` on the committed 12-07 archive.
   Rebuild parity: all 11 files. Suite 3,711 passed, 0 failed.
+- [x] Bureau of Indian Education schools (2026-12-10; Mike chose A in
+  `claude-notes/2026-12-10_tribal-bie-schools/DECISION_tribal-bie-schools.md`, built for WY and UT with edjobs
+  0.183.0-0.184.0). Montana's two (NCES CCD): Northern Cheyenne Tribal School (Busby) is already counted through OPI
+  (`other_employers.csv`, since 11-09); Two Eagle River School (Pablo) isn't on OPI, and its tribes' site (cskt.org)
+  answers Cloudflare's block page, so it stays unread. METHODS (item 6) and DISTRICT_BACKLOG Group 9 say so; no code
+  change in this repo.
 - [x] Interactive Leaflet Map Position & Keyword Search with Suggestion Chips and Multi-Basemap Controls:
   * **Interactive Keyword / Subject Search**: Added instant full-text query matching (`match_job_query`) supporting compound terms, educational abbreviations ("special ed", "sped", "math", "pe", "cte"), and multi-word token matching across both K-12 and Higher Education postings.
   * **Dynamic Employer Filtering & Marker Scaling**: Map marker locations automatically filter to only employers with active matching openings, dynamically scaling circle marker radius proportional to matching vacancy counts.
