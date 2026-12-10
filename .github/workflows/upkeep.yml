@@ -21,7 +21,7 @@ jobs:
       actions: write
       issues: write
       contents: read
-    uses: bostickmike/edjobs/.github/workflows/upkeep.yml@v0.182.1
+    uses: bostickmike/edjobs/.github/workflows/upkeep.yml@v0.184.2
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     secrets:
