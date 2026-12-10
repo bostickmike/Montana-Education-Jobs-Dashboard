@@ -64,7 +64,10 @@ Many districts list the same teaching job on their own board and on OPI's. The d
    "Postings via OPI's statewide board". Co-ops, private and tribal schools and other employers outside the public
    district list appear in the Jobs table only. St. Labre's three Catholic schools (St. Labre in Ashland, St. Charles
    Mission in Pryor, Pretty Eagle Catholic Academy in Saint Xavier) are read from their own shared board, and St.
-   Labre's OPI postings are compared with it as in 1.
+   Labre's OPI postings are compared with it as in 1. Of Montana's two Bureau of Indian Education schools (checked
+   2026-12-10), Northern Cheyenne Tribal School (Busby) posts on OPI and is counted that way; Two Eagle River School
+   (Pablo) is not on OPI and posts only on the Confederated Salish and Kootenai Tribes' website, which turns away
+   automated requests, so its openings are not read.
 
 From September 1, OPI postings dated before the July 1 that began the school year are marked "may be filled" in
 the Jobs table: OPI still lists them, but they are the likeliest to be filled. They still count. OPI is a statewide board, not a census of vacancies:
