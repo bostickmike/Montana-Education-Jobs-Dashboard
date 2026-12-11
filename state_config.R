@@ -44,7 +44,7 @@ MT_SCRAPER_SPECS <- scraper_specs(
 # rows come out in the same order. A new platform goes here (test-direct-board-platforms.R checks every registry
 # platform is either here or read by its own block: the ATS boards, the Apptegy batch, OPI only).
 # Platform "Paused" (2026-12-11): a board that refused our requests is not requested at all until its owner or vendor
-# says what access it allows (Mark Perkins asked 12-11 that blocked vendors not be retried). The 12 Finalsite boards
+# says what access it allows (Mike's decision 12-11: a board that refuses is not retried). The 12 Finalsite boards
 # and Whitewater answered HTTP 403 with a Cloudflare challenge from 12-03. A paused district stays a board district: its
 # OPI postings follow the empty-board rule (60 days), it keeps the "blocked" badge (k12_district_coverage_tiers()),
 # and the drift and silent-source checks skip it. Its parser and fixture tests stay; to resume, set Platform back.
