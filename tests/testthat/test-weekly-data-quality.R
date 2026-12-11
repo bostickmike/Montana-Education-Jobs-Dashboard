@@ -231,7 +231,7 @@ test_that("every this-week district total ties out to a distinct Posting_ID coun
 # ---------------------------------------------------------------------------
 test_that("Data_Coverage is one of the documented values", {
   # The OPI label only for a registry district with no board of its own (Platform "OPIOnly", 2026-11-21).
-  # A board that blocked the latest update's request: edjobs::BLOCKED_COVERAGE (edjobs 0.160.0, app.R's blocked_note).
+  # A board that refused automated requests: edjobs::BLOCKED_COVERAGE (edjobs 0.160.0, app.R's blocked_note).
   ok <- c("Full", "Partial", "Postings via OPI's statewide board", edjobs::BLOCKED_COVERAGE)
   sm <- read_mt("salarymap2.csv")
   dc <- sm$Data_Coverage
