@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   fix:
-    uses: bostickmike/edjobs/.github/workflows/claude-autofix.yml@v0.186.1
+    uses: bostickmike/edjobs/.github/workflows/claude-autofix.yml@v0.189.0
     with:
       issue_number: ${{ inputs.issue_number }}
       # Paths a CI fix may touch. Anything else (registry, Rmd, workflows, accumulated data, docs) is a human
