@@ -2,4 +2,4 @@
 # Non-blocking; adds to /tmp/drift_report.md. Known-empty sources: silent_sources_acknowledged.csv.
 # OPIOnly districts have no board of their own, so they are left out.
 source("drift_check.R")   # attaches edjobs; state_config.R
-check_silent_sources_step(skip_platforms = "OPIOnly")
+check_silent_sources_step(skip_platforms = c("OPIOnly", "Paused"))   # paused boards aren't requested

@@ -43,13 +43,19 @@ MT_SCRAPER_SPECS <- scraper_specs(
 # group per platform, in the order the per-platform blocks it replaced were combined (direct_dfs), so the combined
 # rows come out in the same order. A new platform goes here (test-direct-board-platforms.R checks every registry
 # platform is either here or read by its own block: the ATS boards, the Apptegy batch, OPI only).
+# Platform "Paused" (2026-12-11): a board that refused our requests is not requested at all until its owner or vendor
+# says what access it allows (Mark Perkins asked 12-11 that blocked vendors not be retried). The 12 Finalsite boards
+# and Whitewater answered HTTP 403 with a Cloudflare challenge from 12-03. A paused district stays a board district: its
+# OPI postings follow the empty-board rule (60 days), it keeps the "blocked" badge (k12_district_coverage_tiers()),
+# and the drift and silent-source checks skip it. Its parser and fixture tests stay; to resume, set Platform back.
+MT_PAUSED_PLATFORM <- "Paused"
 MT_DIRECT_BOARD_PLATFORMS <- list(
   broadview = "BroadviewHeuristic", smartsites = "SmartSites",
   textboard = "TextBoard", milescity = "MilesCityHeuristic", googledoc = "GoogleDoc",
   westvalley = "WestValleyHeuristic", cssboard_k12 = "CSSBoard", cyberschool = c("CyberSchool", "CyberSchoolText"), googlesites = "GoogleSites",
-  finalsite = "Finalsite", wordpress = "WordPress", edlio = "Edlio", joomla = "Joomla",
+  wordpress = "WordPress", edlio = "Edlio", joomla = "Joomla",
   smithvalley = "SmithValleyHeuristic", moore = "MooreHeuristic", boulder = "BoulderHeuristic",
-  judithgap = "JudithGapHeuristic", whitewater = "WhitewaterHeuristic",
+  judithgap = "JudithGapHeuristic",
   monforton = "MonfortonHeuristic", grassrange = "GrassRangeHeuristic", heartbutte = "HeartButteHeuristic",
   jordan = "JordanHeuristic",
   pioneer = "PioneerHeuristic", opheim = "OpheimHeuristic",
