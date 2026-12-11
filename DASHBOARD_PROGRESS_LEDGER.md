@@ -2114,6 +2114,7 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   path as a 403. Board links unchanged; Finalsite fixture tests keep each board's link and town in the test file.
   To resume one: set its Platform back. Branch `pause-blocked-boards`. Suite (edjobs 0.189.0, NOT_CRAN=true):
   3,676 passed, 0 failed, 1 skipped (the emptied Finalsite resolve test, then replaced; its file: 0 failed).
+- [x] Pin edjobs 0.191.0 (2026-12-11, merged after WY's Tue 12-15 run checks out): every request goes through `edjobs_request()`, an honest User-Agent ("Mozilla/5.0 (compatible; edjobs/<version>; +https://github.com/bostickmike/edjobs)") instead of a fixed Chrome string, counted per host and vendor (`request-log-<run id>` artifact). This repo's own 32 request sites use it too, and the 28 Chrome strings they set (`req_user_agent()`, raw `User-Agent` headers, `CDKC_UA`) are gone. Measured: the 90 MT boards on edjobs readers (Actions, 12-11) and the 13 boards on this repo's header-based readers (Mac, after the change; Whitewater paused, not requested) gave the same postings, `claude-notes/2026-12-11_ua-measure/`. Manifest edjobs entry by hand. Tests 3,679 passed, 0 failed.
 - [x] Daily presence check, phase 1: K-12 endings dated to the day (Mike chose A, 2026-12-03; branch
   `presence-phase1-spells`; edjobs 0.162.0, `bostickmike/edjobs#164`). `scripts/build_posting_spells.R` passes
   `presence = read_presence_branch(".")` (the weekly workflow fetches the `presence` branch first): on the boards the
