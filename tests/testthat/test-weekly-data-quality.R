@@ -297,7 +297,7 @@ test_that("committed HE Job_Type / Category equal the current classifier", {
   fd <- read_mt("facultydata.csv")
   expect_identical(classification_mismatches(fd$Job_Type, classify_he_job_type(fd$Title), fd$Title), "",
                    label = "facultydata.csv Job_Type")
-  expect_identical(classification_mismatches(fd$Category, classify_he_faculty_category(fd$Title), fd$Title), "",
+  expect_identical(classification_mismatches(fd$Category, classify_he_faculty_category(fd$Title, fd$Location, fd$Institution), fd$Title), "",
                    label = "facultydata.csv Category")
 })
 

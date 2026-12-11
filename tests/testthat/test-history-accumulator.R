@@ -146,7 +146,7 @@ test_that("incrementally appending the latest week reproduces a full rebuild thr
   # which the pipeline keeps out of facultydata.csv.
   this_week_facultydata <- this_week_he_cat %>%
     filter(Job_Type %in% c("Instructor/Teacher/Faculty", "Adjunct/Part-Time Faculty")) %>%
-    mutate(Category = classify_he_faculty_category(Title)) %>%
+    mutate(Category = classify_he_faculty_category(Title, Location, Institution)) %>%
     select(-any_of(c(POSTED_PAY_COLUMNS, "Close_Date", HE_PLACE_COLUMNS)))
 
   this_week_weekly_totals <- posting_run_totals(this_week_he_cat, "Institution", "Job_Type", "Title", "college")
