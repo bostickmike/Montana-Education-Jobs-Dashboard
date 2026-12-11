@@ -93,8 +93,7 @@ LODGEGRASS_TABS <- list(
 fetch_lodgegrass_postings <- function(base_url = "https://www.lgschools.org/apps/pages/index.jsp?uREC_ID=373420&type=d") {
   all_tabs <- lapply(LODGEGRASS_TABS, function(tab) {
     tab_url <- if (is.na(tab$pREC_ID)) base_url else paste0(base_url, "&termREC_ID=&pREC_ID=", tab$pREC_ID)
-    resp <- request(tab_url) %>%
-      req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+    resp <- edjobs::edjobs_request(tab_url) %>%
       perform_with_retry()
     parse_lodgegrass_postings(resp_body_string(resp), tab$location, tab_url)
   })
@@ -167,8 +166,7 @@ fetch_broadview_postings <- function() {
   all_pages <- lapply(BROADVIEW_PAGES, function(pg) {
     url <- paste0("https://www.broadviewschools.org/apps/pages/index.jsp?uREC_ID=",
                   pg$uREC_ID, "&type=d&pREC_ID=", pg$pREC_ID)
-    resp <- request(url) %>%
-      req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+    resp <- edjobs::edjobs_request(url) %>%
       perform_with_retry()
     parse_broadview_page(resp_body_string(resp), pg$location, pg$style, url)
   })
@@ -223,8 +221,7 @@ parse_broadview_page <- function(html_text, location, style, url) {
 # for vacancy submissions. Confirmed live 2026-10-21: 1 active posting
 # (Paraprofessional Position). Plain httr2 fetch, no chromote needed.
 fetch_westvalley_postings <- function(url = "https://westvalleyschool.submittable.com/submit") {
-  resp <- request(url) %>%
-    req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_westvalley_postings(resp_body_string(resp), url)
 }
@@ -266,8 +263,7 @@ parse_westvalley_postings <- function(html_text, url) {
 # Confirmed live 2026-10-21: 2 active postings (7/8 Grade Girls Basketball Coach,
 # Substitute Teacher). Plain httr2 fetch, no chromote needed.
 fetch_smithvalley_postings <- function(url = "https://www.smithvalleyschool.org/employment-opportunities") {
-  resp <- request(url) %>%
-    req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_smithvalley_postings(resp_body_string(resp), url)
 }
@@ -304,8 +300,7 @@ parse_smithvalley_postings <- function(html_text, url) {
 # with links to job announcement PDFs. Confirmed live 2026-10-21: 1 active posting
 # (Full-Time Custodial Position). Plain httr2 fetch, no chromote needed.
 fetch_moore_postings <- function(url = "https://www.mooreschoolmt.com/employment.html") {
-  resp <- request(url) %>%
-    req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_moore_postings(resp_body_string(resp), url)
 }
@@ -556,8 +551,7 @@ fetch_apptegy_k12_postings <- function(chromote_session_factory = NULL,
 # summary/footer rows, including one "For additional information..." note
 # that isn't a real title) or exactly "Filled".
 fetch_milescity_postings <- function(url = "https://docs.google.com/spreadsheets/d/1Ct4NASCs-jCEllcMREDsXNdgx8zaKYCosoyo6fHGtKY/export?format=csv&gid=0") {
-  resp <- request(url) %>%
-    req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_milescity_postings(resp_body_string(resp), url)
 }
@@ -584,8 +578,7 @@ parse_milescity_postings <- function(csv_text, url) {
 # Confirmed live 2026-10-21: 2 active postings (After School Program Teachers/Subs,
 # Girls Basketball Coach). Plain httr2 fetch, no chromote needed.
 fetch_boulder_postings <- function(url = "https://www.bgs.k12.mt.us/employment") {
-  resp <- request(url) %>%
-    req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_boulder_postings(resp_body_string(resp), url)
 }
@@ -636,8 +629,7 @@ parse_boulder_postings <- function(html_text, url) {
 # Judith Gap Schools (CyberSchool CMS AJAX Jobs Widget)
 # ---------------------------------------------------------------------------
 fetch_judithgap_postings <- function(url = "https://www.judithgap.k12.mt.us/District/Portal/Employment") {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   body <- resp_body_string(resp)
   ppid_m <- regmatches(body, regexpr("grab_jobsdata\\((\\d+)", body))
@@ -648,8 +640,7 @@ fetch_judithgap_postings <- function(url = "https://www.judithgap.k12.mt.us/Dist
     ppid,
     "&alias=District&scid=1&ad=0&gcdid=0&homepage=false&cross=false"
   )
-  ajax_resp <- request(ajax_url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  ajax_resp <- edjobs::edjobs_request(ajax_url) %>%
     perform_with_retry()
   parse_judithgap_postings(resp_body_string(ajax_resp), url = url)
 }
@@ -714,8 +705,7 @@ parse_judithgap_postings <- function(html_text, url = "https://www.judithgap.k12
 # Whitewater Public Schools (Finalsite CMS)
 # ---------------------------------------------------------------------------
 fetch_whitewater_postings <- function(url = "https://whitewater.k12.mt.us/employment") {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_whitewater_postings(resp_body_string(resp), url = url)
 }
@@ -761,8 +751,7 @@ parse_whitewater_postings <- function(html_text, url = "https://whitewater.k12.m
 # Monforton School District #27 (WordPress Page)
 # ---------------------------------------------------------------------------
 fetch_monforton_postings <- function(url = "https://monfortonschool.org/contact-us/job-openings/") {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_monforton_postings(resp_body_string(resp), url = url)
 }
@@ -797,8 +786,7 @@ parse_monforton_postings <- function(html_text, url = "https://monfortonschool.o
 # Grass Range Public Schools (Joomla CMS / Article Notice)
 # ---------------------------------------------------------------------------
 fetch_grassrange_postings <- function(url = "https://grps.k12.mt.us/staff/open-positions") {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_grassrange_postings(resp_body_string(resp), url = url)
 }
@@ -847,8 +835,7 @@ parse_grassrange_postings <- function(html_text, url = "https://grps.k12.mt.us/s
 # Heart Butte K-12 Schools (WordPress CMS)
 # ---------------------------------------------------------------------------
 fetch_heartbutte_postings <- function(url = "https://heartbutte.k12.mt.us/employment/") {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_heartbutte_postings(resp_body_string(resp), url = url)
 }
@@ -905,8 +892,7 @@ parse_heartbutte_postings <- function(html_text, url = "https://heartbutte.k12.m
 # Jordan Public Schools (SchoolInSites CMS / homepage announcements)
 # ---------------------------------------------------------------------------
 fetch_jordan_postings <- function(url = "https://www.jordanpublicschools.org") {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_jordan_postings(resp_body_string(resp), url = url)
 }
@@ -967,8 +953,7 @@ parse_jordan_postings <- function(html_text, url = "https://www.jordanpublicscho
 # Pioneer Elementary School District #41 (SchoolCMS)
 # ---------------------------------------------------------------------------
 fetch_pioneer_postings <- function(url = "http://pioneerschool.us/41034_2") {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_pioneer_postings(resp_body_string(resp), url = url)
 }
@@ -1010,8 +995,7 @@ parse_pioneer_postings <- function(html_text, url = "http://pioneerschool.us/410
 # Opheim Public Schools (Google Sites)
 # ---------------------------------------------------------------------------
 fetch_opheim_postings <- function(url = "https://sites.google.com/site/opheimschool/office") {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_opheim_postings(resp_body_string(resp), url = url)
 }
@@ -1068,8 +1052,7 @@ parse_opheim_postings <- function(html_text, url = "https://sites.google.com/sit
 # West Glacier Elementary School District #8 (Google Sites)
 # ---------------------------------------------------------------------------
 fetch_westglacier_postings <- function(url = "https://www.westglacierelementary.org/opportunities/employment") {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_westglacier_postings(resp_body_string(resp), url = url)
 }
@@ -1121,8 +1104,7 @@ parse_westglacier_postings <- function(html_text, url = "https://www.westglacier
 # Kila School District #20
 # ---------------------------------------------------------------------------
 fetch_kila_postings <- function(url) {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   html <- resp_body_string(resp)
   parse_kila_postings(html, url)
@@ -1176,8 +1158,7 @@ parse_kila_postings <- function(html, url) {
 # Pleasant Valley School District #27
 # ---------------------------------------------------------------------------
 fetch_pleasantvalley_postings <- function(url) {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   html <- resp_body_string(resp)
   parse_pleasantvalley_postings(html, url)
@@ -1226,8 +1207,7 @@ parse_pleasantvalley_postings <- function(html, url) {
 # Circle Public Schools
 # ---------------------------------------------------------------------------
 fetch_circle_postings <- function(url) {
-  resp <- request(url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   html <- resp_body_string(resp)
   parse_circle_postings(html, url)
@@ -1304,8 +1284,7 @@ fetch_cji_postings <- function(chromote_session, url = "https://www.cji.k12.mt.u
   if (is.na(pdf_url)) stop("CJI: no 'current open positions' link on the employment page")
   tmp <- tempfile(fileext = ".pdf")
   on.exit(unlink(tmp), add = TRUE)
-  resp <- request(pdf_url) %>%
-    req_headers("User-Agent" = "Mozilla/5.0") %>%
+  resp <- edjobs::edjobs_request(pdf_url) %>%
     perform_with_retry()
   writeBin(resp_body_raw(resp), tmp)
   parse_cji_postings(paste(pdftools::pdf_text(tmp), collapse = "\n"), url)
@@ -1360,8 +1339,7 @@ parse_cji_postings <- function(text, url = "https://www.cji.k12.mt.us/page/emplo
 # Confirmed live 2026-10-28: 3 real active postings.
 fetch_lima_postings <- function(url = "https://thrillshare-cmsv2.services.thrillshare.com/api/v2/s/107780/live_feeds") {
   json_str <- tryCatch({
-    resp <- request(url) %>%
-      req_headers("User-Agent" = "Mozilla/5.0") %>%
+    resp <- edjobs::edjobs_request(url) %>%
       perform_with_retry()
     resp_body_string(resp)
   }, error = function(e) "")

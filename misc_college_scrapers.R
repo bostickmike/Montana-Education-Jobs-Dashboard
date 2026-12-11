@@ -41,8 +41,7 @@ MILES_CC_NON_TITLE_LABELS <- c(
 )
 
 fetch_miles_cc_postings <- function(url = "https://www.milescc.edu/employment/") {
-  resp <- request(url) %>%
-    req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_miles_cc_postings(resp_body_string(resp), url)
 }
@@ -94,8 +93,7 @@ parse_miles_cc_postings <- function(html_text, url) {
 DAWSON_CC_OPENINGS_HEADING_PATTERN <- "Openings"
 
 fetch_dawson_cc_postings <- function(url = "https://www.dawson.edu/employment-opportunities.html") {
-  resp <- request(url) %>%
-    req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_dawson_cc_postings(resp_body_string(resp), url)
 }
@@ -193,8 +191,7 @@ parse_stonechild_postings <- function(rendered_text, url) {
 # No Posted_Date (free-text prose, no consistent date field), single real
 # campus (Harlem/Fort Belknap Agency).
 fetch_ancollege_postings <- function(url = "https://www.ancollege.edu/careers") {
-  resp <- request(url) %>%
-    req_user_agent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36") %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   parse_ancollege_postings(resp_body_string(resp))
 }
@@ -260,11 +257,9 @@ CDKC_NON_JOB_TITLE_PATTERN <- "trustee"
 # better title doesn't split the posting's spell. A document that can't be read
 # keeps the file-name title.
 CDKC_TRUSTEE_TEXT_PATTERN <- "(?i)board of trustee"
-CDKC_UA <- "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
 fetch_cdkc_postings <- function(url = "https://www.cdkc.edu/faculty-staff/employment/") {
-  resp <- request(url) %>%
-    req_user_agent(CDKC_UA) %>%
+  resp <- edjobs::edjobs_request(url) %>%
     perform_with_retry()
   rows <- parse_cdkc_postings(resp_body_string(resp))
   texts <- vapply(rows$Link, cdkc_document_text, character(1), USE.NAMES = FALSE)
@@ -275,7 +270,7 @@ fetch_cdkc_postings <- function(url = "https://www.cdkc.edu/faculty-staff/employ
 cdkc_document_text <- function(link) {
   if (is.na(link) || !grepl("\\.(docx|pdf)$", link, ignore.case = TRUE)) return(NA_character_)
   tryCatch({
-    resp <- request(link) %>% req_user_agent(CDKC_UA) %>% perform_with_retry()
+    resp <- edjobs::edjobs_request(link) %>% perform_with_retry()
     tmp <- tempfile(fileext = if (grepl("\\.pdf$", link, ignore.case = TRUE)) ".pdf" else ".docx")
     on.exit(unlink(tmp), add = TRUE)
     writeBin(resp_body_raw(resp), tmp)
