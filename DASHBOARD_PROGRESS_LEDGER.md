@@ -2104,8 +2104,8 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   rows change tier (Partial -> blocked), every other column identical; the app copy shows the note
   (`home_coverage_card.png`). Suite with v0.160.0 and `NOT_CRAN=true` (app boot smoke included): 3,677 passed, 0
   failed.
-- [x] Blocked boards no longer requested (Mike 2026-12-11, after Mark Perkins asked that vendors which blocked the
-  scraper not be retried; supersedes "tried every update" above). The 13 rows (12 Finalsite + Whitewater; 403 on
+- [x] Blocked boards no longer requested (Mike's decision 2026-12-11: a board that refuses our requests is not
+  retried; supersedes "tried every update" above). The 13 rows (12 Finalsite + Whitewater; 403 on
   every run 12-03, 12-07, 12-10) get registry Platform `Paused` (`MT_PAUSED_PLATFORM`, `state_config.R`): not in
   `MT_DIRECT_BOARD_PLATFORMS`, so nothing requests them; the drift and silent-source checks skip `Paused` (a drift
   flag would re-render the page); `k12_district_coverage_tiers()` keeps their `BLOCKED_COVERAGE` badge. Not
