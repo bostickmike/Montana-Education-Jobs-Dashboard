@@ -2104,6 +2104,16 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   rows change tier (Partial -> blocked), every other column identical; the app copy shows the note
   (`home_coverage_card.png`). Suite with v0.160.0 and `NOT_CRAN=true` (app boot smoke included): 3,677 passed, 0
   failed.
+- [x] Blocked boards no longer requested (Mike 2026-12-11, after Mark Perkins asked that vendors which blocked the
+  scraper not be retried; supersedes "tried every update" above). The 13 rows (12 Finalsite + Whitewater; 403 on
+  every run 12-03, 12-07, 12-10) get registry Platform `Paused` (`MT_PAUSED_PLATFORM`, `state_config.R`): not in
+  `MT_DIRECT_BOARD_PLATFORMS`, so nothing requests them; the drift and silent-source checks skip `Paused` (a drift
+  flag would re-render the page); `k12_district_coverage_tiers()` keeps their `BLOCKED_COVERAGE` badge. Not
+  `OPIOnly`: on the 12-10 archive that would count 7 stale OPI ads (Custer 4 and Hellgate 2 from June, Manhattan 1
+  from September) that the empty-board 60-day rule drops; as `Paused` they stay board districts with no rows, the same
+  path as a 403. Board links unchanged; Finalsite fixture tests keep each board's link and town in the test file.
+  To resume one: set its Platform back. Branch `pause-blocked-boards`. Suite (edjobs 0.189.0, NOT_CRAN=true):
+  3,676 passed, 0 failed, 1 skipped (the emptied Finalsite resolve test, then replaced; its file: 0 failed).
 - [x] Daily presence check, phase 1: K-12 endings dated to the day (Mike chose A, 2026-12-03; branch
   `presence-phase1-spells`; edjobs 0.162.0, `bostickmike/edjobs#164`). `scripts/build_posting_spells.R` passes
   `presence = read_presence_branch(".")` (the weekly workflow fetches the `presence` branch first): on the boards the

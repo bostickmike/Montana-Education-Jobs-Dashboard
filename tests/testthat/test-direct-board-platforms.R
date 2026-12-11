@@ -6,7 +6,8 @@ test_that("every registry platform is read once: by scrape_registry_platforms() 
   registry <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
   own_block <- c("AppliTrack", "SchoolSpring", "TylerPortico", "TedK12", "RedRoverK12",   # their own blocks
                  "Apptegy", "ApptegyPageBuilder", "ApptegyBespoke",                      # the Apptegy batch
-                 "OPIOnly")                                                              # OPI's feed only
+                 "OPIOnly",                                                              # OPI's feed only
+                 MT_PAUSED_PLATFORM)                                                     # not requested (state_config.R)
   listed <- unlist(MT_DIRECT_BOARD_PLATFORMS, use.names = FALSE)
   expect_false(anyDuplicated(listed) > 0)
   expect_length(intersect(listed, own_block), 0)
