@@ -142,7 +142,7 @@ opi_ca_bundle <- function() {
   NULL
 }
 opi_request <- function(url) {
-  req <- request(url)
+  req <- edjobs::edjobs_request(url)
   ca <- opi_ca_bundle()
   if (!is.null(ca)) req <- req_options(req, cainfo = ca)
   req
@@ -326,7 +326,7 @@ opi_close_date <- function(x) {
 fetch_isolvedhire_postings <- function(subdomain, domain_id, institution_name) {
   api_url <- paste0("https://", subdomain, ".isolvedhire.com/core/jobs/", domain_id,
                      "?getParams=%7B%7D")
-  resp <- request(api_url) %>% perform_with_retry()
+  resp <- edjobs::edjobs_request(api_url) %>% perform_with_retry()
   parse_isolvedhire_postings(resp_body_string(resp), institution_name)
 }
 
@@ -396,7 +396,7 @@ fetch_interfolio_postings <- function(tenant, max_pages = 20) {
   pages <- list()
   total <- NA_integer_
   for (page in seq_len(max_pages)) {
-    resp <- request(paste0(INTERFOLIO_SEARCH_API, "/", tenant, "/public_job_boards")) %>%
+    resp <- edjobs::edjobs_request(paste0(INTERFOLIO_SEARCH_API, "/", tenant, "/public_job_boards")) %>%
       req_url_query(page = page) %>%
       perform_with_retry()
     txt <- resp_body_string(resp)
