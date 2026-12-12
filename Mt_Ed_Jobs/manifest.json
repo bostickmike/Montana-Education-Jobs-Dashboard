@@ -1007,7 +1007,7 @@
       "description": {
         "Package": "edjobs",
         "Title": "Shared Code for State Education Jobs Dashboards",
-        "Version": "0.192.0",
+        "Version": "0.193.0",
         "Authors@R": "c(\n    person(\"Mike\", \"Bostick\", email = \"bostickmike@gmail.com\", role = c(\"aut\", \"cre\")),\n    person(\"Mark\", \"Perkins\", role = c(\"ctb\", \"cph\"),\n           comment = \"original Wyoming Education Jobs Dashboard, which this package grew out of\"))",
         "Description": "Code shared by state education jobs dashboards (today Montana,\n    Wyoming and Utah; more Mountain West states next, then national\n    coverage): platform and site-family scrapers, posting classification and\n    posted pay, posting spells and listing durations, federal context sources,\n    the daily presence check, the checks each weekly run makes on its own output,\n    and shared app helpers. What differs by state comes in as data through\n    state_config(). Each state repository pins a tagged version.",
         "License": "MIT + file LICENSE",
@@ -1026,18 +1026,18 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "edjobs",
         "RemoteUsername": "bostickmike",
-        "RemotePkgRef": "bostickmike/edjobs@v0.192.0",
-        "RemoteRef": "v0.192.0",
-        "RemoteSha": "c1d2145d31111249b979aec45105cbf5580cc054",
+        "RemotePkgRef": "bostickmike/edjobs@v0.193.0",
+        "RemoteRef": "v0.193.0",
+        "RemoteSha": "c819b9aaa55012a4d5970d22515d4365b13b7965",
         "GithubRepo": "edjobs",
         "GithubUsername": "bostickmike",
-        "GithubRef": "v0.192.0",
-        "GithubSHA1": "c1d2145d31111249b979aec45105cbf5580cc054",
+        "GithubRef": "v0.193.0",
+        "GithubSHA1": "c819b9aaa55012a4d5970d22515d4365b13b7965",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-11 22:07:21 UTC; mikebostick",
+        "Packaged": "2026-12-12 02:55:24 UTC; mikebostick",
         "Author": "Mike Bostick [aut, cre],\n  Mark Perkins [ctb, cph] (original Wyoming Education Jobs Dashboard,\n    which this package grew out of)",
         "Maintainer": "Mike Bostick <bostickmike@gmail.com>",
-        "Built": "R 4.6.2; ; 2026-12-11 22:07:22 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-12 02:55:26 UTC; unix"
       }
     },
     "evaluate": {
