@@ -2136,6 +2136,8 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   test steps now run behind the same closed proxy, so a test that would reach a site fails CI. Measured with every
   suite behind it: MT and UT made no request; WY's HE dry-run test requested WyoTech's Paylocity board (fixed in WY
   #198). Manifest edjobs entry by hand. Suite (NOT_CRAN=true): 3,679 passed, 0 failed.
+- [x] Pin edjobs 0.196.3 instead (2026-12-13; `bostickmike/edjobs#213`): 0.196.0-0.196.2 set `http_proxy` and `HTTP_PROXY` in one
+  workflow `env` block, which Actions rejects (keys are case-insensitive), so this PR's checks failed in 0 s. Lowercase only now.
 - [x] Daily presence check, phase 1: K-12 endings dated to the day (Mike chose A, 2026-12-03; branch
   `presence-phase1-spells`; edjobs 0.162.0, `bostickmike/edjobs#164`). `scripts/build_posting_spells.R` passes
   `presence = read_presence_branch(".")` (the weekly workflow fetches the `presence` branch first): on the boards the
