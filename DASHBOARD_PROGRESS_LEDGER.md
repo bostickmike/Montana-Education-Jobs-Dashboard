@@ -2129,6 +2129,13 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   `full_scrape` checkbox on manual runs to request everything. Utah's 12-12 re-run had sent 2,045 requests to 64 hosts
   a second time. Not yet measured on a real re-run: the first one's request log shows what is still requested.
   Manifest edjobs entry by hand. Merged on the suite and CI without a rehearsal. Suite (NOT_CRAN=true): 3,679 passed, 0 failed.
+- [x] Pin edjobs 0.196.2 (2026-12-12): edjobs 0.196.0 (`bostickmike/edjobs#210`), 0.196.1 (`bostickmike/edjobs#211`, the suites in an offline rehearsal get the closed proxy but not `EDJOBS_OFFLINE`) and 0.196.2 (`bostickmike/edjobs#212`, offline variables exported on their own lines): rehearsals make no requests (Mike
+  2026-12-12). `edjobs::rehearse()` replays the newest saved results of this repo's weekly runs (`scrape-cache-*`,
+  from 0.195.0) instead of scraping, and runs every step offline (`EDJOBS_OFFLINE`, Chrome and curl on a closed local
+  proxy); `replay = "none"` is an offline smoke test, `live = TRUE` a real scrape. The PR-check and weekly pre-run
+  test steps now run behind the same closed proxy, so a test that would reach a site fails CI. Measured with every
+  suite behind it: MT and UT made no request; WY's HE dry-run test requested WyoTech's Paylocity board (fixed in WY
+  #198). Manifest edjobs entry by hand. Suite (NOT_CRAN=true): 3,679 passed, 0 failed.
 - [x] Daily presence check, phase 1: K-12 endings dated to the day (Mike chose A, 2026-12-03; branch
   `presence-phase1-spells`; edjobs 0.162.0, `bostickmike/edjobs#164`). `scripts/build_posting_spells.R` passes
   `presence = read_presence_branch(".")` (the weekly workflow fetches the `presence` branch first): on the boards the
