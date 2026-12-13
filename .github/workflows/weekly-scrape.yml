@@ -20,7 +20,12 @@ on:
     # same-day guard skips the backups once the day's update is on main.
     - cron: '17 13 * * 1,4'
     - cron: '17 19 * * 1,4'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      full_scrape:
+        description: "Request every board even if a run earlier today saved its results (normally a re-run requests only what failed)"
+        type: boolean
+        default: false
 
 # One weekly run at a time: on 2026-11-03 a scheduled run that GitHub started
 # ~7 hours late overlapped a manual run. A second run waits for the first.
@@ -36,7 +41,7 @@ permissions:
 
 jobs:
   weekly:
-    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.194.0
+    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.195.0
     with:
       app_dir: Mt_Ed_Jobs
       rmd: Mt_ED_Jobs.Rmd
@@ -59,6 +64,7 @@ jobs:
       optional_files: |
         Mt_Ed_Jobs/llm_extract_shadow.csv
       autofix_engine: ${{ vars.AUTOFIX_ENGINE }}
+      full_scrape: ${{ inputs.full_scrape == true }}
       # Connect Cloud deploys the app from this branch, not main (Mike, 2026-12-06): pushes to main don't redeploy; the
       # run's last step moves it up to main (fast-forward), one redeploy a run. Push main to it by hand to ship sooner.
       deploy_branch: deploy
