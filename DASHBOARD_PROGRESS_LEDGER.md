@@ -2138,6 +2138,14 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   #198). Manifest edjobs entry by hand. Suite (NOT_CRAN=true): 3,679 passed, 0 failed.
 - [x] Pin edjobs 0.196.3 instead (2026-12-13; `bostickmike/edjobs#213`): 0.196.0-0.196.2 set `http_proxy` and `HTTP_PROXY` in one
   workflow `env` block, which Actions rejects (keys are case-insensitive), so this PR's checks failed in 0 s. Lowercase only now.
+- [x] Pin edjobs 0.197.0 (2026-12-13; https://github.com/bostickmike/edjobs/pull/214): Workday job records are read
+  once (Mike chose A, 2026-12-13). Utah's 12-12 run read Ensign College's 13 records twice (attempt 1 at 16:46 MT, later
+  cut off by the render cap; attempt 2, a full re-scrape, at 18:28); the second time the tenant answered HTTP 429 at
+  the 10th record, so 4 postings kept only the list's dates (posted date 9 of 13, 12 of 13 on 12-09), though all 13
+  were 12-09's postings. `fetch_workday_postings()` now carries a record read in an earlier run forward from
+  `posting_records.csv` (committed by the weekly run, `EDJOBS_POSTING_RECORDS` set in the scrape step) and requests only
+  new postings' records, 10 s apart (was 3). Trade-off: a later edit to a saved record isn't seen. No Workday board in Montana; only the shared commit list gains the file.
+  Manifest edjobs entry by hand. Tests (NOT_CRAN=true) 3679 passed, 0 failed, 0 skipped.
 - [x] Daily presence check, phase 1: K-12 endings dated to the day (Mike chose A, 2026-12-03; branch
   `presence-phase1-spells`; edjobs 0.162.0, `bostickmike/edjobs#164`). `scripts/build_posting_spells.R` passes
   `presence = read_presence_branch(".")` (the weekly workflow fetches the `presence` branch first): on the boards the
