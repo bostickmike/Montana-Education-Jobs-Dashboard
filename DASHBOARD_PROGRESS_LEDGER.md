@@ -2121,6 +2121,14 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   when Utah's 12-12 update spent 977 s on one district's two pages (1 s on 12-09) and was stopped at the 40-minute
   cap. Manifest edjobs entry by hand. Merged on the suite and CI without a rehearsal.
   Suite (NOT_CRAN=true): 3,679 passed, 0 failed.
+- [x] Pin edjobs 0.195.0 (2026-12-12): edjobs 0.195.0 (`bostickmike/edjobs#209`): a re-run requests only what failed
+  (Mike 2026-12-12: "reruns only rerun on the sites where the scrape failed"). The render saves each source's result
+  (ok or empty), each posting page's status and the SchoolSpring endings table to `/tmp/edjobs_scrape_cache`, uploaded
+  as `scrape-cache-<run id>-<attempt>` even when the run fails; a re-run, or the day's later cron after a failure,
+  restores today's newest one and requests only the sources that errored or never ran. `weekly-scrape.yml` gains a
+  `full_scrape` checkbox on manual runs to request everything. Utah's 12-12 re-run had sent 2,045 requests to 64 hosts
+  a second time. Not yet measured on a real re-run: the first one's request log shows what is still requested.
+  Manifest edjobs entry by hand. Merged on the suite and CI without a rehearsal. Suite (NOT_CRAN=true): 3,679 passed, 0 failed.
 - [x] Daily presence check, phase 1: K-12 endings dated to the day (Mike chose A, 2026-12-03; branch
   `presence-phase1-spells`; edjobs 0.162.0, `bostickmike/edjobs#164`). `scripts/build_posting_spells.R` passes
   `presence = read_presence_branch(".")` (the weekly workflow fetches the `presence` branch first): on the boards the
