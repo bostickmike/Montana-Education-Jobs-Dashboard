@@ -9,7 +9,9 @@ edlio_parse <- function(district, fixture) {
   reg <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
   row <- reg[reg$District == district, ]
   expect_equal(nrow(row), 1)
-  expect_equal(row$Platform, "Edlio")
+  # Canyon Creek and Sun River Valley are RobotsTxt since 2026-12-14 (not requested); their parser tests stay, so a board
+  # read again (Platform set back to Edlio) still parses.
+  expect_true(row$Platform %in% c("Edlio", "RobotsTxt"))
   rules <- read_k12_list_rules(here::here("k12_district_registry.csv"))
   html <- paste(readLines(fixture, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
   r <- parse_edlio_postings(html, row$Job_Link, row$City, k12_list_rule(rules, district, "List_Start"),

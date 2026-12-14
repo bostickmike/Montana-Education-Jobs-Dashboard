@@ -49,8 +49,14 @@ MT_SCRAPER_SPECS <- scraper_specs(
 # OPI postings follow the empty-board rule (60 days), it keeps the "blocked" badge (k12_district_coverage_tiers()),
 # and the drift and silent-source checks skip it. Its parser and fixture tests stay; to resume, set Platform back.
 MT_PAUSED_PLATFORM <- "Paused"
+# Platform "RobotsTxt" (edjobs ROBOTS_PLATFORM, 2026-12-14): a board whose robots.txt asks crawlers not to read it
+# (Mike 2026-12-13: obey robots.txt; measured 12-13: Broadview, Canyon Creek and Sun River Valley's Edlio sites,
+# `User-agent: *  Disallow: /`). Not requested; like a paused board its OPI postings still count (MT_ROBOTS_COVERAGE),
+# and the drift and silent-source checks skip it. Broadview's own reader (BroadviewHeuristic) stays, unused.
+MT_ROBOTS_PLATFORM <- edjobs::ROBOTS_PLATFORM
+MT_ROBOTS_COVERAGE <- "Board asks automated readers not to read it (robots.txt); OPI postings only"
 MT_DIRECT_BOARD_PLATFORMS <- list(
-  broadview = "BroadviewHeuristic", smartsites = "SmartSites",
+  smartsites = "SmartSites",
   textboard = "TextBoard", milescity = "MilesCityHeuristic", googledoc = "GoogleDoc",
   westvalley = "WestValleyHeuristic", cssboard_k12 = "CSSBoard", cyberschool = c("CyberSchool", "CyberSchoolText"), googlesites = "GoogleSites",
   wordpress = "WordPress", edlio = "Edlio", joomla = "Joomla",

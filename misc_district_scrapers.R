@@ -1438,6 +1438,8 @@ k12_district_coverage_tiers <- function(registry_csv = "k12_district_registry.cs
   data.frame(District = partial$District,
              Data_Coverage = ifelse(partial$Platform %in% "OPIOnly", "Postings via OPI's statewide board",
                                     # A paused board (state_config.R) refused our requests and is no longer asked.
-                                    ifelse(partial$Platform %in% "Paused", edjobs::BLOCKED_COVERAGE, "Partial")),
+                                    ifelse(partial$Platform %in% "Paused", edjobs::BLOCKED_COVERAGE,
+                                           # robots.txt asks crawlers not to read it (state_config.R).
+                                           ifelse(partial$Platform %in% MT_ROBOTS_PLATFORM, MT_ROBOTS_COVERAGE, "Partial"))),
              stringsAsFactors = FALSE)
 }
