@@ -2138,6 +2138,15 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   #198). Manifest edjobs entry by hand. Suite (NOT_CRAN=true): 3,679 passed, 0 failed.
 - [x] Pin edjobs 0.196.3 instead (2026-12-13; `bostickmike/edjobs#213`): 0.196.0-0.196.2 set `http_proxy` and `HTTP_PROXY` in one
   workflow `env` block, which Actions rejects (keys are case-insensitive), so this PR's checks failed in 0 s. Lowercase only now.
+- [x] Pin edjobs 0.198.0 (2026-12-13; https://github.com/bostickmike/edjobs/pull/216, with 0.197.1's
+  https://github.com/bostickmike/edjobs/pull/215): request limits step 2 (Mike chose A, 2026-12-13). PeopleAdmin and
+  NEOGOV posting pages are read once and carried forward in `posting_records.csv`, as Workday since 0.197.0; only new
+  postings' pages are requested, 2 s apart (was 0.3; a board's first read and a backlog over 300 s stay at 0.3). Here,
+  12-07 -> 12-10: 178 of 194 PeopleAdmin pages had been read the run before, NEOGOV 32 of 38 (UT 12-12 sent 802 requests to
+  utah.peopleadmin.com). Every edjobs request waits at least 0.5 s after the last one to its vendor. The scrape cache
+  keeps a failed attempt's `posting_records.csv` for the re-run. Trade-off: a later edit to a saved page isn't seen.
+  The first run on this version reads every page once. 0.197.1: the auto-fix live check reads only bare `#n` or this
+  repo's `owner/repo#n`. Manifest edjobs entry by hand. Tests (NOT_CRAN=true) 3679 passed, 0 failed, 0 skipped.
 - [x] Pin edjobs 0.197.0 (2026-12-13; https://github.com/bostickmike/edjobs/pull/214): Workday job records are read
   once (Mike chose A, 2026-12-13). Utah's 12-12 run read Ensign College's 13 records twice (attempt 1 at 16:46 MT, later
   cut off by the render cap; attempt 2, a full re-scrape, at 18:28); the second time the tenant answered HTTP 429 at
