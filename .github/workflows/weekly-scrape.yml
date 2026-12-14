@@ -6,20 +6,20 @@ name: Weekly job data refresh
 # tests/testthat/test-weekly-workflow-ref.R), and the steps install the package at EDJOBS_VERSION.
 on:
   schedule:
-    # Mondays and Thursdays 07:17 UTC: just after midnight Mountain (00:17 MST, 01:17 MDT), so a
+    # Mondays 07:17 UTC: just after midnight Mountain (00:17 MST, 01:17 MDT), so a
     # run counts for the right Mountain day however late GitHub starts it, and with the
     # 4-9.5 h delays seen so far it is usually done by mid-morning, leaving the day to fix and re-run a
     # failure (Mike, 2026-11-19; 13:00 UTC before, which started 17:00-21:30 UTC).
-    # Twice a week since 2026-11-17 (Tuesdays before). Never on Wyoming's days (Tuesdays and
-    # Fridays): the two projects share one CENSUS_API_KEY, and different
+    # Once a week since December 2026 (Mike 2026-12-13, low upkeep); Mondays and Thursdays from 2026-11-17,
+    # Tuesdays before. Never on Wyoming's day (Tuesday): the two projects share one CENSUS_API_KEY, and different
     # days keep both pipelines' Census ACS/SAIPE calls apart (user request,
     # 2026-08-06; days chosen 2026-11-13).
-    - cron: '17 7 * * 1,4'
+    - cron: '17 7 * * 1'
     # Backups later the same Mountain day (06:17 and 12:17 MST; Mike 2026-12-09): GitHub starts scheduled runs up to
     # ~26 h late. edjobs 0.178.0's guard skips a run that starts on a later day than its cron was due, and the
     # same-day guard skips the backups once the day's update is on main.
-    - cron: '17 13 * * 1,4'
-    - cron: '17 19 * * 1,4'
+    - cron: '17 13 * * 1'
+    - cron: '17 19 * * 1'
   workflow_dispatch:
     inputs:
       full_scrape:
@@ -41,8 +41,10 @@ permissions:
 
 jobs:
   weekly:
-    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.201.0
+    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.202.0
     with:
+      # presence.yml runs only by hand since December 2026: don't flag its branch as stale.
+      presence_scheduled: false
       app_dir: Mt_Ed_Jobs
       rmd: Mt_ED_Jobs.Rmd
       # One run date for every step, in the boards' own time zone (2026-11-17).

@@ -1,4 +1,4 @@
-name: Daily presence check
+name: Presence check
 
 # Reads every AppliTrack, SchoolSpring, TedK12, Tyler Portico and Red Rover
 # board once a day (list pages only), plus OPI's statewide list (presence_feeds.R),
@@ -7,14 +7,7 @@ name: Daily presence check
 # (shadow): nothing reads them yet. The logic lives in
 # edjobs (.github/workflows/presence.yml, edjobs::refresh_presence()).
 on:
-  schedule:
-    # Two triggers a day; whichever starts first in a Mountain-time day does
-    # the check, and refresh_presence() makes the other a no-op. GitHub starts
-    # scheduled runs late (up to ~22 h by 2026-12-02) and drops some under
-    # load: no run fell on Mountain day 12-01. 07:17 UTC = 00:17 MST, the
-    # hour the weekly runs use; 13:17 UTC = 06:17 MST.
-    - cron: '17 7 * * *'
-    - cron: '17 13 * * *'
+  # No schedule since December 2026 (Mike 2026-12-13, low upkeep: weekly updates only); run by hand if needed.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -26,7 +19,7 @@ jobs:
   presence:
     permissions:
       contents: write
-    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.201.0
+    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.202.0
     with:
       platforms: AppliTrack,SchoolSpring,TedK12,TylerPortico,RedRoverK12
       setup_files: state_config.R direct_api_scrapers.R presence_feeds.R

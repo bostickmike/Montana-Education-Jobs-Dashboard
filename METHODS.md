@@ -14,7 +14,7 @@ covers the choices behind them and their limits.
 - **Higher education:** the job boards of 23 colleges and universities. Four of them (Highlands College, Helena
   College, University of Montana Western, Missoula College) share a parent institution's board; their postings are
   credited to them one by one.
-- **When:** every board is read twice a week, Mondays and Thursdays (weekly before 2026-11-17). Each reading is an
+- **When:** every board is read once a week, on Mondays (twice a week, Mondays and Thursdays, from 2026-11-17 to December 2026). Each reading is an
   *update*, and every file records its date (`Archive_Date`).
 - **Since:** August 2026.
 
@@ -143,10 +143,10 @@ current faculty postings divided by the college's full-time instructional staff 
 
 ## Last seen on its board
 
-The K-12 Jobs table's "Last seen on its board" is the latest day the posting was found on its job board. A daily
-check reads every board on the hiring platforms that give each posting a lasting ID (AppliTrack, SchoolSpring, TedK12,
-Tyler Portico and Red Rover) and keeps the days it saw each posting; the date is the later of that and the last
-update. Postings on other boards, and OPI Jobs for Teachers postings, show the date of the last update (twice a week).
+The K-12 Jobs table's "Last seen on its board" is the latest day the posting was found on its job board. From
+2026-11-14 to December 2026 a daily check read every board on the hiring platforms that give each posting a lasting ID (AppliTrack, SchoolSpring, TedK12,
+Tyler Portico and Red Rover) and kept the days it saw each posting; the date is the later of that and the last
+update. Postings on other boards, and OPI Jobs for Teachers postings, show the date of the last update (weekly).
 The table still lists a posting until the next update finds it gone: an earlier date than today's, on a board checked
 daily, means the posting has since come down from that board. Measured over 6 updates from 2026-11-17, about 1% of the
 postings shown were already gone from their board by the day before the next update.
