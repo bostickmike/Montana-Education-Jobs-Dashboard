@@ -18,6 +18,10 @@ covers the choices behind them and their limits.
   *update*, and every file records its date (`Archive_Date`).
 - **Since:** August 2026.
 
+## Boards not read
+
+Since 2026-12-16 the dashboard obeys each site's robots.txt (edjobs 0.200.0). PeopleAdmin, the hiring system several colleges use, asks automated readers not to read its sites; the dashboard still reads each college's public PeopleAdmin job feed once per update (a feed is published for programs to read), but not the posting pages, so a new posting from these colleges has its title, link, posting date and department but no pay or closing date. Pay read from a posting page before then is kept. The Data tab lists every board not read, or read in part, with a link to it. Montana: Montana State University, MSU Billings, MSU-Northern and Great Falls College are read from their feeds. The school boards of Broadview, Canyon Creek and Sun River Valley ask automated readers not to read them (robots.txt), and thirteen boards that refused the dashboard's requests from 2026-12-03 are not requested; for all of these only postings on OPI's statewide board are counted.
+
 ## One posting, one ID
 
 Each posting gets a `Posting_ID` that stays the same in every update it appears in, so counts, "new this week" and

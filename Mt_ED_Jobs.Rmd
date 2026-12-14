@@ -317,6 +317,9 @@ refresh_ccd_teacher_fte(crosswalk_leaids(district_crosswalk))
 # misc_district_scrapers.R); the rest are "Full". A fact about the registry, so it runs whether or not a fetch failed.
 source("misc_district_scrapers.R")
 refresh_data_coverage(k12_district_coverage_tiers())
+# The boards not read, or read in part (edjobs 0.201.0): Paused and robots.txt boards, and the PeopleAdmin colleges
+# read from their feed only; the Data tab lists them with links.
+write_boards_not_read(read_k12_registry(), read_he_registry())
 ```
 
 ### K-12 county-level context (income, rent, mining/energy employment share, population trend) and district-level child poverty rate, from the Census Bureau

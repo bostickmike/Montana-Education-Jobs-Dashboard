@@ -56,9 +56,10 @@ test_that("every scraper function MT_SCRAPER_SPECS names really exists", {
 test_that("every real registered K-12 row resolves to a real scraper function, called as Mt_ED_Jobs.Rmd calls it", {
   k12 <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)
   # A district with no board of its own (Platform "OPIOnly") has nothing to scrape: no call, no auto-fix issue.
-  # A paused board (Platform "Paused", state_config.R) isn't requested: no call either.
-  for (d in k12$District[k12$Platform %in% c("OPIOnly", "Paused")]) expect_null(resolve_scraper_call(d), info = d)
-  k12 <- k12[!k12$Platform %in% c("OPIOnly", "Paused"), ]
+  # A paused board (Platform "Paused", state_config.R) or one robots.txt disallows ("RobotsTxt") isn't requested: no
+  # call either.
+  for (d in k12$District[k12$Platform %in% c("OPIOnly", "Paused", "RobotsTxt")]) expect_null(resolve_scraper_call(d), info = d)
+  k12 <- k12[!k12$Platform %in% c("OPIOnly", "Paused", "RobotsTxt"), ]
   for (i in seq_len(nrow(k12))) {
     call <- resolve_scraper_call(k12$District[i])
     expect_false(is.null(call), info = k12$Platform[i])
@@ -90,7 +91,7 @@ test_that("every real registered K-12 row resolves to a real scraper function, c
   tyler <- k12[k12$Platform == "TylerPortico", ][1, ]
   # edjobs 0.125.0: the board URL too (it picks the tylerportico.com or employeeaccess.tylerapp.com host).
   expect_equal(resolve_scraper_call(tyler$District)$args, list(tyler$Platform_Key, tyler$District, tyler$Job_Link))
-  expect_equal(resolve_scraper_call(k12$District[k12$Platform == "BroadviewHeuristic"][1])$args, list())
+  # (Broadview was the no-argument example until its robots.txt retired it, 2026-12-14.)
   # Red Rover: the API's org ID (Platform_Key) and the slug its links carry (Columbia Falls: 4161 / sd659912).
   cf <- resolve_scraper_call("Columbia Falls School District 6")
   expect_equal(cf[c("fn", "session")], list(fn = "fetch_redrover_postings", session = FALSE))
