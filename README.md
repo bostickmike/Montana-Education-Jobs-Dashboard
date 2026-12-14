@@ -1,6 +1,6 @@
 # Montana Education Jobs Dashboard
 
-A live dashboard of K-12 and higher education job openings from covered Montana sources, with salary, staffing, and Census context data for directly scraped districts and institutions. Updated twice a week.
+A live dashboard of K-12 and higher education job openings from covered Montana sources, with salary, staffing, and Census context data for directly scraped districts and institutions. Updated weekly.
 
 **Live dashboard:** https://bostickmike-montana-education-jobs-dashboard.share.connect.posit.cloud
 
@@ -49,7 +49,7 @@ K-12 current counts, vacancy numerators, longitudinal totals, and New This Week 
 
 ## Automation
 
-A GitHub Actions workflow runs twice a week just after midnight Mountain time (Mondays and Thursdays since 2026-11-17; never on Wyoming's Tuesdays and Fridays or Utah's Wednesdays and Saturdays, since the three dashboards share one `CENSUS_API_KEY`), re-scrapes every source, regenerates every derived dataset, and commits the new files to `main`. It then publishes the app's data files to the `data` branch, which the live dashboard reads when it starts, and moves the `deploy` branch (the one Posit Connect Cloud deploys from) up to `main`, so the app redeploys once per update rather than on every push. The workflow is a short caller of edjobs's reusable `weekly-run.yml`.
+A GitHub Actions workflow runs once a week just after midnight Mountain time (Mondays; Mondays and Thursdays from 2026-11-17 to December 2026; never on Wyoming's Tuesdays or Utah's Wednesdays, since the three dashboards share one `CENSUS_API_KEY`), re-scrapes every source, regenerates every derived dataset, and commits the new files to `main`. It then publishes the app's data files to the `data` branch, which the live dashboard reads when it starts, and moves the `deploy` branch (the one Posit Connect Cloud deploys from) up to `main`, so the app redeploys once per update rather than on every push. The workflow is a short caller of edjobs's reusable `weekly-run.yml`.
 
 These steps stop the run before anything is committed:
 

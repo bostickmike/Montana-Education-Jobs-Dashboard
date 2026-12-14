@@ -428,7 +428,7 @@ ui <- dashboard_page(
 
   # ------------------ Global Introduction ------------------
   # Home tab: edjobs's home_tab_panel() (step 7 slice 2b), with Montana's K-12 coverage card.
-  home_tab_panel("Montana", "each district's own job board, read twice a week, and the Office of Public Instruction's Montana job board.",
+  home_tab_panel("Montana", "each district's own job board, read weekly, and the Office of Public Instruction's Montana job board.",
     last_refreshed_date, "Created by Mike Bostick",
     extra = dash_card(
       "Montana K-12 coverage", class = "border-warning",
@@ -541,7 +541,7 @@ ui <- dashboard_page(
                 heading = "District Profiles",
                 sources = "Montana Department of Labor & Industry (teacher pay); OPI school finance data files; NCES Common Core of Data (via the Urban Institute); Census American Community Survey 5-year estimates and SAIPE."),
       data_tile("download_weekly_totals",
-                paste0("Open posting counts per district at each update (twice a week), all job types",
+                paste0("Open posting counts per district at each update (weekly), all job types",
                        rows_phrase(download_rows(data_file("k12_district_weekly_totals.csv"), latest_week = TRUE), "observations"),
                        ". Postings, not vacancies."),
                 label = "Weekly Totals (CSV)"),
@@ -550,17 +550,17 @@ ui <- dashboard_page(
       data_tile("download_he_spells"),
       data_tile("download_he_benchmarks"),
       data_tile("download_he_weekly_totals",
-                "Open posting counts per college at each update (twice a week), all job types. Postings, not vacancies."),
+                "Open posting counts per college at each update (weekly), all job types. Postings, not vacancies."),
       data_tile("download_dictionary")
     ),
     dictionary = data_dictionary,
     provenance_rows = list(
       data_provenance_row(layer = "K-12 Active Vacancies",
                           source = "District job boards (AppliTrack, SchoolSpring, TedK12, Tyler Portico, Red Rover, district websites) + Montana OPI Jobs for Teachers",
-                          cadence = "Twice weekly", badge = "success",
+                          cadence = "Weekly", badge = "success",
                           description = paste0("Postings on the job boards of ", sum(map_k12$Data_Coverage != OPI_ONLY_COVERAGE, na.rm = TRUE),
                                                " Montana districts and schools and on OPI's statewide board (which also covers districts without a board, co-ops and private and tribal schools), with a job listed on both counted once, board ads from before the previous school year left out (except substitute pools and jobs advertised all year), categorized, and linked to the posting.")),
-      data_provenance_row(layer = "K-12 Historical Archive", source = "This project's archive (August 2026 onward)", cadence = "Twice weekly",
+      data_provenance_row(layer = "K-12 Historical Archive", source = "This project's archive (August 2026 onward)", cadence = "Weekly",
                           description = "Every update's postings, kept as raw snapshots and as the history files on this tab, for hiring over the school year by subject and place."),
       data_provenance_row(layer = "K-12 Teacher Compensation",
                           source = "Montana Dept of Labor & Industry (DLI) / OPI GEMS Certified Staff Collection", cadence = "Annual / Periodic",

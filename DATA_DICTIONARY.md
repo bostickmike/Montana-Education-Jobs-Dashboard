@@ -10,32 +10,32 @@ Each dataset is accessible via the **Data** tab in the interactive web dashboard
 
 | Dataset Layer | Primary File | Description | Granularity | Refresh Cadence |
 | :--- | :--- | :--- | :--- | :--- |
-| **Active K-12 Jobs** | `combinedclean.csv` | Every K-12 posting listed in the latest update: district boards plus OPI's statewide board. | Posting level | Twice weekly |
-| **K-12 Historical Archive** | `k12jobanalysis.csv` | Every teaching posting in every update since August 2026 (teaching jobs only), with standardized categories. | Posting level | Twice weekly |
-| **K-12 Job Duration Spells** | `job_duration_spells.csv` | One row per posting: first and last update it was seen, days listed, and job-type flags (STEM, special education, ...). | Posting spell | Twice weekly |
-| **District Profiles & Benchmarks** | `salarymap2.csv` | District-level staffing, compensation benchmarks, and Census context. | District level | Twice weekly / Annual |
-| **Higher Ed Historical Postings** | `facultydata.csv` | Every faculty and adjunct posting in every update since August 2026 (no staff postings). | Posting level | Twice weekly |
-| **Higher Ed Job Duration Spells** | `he_job_duration_spells.csv` | One row per college posting: first and last update it was seen, days listed, and discipline flags. | Posting spell | Twice weekly |
-| **Higher Ed Institutional Profiles** | `salarymap.csv` | College and university profiles: IPEDS instructional faculty salaries, enrollment, and Pell recipient shares. | Institution level | Twice weekly / Annual |
-| **K-12 Weekly Vacancy Time Series** | `k12_district_weekly_totals.csv` | Open posting counts per district in each update. | District × Update | Twice weekly |
-| **K-12 Job Type Time Series** | `k12_jobtype_weekly_totals.csv` | Open job postings per update by K-12 position type, all and those not marked part-time, substitute or extra duty. | Job type × Update | Twice weekly |
-| **Higher Ed Weekly Vacancy Time Series** | `he_institution_weekly_totals.csv` | Open posting counts per college in each update. | Institution × Update | Twice weekly |
-| **Higher Ed Job Type Time Series** | `he_jobtype_weekly_totals.csv` | Open college job postings per update by job type, all and those not marked part-time, student or temporary. | Job type × Update | Twice weekly |
-| **K-12 Current Category Counts** | `allnow.csv` | Teaching postings in the latest update by subject group and district, with statewide totals. | District × Category | Twice weekly |
-| **K-12 Category Time Series** | `allsum.csv` | Teaching postings by subject group and district in every update, with statewide totals. | District × Category × Update | Twice weekly |
-| **Higher Ed Current Category Counts** | `allnow_he.csv` | Faculty and adjunct postings in the latest update by discipline, type and college, with statewide totals. | College × Discipline × Type | Twice weekly |
-| **Higher Ed Category Time Series** | `allsum_he.csv` | Faculty and adjunct postings by discipline, type and college in every update, with statewide totals. | College × Discipline × Type × Update | Twice weekly |
-| **Active Higher Ed Jobs** | `hedata.xlsx` | Every college posting listed in the latest update, all job types, with posted pay, campus placement and pay estimates. | Posting level | Twice weekly |
+| **Active K-12 Jobs** | `combinedclean.csv` | Every K-12 posting listed in the latest update: district boards plus OPI's statewide board. | Posting level | Weekly |
+| **K-12 Historical Archive** | `k12jobanalysis.csv` | Every teaching posting in every update since August 2026 (teaching jobs only), with standardized categories. | Posting level | Weekly |
+| **K-12 Job Duration Spells** | `job_duration_spells.csv` | One row per posting: first and last update it was seen, days listed, and job-type flags (STEM, special education, ...). | Posting spell | Weekly |
+| **District Profiles & Benchmarks** | `salarymap2.csv` | District-level staffing, compensation benchmarks, and Census context. | District level | Weekly / Annual |
+| **Higher Ed Historical Postings** | `facultydata.csv` | Every faculty and adjunct posting in every update since August 2026 (no staff postings). | Posting level | Weekly |
+| **Higher Ed Job Duration Spells** | `he_job_duration_spells.csv` | One row per college posting: first and last update it was seen, days listed, and discipline flags. | Posting spell | Weekly |
+| **Higher Ed Institutional Profiles** | `salarymap.csv` | College and university profiles: IPEDS instructional faculty salaries, enrollment, and Pell recipient shares. | Institution level | Weekly / Annual |
+| **K-12 Weekly Vacancy Time Series** | `k12_district_weekly_totals.csv` | Open posting counts per district in each update. | District × Update | Weekly |
+| **K-12 Job Type Time Series** | `k12_jobtype_weekly_totals.csv` | Open job postings per update by K-12 position type, all and those not marked part-time, substitute or extra duty. | Job type × Update | Weekly |
+| **Higher Ed Weekly Vacancy Time Series** | `he_institution_weekly_totals.csv` | Open posting counts per college in each update. | Institution × Update | Weekly |
+| **Higher Ed Job Type Time Series** | `he_jobtype_weekly_totals.csv` | Open college job postings per update by job type, all and those not marked part-time, student or temporary. | Job type × Update | Weekly |
+| **K-12 Current Category Counts** | `allnow.csv` | Teaching postings in the latest update by subject group and district, with statewide totals. | District × Category | Weekly |
+| **K-12 Category Time Series** | `allsum.csv` | Teaching postings by subject group and district in every update, with statewide totals. | District × Category × Update | Weekly |
+| **Higher Ed Current Category Counts** | `allnow_he.csv` | Faculty and adjunct postings in the latest update by discipline, type and college, with statewide totals. | College × Discipline × Type | Weekly |
+| **Higher Ed Category Time Series** | `allsum_he.csv` | Faculty and adjunct postings by discipline, type and college in every update, with statewide totals. | College × Discipline × Type × Update | Weekly |
+| **Active Higher Ed Jobs** | `hedata.xlsx` | Every college posting listed in the latest update, all job types, with posted pay, campus placement and pay estimates. | Posting level | Weekly |
 | **IPEDS Staff Salaries** | `ipeds_staff_salaries.csv` | Average pay of full-time non-instructional staff by college and occupational category (categories with at least 3 staff). | College × Category | Annual |
 | **K-12 Teacher Salary History** | `k12_salary_history.csv` | Teacher pay by district for each Teacher Compensation Report edition this project has captured (DLI keeps no public archive). | District × Year | Annual |
 | **BLS Regional Pay by Role** | `oews_role_wages.csv` | Median pay for the occupations K-12 postings are matched to, by Montana OEWS area; the source of the K-12 Typical pay (BLS est.) column. | Area × Occupation | Annual |
-| **OPI District Counties** | `opi_district_counties.csv` | The county of each district as OPI names it, used to give OPI postings a county. | District level | Twice weekly |
-| **Posting First Seen** | `posting_first_seen.csv` | When the dashboard first found each currently listed posting; shown where the board gives no posted date. | Posting level | Twice weekly |
-| **Recent Postings (every role)** | `k12_recent_postings.csv`, `he_recent_postings.csv` | Every role's postings in the latest update of each of the last two weeks, only the columns compared; the dashboard's New This Week. | Posting level | Twice weekly |
+| **OPI District Counties** | `opi_district_counties.csv` | The county of each district as OPI names it, used to give OPI postings a county. | District level | Weekly |
+| **Posting First Seen** | `posting_first_seen.csv` | When the dashboard first found each currently listed posting; shown where the board gives no posted date. | Posting level | Weekly |
+| **Recent Postings (every role)** | `k12_recent_postings.csv`, `he_recent_postings.csv` | Every role's postings in the latest update of each of the last two weeks, only the columns compared; the dashboard's New This Week. | Posting level | Weekly |
 | **County Public School Pay** | `qcew_county_school_pay.csv` | Average annual pay and employment of public school (local government, NAICS 6111) employees by county, all roles together. | County level | Annual |
 | **District Towns** | `district_towns.csv` | The town of each district's office and of its schools, from CCD; gives a posting with no stated place its district's town when all its schools are in one town. | District | Annual |
-| **Source Retrieval Dates** | `source_retrieved_dates.csv` | When each outside data source was last fetched successfully. | Source level | Twice weekly |
-| **Listing Durations** | `listing_durations_k12.csv`, `listing_durations_he.csv` | One row per posting with how long it was listed: start, end, days listed, how the listing stands, and whether it counts toward the Kaplan-Meier medians. Read by the Listing Duration tabs once they show durations. | Posting level | Twice weekly |
+| **Source Retrieval Dates** | `source_retrieved_dates.csv` | When each outside data source was last fetched successfully. | Source level | Weekly |
+| **Listing Durations** | `listing_durations_k12.csv`, `listing_durations_he.csv` | One row per posting with how long it was listed: start, end, days listed, how the listing stands, and whether it counts toward the Kaplan-Meier medians. Read by the Listing Duration tabs once they show durations. | Posting level | Weekly |
 | **Data Dictionary & Codebook** | `data_dictionary.csv` | Machine-readable column definitions, types, and primary source authorities across all files. | Variable level | Static / Maintained |
 
 ---
@@ -56,7 +56,7 @@ To support seamless merges with federal, state, and academic datasets, the follo
 | Column Name | Data Type | Source Authority | Description |
 | :--- | :--- | :--- | :--- |
 | `title` | String | Job posting (district job board or OPI Jobs for Teachers) | Official job vacancy title as published by the school district or OPI Jobs for Teachers feed. |
-| `Archive_Date` | Date (YYYY-MM-DD) | This dashboard: snapshot at each update | Date of the update that saw the posting listed (the dashboard updates twice a week since 2026-11-17, weekly before). |
+| `Archive_Date` | Date (YYYY-MM-DD) | This dashboard: snapshot at each update | Date of the update that saw the posting listed (the dashboard updates weekly; twice a week from 2026-11-17 to December 2026, weekly before). |
 | `date_posted` | String / Date | Job posting (district job board or OPI Jobs for Teachers) | Original posted date string as published on the district applicant tracking board. |
 | `position` | Categorical | This dashboard: job title classification | Broad staff position group (Teacher, Administrator, Support Services, etc.). |
 | `location` | String | Job posting (district job board or OPI Jobs for Teachers); `district_towns.csv` | Specific school building, facility, or employer city/location label. From 2026-11-30, a blank place is filled with the district's town when all its schools are in one town (METHODS.md, "Where a K-12 posting is placed"). |
@@ -88,7 +88,7 @@ To support seamless merges with federal, state, and academic datasets, the follo
 | Column Name | Data Type | Source Authority | Description |
 | :--- | :--- | :--- | :--- |
 | `title` | String | Job posting (district job board or OPI Jobs for Teachers) | Standardized job vacancy title as published by the school district or OPI feed. |
-| `Archive_Date` | Date (YYYY-MM-DD) | This dashboard: snapshot at each update | Date of the update that saw the posting listed (the dashboard updates twice a week since 2026-11-17, weekly before). |
+| `Archive_Date` | Date (YYYY-MM-DD) | This dashboard: snapshot at each update | Date of the update that saw the posting listed (the dashboard updates weekly; twice a week from 2026-11-17 to December 2026, weekly before). |
 | `position` | Categorical | This dashboard: job title classification | Broad staff position group (Teacher, Administrator, Support Services, etc.). |
 | `location` | String | Job posting (district job board or OPI Jobs for Teachers); `district_towns.csv` | Specific school building, facility, or employer city/location label. From 2026-11-30, a blank place is filled with the district's town when all its schools are in one town (METHODS.md, "Where a K-12 posting is placed"). |
 | `url` | URL | Job posting (district job board or OPI Jobs for Teachers) | Direct URL link to the official job vacancy listing or district portal. |
@@ -177,7 +177,7 @@ To support seamless merges with federal, state, and academic datasets, the follo
 | `Posted_Date` | String / Date | Job posting (college job board) | Original date of vacancy posting as published by the college or university. |
 | `Institution` | String | This dashboard: district and college list | Collegiate institution canonical name. |
 | `Link` | URL | Job posting (college job board) | Direct web URL to the employment vacancy listing. |
-| `Archive_Date` | Date (YYYY-MM-DD) | This dashboard: snapshot at each update | Date of the update that saw the posting listed (the dashboard updates twice a week since 2026-11-17, weekly before). |
+| `Archive_Date` | Date (YYYY-MM-DD) | This dashboard: snapshot at each update | Date of the update that saw the posting listed (the dashboard updates weekly; twice a week from 2026-11-17 to December 2026, weekly before). |
 | `Job_Type` | Categorical | This dashboard: job title classification | Instructor/Teacher/Faculty or Adjunct/Part-Time Faculty (this file holds faculty postings only). |
 | `Category` | String | This dashboard: job title classification | Academic discipline or administrative functional area. |
 
@@ -410,7 +410,7 @@ Every college posting listed in the latest update, all job types, with posted pa
 | `Pay_Max` | Numeric | Job posting (college job board) | Highest pay amount stated in the posting (equals Pay_Min for a single figure). |
 | `Pay_Unit` | String | Job posting (college job board) | Unit of Pay_Min and Pay_Max: hour, day, month, year, credit hour or stipend. Blank when no pay is stated, or when the stated unit is implausible for the amount. |
 | `Pay_Text` | String | Job posting (college job board) | The posting text the pay was read from, kept so every figure can be checked against its source. |
-| `Archive_Date` | Date (YYYY-MM-DD) | Job posting (college job board) | Date of the update that saw the posting listed (the dashboard updates twice a week since 2026-11-17, weekly before). |
+| `Archive_Date` | Date (YYYY-MM-DD) | Job posting (college job board) | Date of the update that saw the posting listed (the dashboard updates weekly; twice a week from 2026-11-17 to December 2026, weekly before). |
 | `Campus_Town` | String | Job posting (college job board) | The town the posting is mapped to when it is at a campus or site other than the college's main campus (Place_Basis other_town); blank otherwise. |
 | `Campus_County` | String | Job posting (college job board) | County of Campus_Town. |
 | `Campus_Latitude` | Numeric | Job posting (college job board) | Latitude of Campus_Town (Census place internal point). |
