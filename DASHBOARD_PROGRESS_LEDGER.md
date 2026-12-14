@@ -2155,6 +2155,8 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   2026-12-13, low-upkeep mode): the update runs once a week, Mondays (cron `* * 1`; Mondays and Thursdays from 2026-11-17).
   presence.yml has no schedule (run by hand only); the daily live-dashboard check's cron is removed too (it still runs after each update and on a deploy push); `presence_scheduled: false` skips the presence-age
   check. Dashboard, README and METHODS text say weekly; "Last seen" says the daily check ran until December 2026.
+  Data-quality test: `MT_ROBOTS_COVERAGE` added to the allowed Data_Coverage values (the 12-14 run, 49380874887,
+  failed there: 0.201.0's tier for Broadview, Canyon Creek and Sun River Valley wasn't in the list).
 - [x] Pin edjobs 0.198.0 (2026-12-13; https://github.com/bostickmike/edjobs/pull/216, with 0.197.1's
   https://github.com/bostickmike/edjobs/pull/215): request limits step 2 (Mike chose A, 2026-12-13). PeopleAdmin and
   NEOGOV posting pages are read once and carried forward in `posting_records.csv`, as Workday since 0.197.0; only new
