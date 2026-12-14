@@ -1,6 +1,4 @@
 "Segment","Key","First_Seen","Left_Censored"
-"K-12","absarokee elem / absarokee h s | music | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-08-18",FALSE
-"K-12","alberton school district | building and grounds coordinator | https://www.asdmt.org/page/employment-opportunities","2026-11-17",FALSE
 "K-12","alberton school district | bus driver | https://www.asdmt.org/page/employment-opportunities","2026-12-07",FALSE
 "K-12","alberton school district | substitute teachers + substitute bus drivers | https://www.asdmt.org/page/employment-opportunities","2026-12-07",FALSE
 "K-12","amsterdam elem | physical ed | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
@@ -15,9 +13,9 @@
 "K-12","anaconda school district #10 | substitutes all areas | https://www.applitrack.com/anacondaschools/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=182","2026-08-25",TRUE
 "K-12","anaconda school district #10 | varsity coach - high school volleyball | https://www.applitrack.com/anacondaschools/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=322","2026-12-01",FALSE
 "K-12","anderson school district 41 | aftercare assistant | https://andersonmt.bamboohr.com/careers/76","2026-12-10",TRUE
-"K-12","arlee joint school district | assistant jh girls basketball coach | https://www.arleeschools.org/page/employment-opportunities","2026-09-01",TRUE
-"K-12","arlee joint school district | head hs football coach | https://www.arleeschools.org/page/employment-opportunities","2026-11-19",FALSE
-"K-12","arlee joint school district | head hs track coach | https://www.arleeschools.org/page/employment-opportunities","2026-11-19",FALSE
+"K-12","arlee joint school district | hs assistant girls basketball coach | https://www.arleeschools.org/page/employment-opportunities","2026-12-14",FALSE
+"K-12","arlee joint school district | hs head football coach | https://www.arleeschools.org/page/employment-opportunities","2026-12-14",FALSE
+"K-12","arlee joint school district | hs head track coach | https://www.arleeschools.org/page/employment-opportunities","2026-12-14",FALSE
 "K-12","arlee joint school district | substitute bus driver | https://www.arleeschools.org/page/employment-opportunities","2026-09-01",TRUE
 "K-12","arlee joint school district | substitute teacher | https://www.arleeschools.org/page/employment-opportunities","2026-09-01",TRUE
 "K-12","ashland public school | clerk | https://sites.google.com/ashlandpublicschool.com/aps-district-site/employment","2026-10-27",TRUE
@@ -34,7 +32,7 @@
 "K-12","bainville k-12 schools | custodian subs | https://www.bainvilleschool.com/page/employment","2026-11-03",TRUE
 "K-12","bainville k-12 schools | elementary teacher | https://www.bainvilleschool.com/page/employment","2026-11-03",TRUE
 "K-12","bainville k-12 schools | k-12 art teacher | https://www.bainvilleschool.com/page/employment","2026-11-03",TRUE
-"K-12","bainville k-12 schools | paraprofessional | https://www.bainvilleschool.com/page/employment","2026-11-17",FALSE
+"K-12","bainville k-12 schools | route bus driver | https://www.bainvilleschool.com/page/employment","2026-12-14",FALSE
 "K-12","bainville k-12 schools | substitute bus drivers | https://www.bainvilleschool.com/page/employment","2026-11-03",TRUE
 "K-12","bainville k-12 schools | substitute teachers | https://www.bainvilleschool.com/page/employment","2026-11-03",TRUE
 "K-12","baker public schools | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-10",FALSE
@@ -61,7 +59,6 @@
 "K-12","belgrade school district 44 | math teacher ms2627_24 .5 fte | https://bsd44.schoolspring.com/jobs/5785656","2026-09-07",FALSE
 "K-12","belgrade school district 44 | paraprofessional title 1 sp2627_45 .5 fte | https://bsd44.schoolspring.com/jobs/5876533","2026-09-07",FALSE
 "K-12","belgrade school district 44 | piano accompanist fy2425_104 | https://bsd44.schoolspring.com/jobs/4954087","2026-09-07",TRUE
-"K-12","belgrade school district 44 | piano accompanist high school hs2627_61 | https://bsd44.schoolspring.com/jobs/5924613","2026-09-15",FALSE
 "K-12","belgrade school district 44 | piano accompanist middle school ms2627_62 | https://bsd44.schoolspring.com/jobs/5924813","2026-09-15",FALSE
 "K-12","belgrade school district 44 | playground - lunch room aide fy2425_94 | https://bsd44.schoolspring.com/jobs/4954083","2026-09-07",TRUE
 "K-12","belgrade school district 44 | playground - lunch room aide ms2627_47 | https://bsd44.schoolspring.com/jobs/5885345","2026-09-07",FALSE
@@ -117,7 +114,6 @@
 "K-12","billings public schools | administrative assistant ii | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=6000","2026-12-10",FALSE
 "K-12","billings public schools | assistant boys soccer coach | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5832","2026-08-18",FALSE
 "K-12","billings public schools | attendance clerk | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5988","2026-11-26",FALSE
-"K-12","billings public schools | basketball boys competitive coach | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5985","2026-11-19",FALSE
 "K-12","billings public schools | cheerleading assistant coach | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5987","2026-11-23",FALSE
 "K-12","billings public schools | counselor lta | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5986","2026-11-23",FALSE
 "K-12","billings public schools | crosswalk guard | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5849","2026-08-18",FALSE
@@ -150,7 +146,6 @@
 "K-12","billings public schools | interpreter for the deaf i | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5715","2026-08-18",FALSE
 "K-12","billings public schools | journey center liaison | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5964","2026-10-27",FALSE
 "K-12","billings public schools | lpn (licensed practical nurse) | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5991","2026-12-03",FALSE
-"K-12","billings public schools | lunch driver | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5969","2026-11-03",FALSE
 "K-12","billings public schools | lunch driver helper | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5998","2026-12-07",FALSE
 "K-12","billings public schools | math teacher lta | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5979","2026-11-17",FALSE
 "K-12","billings public schools | physical education/health enhancement teacher | https://www.applitrack.com/billings/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=5921","2026-10-06",FALSE
@@ -197,7 +192,6 @@
 "K-12","box elder public schools | girls track and field coach | https://www.applitrack.com/boxelder/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=251","2026-12-10",FALSE
 "K-12","box elder public schools | high school girls basketball | https://www.applitrack.com/boxelder/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=254","2026-12-10",FALSE
 "K-12","box elder public schools | mathematics | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-08-18",FALSE
-"K-12","bozeman public schools | 3rd grade teacher - remainder of the year | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/9e838cad-60eb-4b4e-b385-b4fd00b2cd48","2026-11-10",FALSE
 "K-12","bozeman public schools | asst baseball coach - gallatin high school | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/2385d3a8-0de7-43e7-9875-b4ec0100e404","2026-11-03",FALSE
 "K-12","bozeman public schools | asst manager-food service-sacajawea middle school | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/770c2aec-0ebc-49a4-8a83-b51b00d4c0a1","2026-12-10",FALSE
 "K-12","bozeman public schools | asst softball coach - gallatin high school | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/722c1130-b8a4-4fb8-8e0b-b4f300fbc506","2026-11-03",FALSE
@@ -233,7 +227,6 @@
 "K-12","bozeman public schools | overflow paraprofessional- hyalite elementary | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/2f01f95d-eee2-4194-b3ad-b4c700d16f78","2026-11-03",FALSE
 "K-12","bozeman public schools | overflow paraprofessional- hyalite elementary | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/e6f92b28-4e6c-4d4a-b2e7-b4c700d220c3","2026-11-03",FALSE
 "K-12","bozeman public schools | overflow paraprofessionals -longfellow elementary | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/3f5605a8-89a4-4754-999e-b4d400e48514","2026-11-03",FALSE
-"K-12","bozeman public schools | preschool paraprofessional | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/dc41350f-7695-405d-8c1d-b4f800c9cb33","2026-11-10",FALSE
 "K-12","bozeman public schools | school psychologist | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/3d548c08-0a7c-4495-8834-b49500a157cc","2026-11-03",FALSE
 "K-12","bozeman public schools | sped paraprofessional - chief joseph middle school | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/69b25d90-b1c5-4475-8941-b47a00ecfb5e","2026-11-03",FALSE
 "K-12","bozeman public schools | sped paraprofessional- emily dickinson elementary | https://bozemanschooldistrict7mt.tylerportico.com/tess/citizen/jobs/job-list/e21f3700-fea9-4bb5-8850-b4c700f7198b","2026-11-03",FALSE
@@ -253,14 +246,6 @@
 "K-12","broadus public schools | jh/hs sped teacher | https://www.broadus.net/job-openings","2026-10-27",TRUE
 "K-12","broadus public schools | part-time elementary special education paraprofessional | https://www.broadus.net/job-openings","2026-11-26",FALSE
 "K-12","broadus public schools | substitute teachers | https://www.broadus.net/job-openings","2026-10-27",TRUE
-"K-12","broadview school district | bus drivers | https://www.broadviewschools.org/apps/pages/index.jsp?uREC_ID=425960&type=d&pREC_ID=1074965","2026-08-25",TRUE
-"K-12","broadview school district | business manager | https://www.broadviewschools.org/apps/pages/index.jsp?uREC_ID=425960&type=d&pREC_ID=1074965","2026-08-25",TRUE
-"K-12","broadview school district | cheerleading advisor (hs/jh) | https://www.broadviewschools.org/apps/pages/index.jsp?uREC_ID=559289&type=d&pREC_ID=1200157","2026-08-25",TRUE
-"K-12","broadview school district | e-bus driver to billings | https://www.broadviewschools.org/apps/pages/index.jsp?uREC_ID=425960&type=d&pREC_ID=1074965","2026-08-25",TRUE
-"K-12","broadview school district | junior high assistant football | https://www.broadviewschools.org/apps/pages/index.jsp?uREC_ID=559289&type=d&pREC_ID=1200157","2026-08-25",TRUE
-"K-12","broadview school district | junior high assistant volleyball | https://www.broadviewschools.org/apps/pages/index.jsp?uREC_ID=559289&type=d&pREC_ID=1200157","2026-08-25",TRUE
-"K-12","broadview school district | special education | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
-"K-12","broadview school district | transportation director | https://www.broadviewschools.org/apps/pages/index.jsp?uREC_ID=425960&type=d&pREC_ID=1069330","2026-08-25",TRUE
 "K-12","brockton school district | elementary teacher (multiple openings) | https://www.brockton.k12.mt.us/employment","2026-11-03",FALSE
 "K-12","brockton school district | secondary teacher – humanities (multiple openings) | https://www.brockton.k12.mt.us/employment","2026-11-03",FALSE
 "K-12","brockton school district | secondary teacher – stem (multiple openings) | https://www.brockton.k12.mt.us/employment","2026-11-03",FALSE
@@ -273,6 +258,7 @@
 "K-12","browning public schools | teacher assistant | https://www.applitrack.com/bpsk12/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2077","2026-08-18",FALSE
 "K-12","butte central high school | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
 "K-12","butte school district 1 | bus driver | https://buttepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/261e4bc6-09b0-4b26-98fd-b43300b55229","2026-09-07",FALSE
+"K-12","butte school district 1 | curriculum director | https://buttepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/95737225-9564-4f72-b5e9-b52000a0babe","2026-12-14",FALSE
 "K-12","butte school district 1 | food service - cook's helper | https://buttepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/61495e4a-4eb6-4ca3-9e55-b3e100bd4280","2026-09-07",FALSE
 "K-12","butte school district 1 | girls' basketball coach - east | https://buttepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/64e8f16e-cabf-4180-8010-b4f700ae1bef","2026-11-03",FALSE
 "K-12","butte school district 1 | industrial tech teacher | https://buttepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/22440c79-b567-4f34-90a8-b49100d75b80","2026-09-07",FALSE
@@ -286,7 +272,6 @@
 "K-12","butte school district 1 | substitute teacher | https://buttepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/52c5a849-570e-463e-ba89-b48700a22c28","2026-09-07",FALSE
 "K-12","butte school district 1 | track coach - east | https://buttepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/0d85d45e-1b31-49fb-bd67-b4f700ac693a","2026-11-03",FALSE
 "K-12","butte school district 1 | wrestling coach - east | https://buttepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/c44c1217-bec7-4426-9abc-b4f700af3f26","2026-11-03",FALSE
-"K-12","canyon creek school district | paraprofessional pre-k (full-time/part-time) | https://www.canyoncreekschool.org/apps/jobs/show_job.jsp?REC_ID=23398","2026-12-01",FALSE
 "K-12","cardwell elementary school | 1st and 2nd grade classroom teacher (in january) | https://sites.google.com/cardwellschool.org/cougars/join-cardwell","2026-10-27",TRUE
 "K-12","cascade public schools | bus aide | https://cascadepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/8786917d-834d-4123-b78f-b48100e75ede","2026-08-25",FALSE
 "K-12","cascade public schools | bus driver | https://cascadepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/c2098825-bcff-4999-bf89-b44f00a78779","2026-08-25",FALSE
@@ -300,7 +285,6 @@
 "K-12","cascade public schools | substitute & activity bus driver | https://cascadepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/684fbcca-3ef8-4ca9-aacf-b48100e7d1d4","2026-08-25",FALSE
 "K-12","cascade public schools | substitute custodian | https://cascadepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/ab61cd97-918e-4634-93a6-b48100e30266","2026-08-25",FALSE
 "K-12","cascade public schools | substitute teacher - non certified | https://cascadepublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/74cf4afb-f617-406b-9f24-b4ad0094d5cd","2026-08-25",FALSE
-"K-12","cayuse prairie school district #10 | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-10",FALSE
 "K-12","centerville public schools | assistant golf coach | https://www.centerville.k12.mt.us/page/job-openings","2026-09-15",FALSE
 "K-12","centerville public schools | assistant jh boys' basketball coach | https://www.centerville.k12.mt.us/page/job-openings","2026-10-27",FALSE
 "K-12","centerville public schools | head of maintenance | https://www.centerville.k12.mt.us/page/job-openings","2026-10-27",FALSE
@@ -354,7 +338,6 @@
 "K-12","columbia falls school district 6 | certified bus aide - pm only | https://jobs.redroverk12.com/org/sd659912/opening/219925","2026-12-07",FALSE
 "K-12","columbia falls school district 6 | classified bus aide - pm only | https://jobs.redroverk12.com/org/sd659912/opening/219695","2026-12-07",FALSE
 "K-12","columbia falls school district 6 | hs assistant track coach | https://jobs.redroverk12.com/org/sd659912/opening/219715","2026-12-07",FALSE
-"K-12","columbia falls school district 6 | hs custodian | https://jobs.redroverk12.com/org/sd659912/opening/216085","2026-11-17",FALSE
 "K-12","columbia falls school district 6 | hs girls assistant wrestling coach (0.06 fte) | https://jobs.redroverk12.com/org/sd659912/opening/205051","2026-11-03",FALSE
 "K-12","columbia falls school district 6 | hs special education paraeducator | https://jobs.redroverk12.com/org/sd659912/opening/171395","2026-11-03",FALSE
 "K-12","columbia falls school district 6 | jh girls basketball coach | https://jobs.redroverk12.com/org/sd659912/opening/173833","2026-11-03",FALSE
@@ -369,12 +352,12 @@
 "K-12","columbia falls school district 6 | substitute paraeducator | https://jobs.redroverk12.com/org/sd659912/opening/167249","2026-11-03",FALSE
 "K-12","columbia falls school district 6 | substitute teacher | https://jobs.redroverk12.com/org/sd659912/opening/167250","2026-11-03",FALSE
 "K-12","columbia falls school district 6 | traffic education teacher | https://jobs.redroverk12.com/org/sd659912/opening/171496","2026-11-03",FALSE
+"K-12","columbia falls school district 6 | utility maintenance | https://jobs.redroverk12.com/org/sd659912/opening/221278","2026-12-14",FALSE
 "K-12","columbus public schools | facilities technician | https://columbuscougars.com/page/district-employment","2026-09-01",TRUE
 "K-12","columbus public schools | school food program assistant manager | https://columbuscougars.com/page/district-employment","2026-09-29",FALSE
 "K-12","columbus public schools | school food program staff | https://columbuscougars.com/page/district-employment","2026-09-29",FALSE
 "K-12","columbus public schools | substitute | https://columbuscougars.com/page/district-employment","2026-09-01",TRUE
 "K-12","conrad public schools | custodian | https://conradschools.org/page/employment","2026-09-01",TRUE
-"K-12","conrad public schools | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
 "K-12","conrad public schools | paraprofessional | https://conradschools.org/page/employment","2026-09-01",TRUE
 "K-12","conrad public schools | special education | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-08-18",FALSE
 "K-12","corvallis school district #1 | administrative secretary - primary school | https://www.applitrack.com/corvallisschools/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=335","2026-12-10",FALSE
@@ -423,13 +406,8 @@
 "K-12","dixon school district #9 | substitute teachers | https://www.dixonschool.org/about-dixon-school/employment-opportunities","2026-08-25",TRUE
 "K-12","dodson k-12 | administrative - principal | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-17",FALSE
 "K-12","dodson k-12 | science (broadfield) | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-19",FALSE
-"K-12","drummond public schools | elementary teaching position | https://www.drummondschool.net/page/application","2026-09-01",TRUE
 "K-12","drummond public schools | family consumer science | https://www.drummondschool.net/page/application","2026-09-01",TRUE
-"K-12","drummond public schools | full time assistant cook | https://www.drummondschool.net/page/application","2026-09-01",TRUE
 "K-12","drummond public schools | half-time k-12 librarian/other teaching duties | https://www.drummondschool.net/page/application","2026-11-17",FALSE
-"K-12","drummond public schools | high school boys basketball asst. coach | https://www.drummondschool.net/page/application","2026-09-01",TRUE
-"K-12","drummond public schools | high school girls basketball asst. coach | https://www.drummondschool.net/page/application","2026-09-01",TRUE
-"K-12","drummond public schools | jh girls volleyball asst. coach | https://www.drummondschool.net/page/application","2026-09-01",TRUE
 "K-12","drummond public schools | substitute teachers | https://www.drummondschool.net/page/application","2026-09-01",TRUE
 "K-12","dutton/brady public school district | dutton/brady public schools – maintenance position | https://dbps.k12.mt.us/page/careers","2026-11-17",FALSE
 "K-12","dutton/brady public school district | route and relief school bus drivers | https://dbps.k12.mt.us/page/careers","2026-09-01",TRUE
@@ -462,8 +440,6 @@
 "K-12","fairview public schools | reading intervention tutors | https://www.applitrack.com/fairview/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=1023","2026-11-17",FALSE
 "K-12","fairview public schools | sweeper/cleaner - second shift - long-term sub | https://www.applitrack.com/fairview/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=1028","2026-12-10",FALSE
 "K-12","flathead special ed. coop. | paraprofessional - special education | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
-"K-12","flathead special ed. coop. | school psychologist | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
-"K-12","flathead special ed. coop. | special education | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
 "K-12","florence-carlton school district 15-6 | general custodian (k–12 school) | https://www.florencecarlton.org/page/available-positions-equal-employment-equal-education","2026-11-03",FALSE
 "K-12","florence-carlton school district 15-6 | middle school general education counselor | https://www.florencecarlton.org/page/available-positions-equal-employment-equal-education","2026-11-17",FALSE
 "K-12","florence-carlton school district 15-6 | substitute custodians | https://www.florencecarlton.org/page/available-positions-equal-employment-equal-education","2026-09-01",TRUE
@@ -503,6 +479,7 @@
 "K-12","frenchtown k-12 schools | counselor grades 3-5 | https://www.ftsd.org/page/open-employment-opportunities/","2026-11-03",TRUE
 "K-12","frenchtown k-12 schools | school nurse substitute | https://www.ftsd.org/page/open-employment-opportunities/","2026-11-03",TRUE
 "K-12","frenchtown k-12 schools | school psychologist | https://www.ftsd.org/page/open-employment-opportunities/","2026-11-19",FALSE
+"K-12","frenchtown k-12 schools | speech-language pathologist | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-14",FALSE
 "K-12","frenchtown k-12 schools | substitute bus drivers | https://www.ftsd.org/page/open-employment-opportunities/","2026-11-03",TRUE
 "K-12","frenchtown k-12 schools | substitute teachers | https://www.ftsd.org/page/open-employment-opportunities/","2026-11-03",TRUE
 "K-12","froid public schools | counselor | https://www.froidschool.com/page/open-positionsapplications","2026-09-01",TRUE
@@ -533,7 +510,6 @@
 "K-12","glasgow school district 1-a | substitute teacher/aide | https://glasgowsd.tedk12.com/hire/ViewJob.aspx?JobID=18","2026-08-25",TRUE
 "K-12","glendive public schools | 5th grade girls basketball coach (les) | https://www.applitrack.com/glendiveschools/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=456","2026-12-10",FALSE
 "K-12","glendive public schools | 6th grade girls basketball coach (wms) | https://www.applitrack.com/glendiveschools/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=455","2026-12-10",FALSE
-"K-12","glendive public schools | bus aide | https://www.applitrack.com/glendiveschools/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=422","2026-08-18",TRUE
 "K-12","glendive public schools | bus driver | https://www.applitrack.com/glendiveschools/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=420","2026-08-18",TRUE
 "K-12","glendive public schools | elementary special education teacher | https://www.applitrack.com/glendiveschools/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=330","2026-12-01",FALSE
 "K-12","glendive public schools | high school drivers education teacher | https://www.applitrack.com/glendiveschools/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=348","2026-10-20",FALSE
@@ -562,7 +538,7 @@
 "K-12","great falls public schools | custodian - swing shift | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3681","2026-10-20",FALSE
 "K-12","great falls public schools | elementary counselor - lewis and clark | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3684","2026-11-03",FALSE
 "K-12","great falls public schools | elementary instrumental music teacher -oyo | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3673","2026-10-06",FALSE
-"K-12","great falls public schools | elementary teacher | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3625","2026-08-18",FALSE
+"K-12","great falls public schools | elementary teacher | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3694","2026-12-14",FALSE
 "K-12","great falls public schools | food service employees-various | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3689","2026-11-17",FALSE
 "K-12","great falls public schools | information security specialist | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3666","2026-09-22",FALSE
 "K-12","great falls public schools | lifeguards/swim instructor/ supervisor/cashier | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3665","2026-09-22",FALSE
@@ -570,12 +546,12 @@
 "K-12","great falls public schools | occupational therapist | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3563","2026-08-18",FALSE
 "K-12","great falls public schools | physical therapist | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3528","2026-08-18",FALSE
 "K-12","great falls public schools | school psychologist | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3606","2026-08-18",FALSE
-"K-12","great falls public schools | secondary teacher 7-8 | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3491","2026-08-18",FALSE
-"K-12","great falls public schools | secondary teacher 9-12 | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3492","2026-08-18",FALSE
+"K-12","great falls public schools | secondary teacher 7-8 | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3692","2026-12-14",FALSE
+"K-12","great falls public schools | secondary teacher 9-12 | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3693","2026-12-14",FALSE
 "K-12","great falls public schools | special education para educator/substitutes | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3639","2026-08-18",FALSE
-"K-12","great falls public schools | special education teacher - elementary | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3470","2026-08-18",FALSE
-"K-12","great falls public schools | special education teacher – high school | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3472","2026-08-18",FALSE
-"K-12","great falls public schools | special education teacher – middle school | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3471","2026-08-18",FALSE
+"K-12","great falls public schools | special education teacher - elementary | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3695","2026-12-14",FALSE
+"K-12","great falls public schools | special education teacher – high school | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3697","2026-12-14",FALSE
+"K-12","great falls public schools | special education teacher – middle school | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3696","2026-12-14",FALSE
 "K-12","great falls public schools | speech and language pathologist | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3624","2026-08-18",FALSE
 "K-12","great falls public schools | substitute teachers | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3642","2026-08-18",FALSE
 "K-12","great falls public schools | teacher aide - nms | https://www.applitrack.com/greatfalls/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3661","2026-09-15",FALSE
@@ -595,7 +571,6 @@
 "K-12","hamilton school district 3 | special education teacher | https://jobs.redroverk12.com/org/2362/opening/210217","2026-10-20",FALSE
 "K-12","hamilton school district 3 | substitute custodian | https://jobs.redroverk12.com/org/2362/opening/198207","2026-09-07",FALSE
 "K-12","hamilton school district 3 | substitute teacher 2026-27 | https://jobs.redroverk12.com/org/2362/opening/188537","2026-09-07",FALSE
-"K-12","hardin public schools | custodian - hardin middle school | https://hardinpublic.tedk12.com/hire/ViewJob.aspx?JobID=6232","2026-12-03",FALSE
 "K-12","hardin public schools | maintenance technician iv - district wide | https://hardinpublic.tedk12.com/hire/ViewJob.aspx?JobID=6225","2026-08-18",FALSE
 "K-12","hardin public schools | paraprofessional - district wide | https://hardinpublic.tedk12.com/hire/ViewJob.aspx?JobID=6234","2026-12-10",FALSE
 "K-12","hardin public schools | school psychologist - district wide sy26-27 | https://hardinpublic.tedk12.com/hire/ViewJob.aspx?JobID=6229","2026-11-10",FALSE
@@ -639,6 +614,7 @@
 "K-12","helena public schools | assistant girls soccer coach | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3312","2026-11-03",FALSE
 "K-12","helena public schools | benefits coordinator | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3253","2026-12-01",FALSE
 "K-12","helena public schools | certified occupational therapist assistant (cota) | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3193","2026-09-15",FALSE
+"K-12","helena public schools | district bookkeeper | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3327","2026-12-14",FALSE
 "K-12","helena public schools | evening custodian | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3302","2026-09-22",FALSE
 "K-12","helena public schools | evening custodians | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3000","2026-09-15",FALSE
 "K-12","helena public schools | evening custodians | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3317","2026-11-23",FALSE
@@ -648,7 +624,7 @@
 "K-12","helena public schools | high school special education teacher | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3318","2026-11-26",FALSE
 "K-12","helena public schools | level i (special education) para educator (teacher assistant) 2026-2027 | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3234","2026-10-20",FALSE
 "K-12","helena public schools | middle school level i (special education) para educator (teacher assistant) 2026-2027 | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3293","2026-10-27",FALSE
-"K-12","helena public schools | network engineer | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3145","2026-12-07",FALSE
+"K-12","helena public schools | network engineer | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3328","2026-12-14",FALSE
 "K-12","helena public schools | occupational therapist | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3189","2026-10-13",FALSE
 "K-12","helena public schools | physical therapist | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3179","2026-10-13",FALSE
 "K-12","helena public schools | sacc site manager | https://www.applitrack.com/helena/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=3141","2026-09-08",FALSE
@@ -687,11 +663,6 @@
 "K-12","jordan public schools | cte – family and consumer sciences | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-10",FALSE
 "K-12","jordan public schools | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-10",FALSE
 "K-12","jordan public schools | k-12 music teacher | https://www.jordanpublicschools.org","2026-10-27",TRUE
-"K-12","judith gap schools | bus driver | https://www.judithgap.k12.mt.us/District/Portal/Employment","2026-11-17",FALSE
-"K-12","judith gap schools | bus driver position | https://www.judithgap.k12.mt.us/District/Portal/Employment","2026-12-01",FALSE
-"K-12","judith gap schools | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
-"K-12","judith gap schools | route driver for school bus. interested parties please apply in person at the school office. | https://www.judithgap.k12.mt.us/District/Portal/Employment","2026-12-01",FALSE
-"K-12","kalispell public schools | art | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-10",FALSE
 "K-12","kalispell public schools | bus - driver | https://kalispellpublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/a76ba87a-ff37-4194-9f9d-b47800b87221","2026-08-18",FALSE
 "K-12","kalispell public schools | bus monitor | https://kalispellpublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/fb8d984e-510d-4fb8-baa4-b32a00a7554a","2026-08-18",TRUE
 "K-12","kalispell public schools | central office student intern | https://kalispellpublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/e43f8efe-7385-458d-a8a3-b49e0100988c","2026-08-18",FALSE
@@ -732,7 +703,7 @@
 "K-12","kalispell public schools | summer tech crew | https://kalispellpublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/b9d9068a-a7ba-4577-ac36-b42700c52483","2026-08-18",FALSE
 "K-12","kalispell public schools | temp - school psych | https://kalispellpublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/eeff47f0-5748-4965-aedb-b4e200c03476","2026-10-13",FALSE
 "K-12","kalispell public schools | temporary student & family support liaison | https://kalispellpublicschoolsmt.tylerportico.com/tess/citizen/jobs/job-list/b0f51326-7310-4eeb-b4ad-b4c000d4d0bc","2026-09-15",FALSE
-"K-12","kila school district #20 | para/student support | https://docs.google.com/document/d/10u_uwKptqVgvrhCL83skDHtK2lGzPCjRCl88em-58O0/export?format=html","2026-10-27",FALSE
+"K-12","kila school district #20 | custodian | https://docs.google.com/document/d/10u_uwKptqVgvrhCL83skDHtK2lGzPCjRCl88em-58O0/export?format=html","2026-12-14",FALSE
 "K-12","kila school district #20 | substitute custodian | https://docs.google.com/document/d/10u_uwKptqVgvrhCL83skDHtK2lGzPCjRCl88em-58O0/export?format=html","2026-10-27",TRUE
 "K-12","kila school district #20 | substitute para/student support | https://docs.google.com/document/d/10u_uwKptqVgvrhCL83skDHtK2lGzPCjRCl88em-58O0/export?format=html","2026-10-27",TRUE
 "K-12","kila school district #20 | substitute teachers | https://docs.google.com/document/d/10u_uwKptqVgvrhCL83skDHtK2lGzPCjRCl88em-58O0/export?format=html","2026-10-27",TRUE
@@ -775,12 +746,10 @@
 "K-12","laurel public schools | 26-27 substitute | https://laurel.schoolspring.com/jobs/5660181","2026-08-18",FALSE
 "K-12","laurel public schools | bus aide | https://laurel.schoolspring.com/jobs/5576634","2026-08-18",FALSE
 "K-12","laurel public schools | bus driver | https://laurel.schoolspring.com/jobs/5838370","2026-08-18",FALSE
-"K-12","laurel public schools | cafeteria assistant | https://laurel.schoolspring.com/jobs/5987336","2026-11-17",FALSE
 "K-12","laurel public schools | class e van driver | https://laurel.schoolspring.com/jobs/5975647","2026-11-03",FALSE
 "K-12","laurel public schools | community education | https://laurel.schoolspring.com/jobs/5007604","2026-08-18",TRUE
 "K-12","laurel public schools | dispatcher | https://laurel.schoolspring.com/jobs/5921880","2026-09-15",FALSE
 "K-12","laurel public schools | foreign language interpreter | https://laurel.schoolspring.com/jobs/4880860","2026-08-18",TRUE
-"K-12","laurel public schools | long term substitute - middle school math teacher | https://laurel.schoolspring.com/jobs/5940933","2026-10-06",FALSE
 "K-12","laurel public schools | long term temporary specialized needs aide | https://laurel.schoolspring.com/jobs/6008713","2026-12-10",FALSE
 "K-12","laurel public schools | middle school girls basketball coach | https://laurel.schoolspring.com/jobs/5874737","2026-08-18",FALSE
 "K-12","laurel public schools | middle school track coach | https://laurel.schoolspring.com/jobs/5825431","2026-08-18",FALSE
@@ -812,9 +781,8 @@
 "K-12","libby public schools | coach - 2027-28 lhs head boys soccer | https://libbyschools.schoolspring.com/jobs/5989443","2026-11-17",FALSE
 "K-12","libby public schools | coach - 2027-28 lms asst football coach | https://libbyschools.schoolspring.com/jobs/5999561","2026-11-23",FALSE
 "K-12","libby public schools | coach - 2027-28 lms head football | https://libbyschools.schoolspring.com/jobs/5996078","2026-11-17",FALSE
+"K-12","lima school district #12 | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-14",FALSE
 "K-12","lima school district #12 | lead custodian | https://www.limaschoolmt.org","2026-11-03",FALSE
-"K-12","lima school district #12 | lead maintenance worker | https://www.limaschoolmt.org","2026-11-03",FALSE
-"K-12","lima school district #12 | transportation director/lead bus driver | https://www.limaschoolmt.org","2026-11-03",FALSE
 "K-12","lincoln school district #38 | administrative - superintendent | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-10",FALSE
 "K-12","lincoln school district #38 | coaching positions available 26-27 school year | https://drive.google.com/file/d/1wHsl6nlxm5YmZ_os-yAud0K3ktiGFLUB/view?usp=sharing","2026-09-01",FALSE
 "K-12","lincoln school district #38 | para professional | https://drive.google.com/file/d/1jewlzVxBorwqjwYK9HWFBs5tuuiHADoi/view?usp=sharing","2026-11-17",FALSE
@@ -833,7 +801,6 @@
 "K-12","livingston public schools | sgms student council advisor 26 27 | https://4.files.edl.io/8ac6/08/14/26/164707-f22a9c23-bdf3-4d5b-8b3d-819c7c5cd75a.pdf","2026-08-18",TRUE
 "K-12","lockwood schools | administrative - superintendent | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-10",FALSE
 "K-12","lockwood schools | bus aide | https://www.applitrack.com/lockwoodschool/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=289","2026-08-18",TRUE
-"K-12","lockwood schools | coach | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
 "K-12","lockwood schools | custodian | https://www.applitrack.com/lockwoodschool/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=260","2026-08-18",TRUE
 "K-12","lockwood schools | english | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-08-18",FALSE
 "K-12","lockwood schools | head softball coach | lockwood high school | https://www.applitrack.com/lockwoodschool/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=363","2026-10-13",FALSE
@@ -852,6 +819,7 @@
 "K-12","lolo school district 7 | paraprofessional position(s) | https://www.loloschools.org/page/employment","2026-09-01",TRUE
 "K-12","lolo school district 7 | special education long term substitute | https://www.loloschools.org/page/employment","2026-11-10",FALSE
 "K-12","lolo school district 7 | substitute teachers/aides/custodial/school nurse | https://www.loloschools.org/page/employment","2026-11-17",FALSE
+"K-12","lone rock school district | school counseling | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-14",FALSE
 "K-12","lustre district 23 | bus driver - updated | https://www.lustregradeschool.com/employment","2026-11-10",FALSE
 "K-12","lustre district 23 | job opening - cook | https://www.lustregradeschool.com/employment","2026-11-10",FALSE
 "K-12","lustre district 23 | sped substitute | https://www.lustregradeschool.com/employment","2026-11-10",FALSE
@@ -899,8 +867,6 @@
 "K-12","missoula area education coop | school psychologist | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-10",FALSE
 "K-12","missoula county public schools | assistant track coach - sentinel high school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2150","2026-11-17",FALSE
 "K-12","missoula county public schools | crossing guard - russell elementary school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2113","2026-09-29",FALSE
-"K-12","missoula county public schools | custodian - big sky high school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2164","2026-12-10",FALSE
-"K-12","missoula county public schools | girls basketball coach (2 coaches) - cs porter middle school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2163","2026-12-07",FALSE
 "K-12","missoula county public schools | head girls soccer coach - big sky high school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2165","2026-12-10",FALSE
 "K-12","missoula county public schools | mathematics teacher ~ current year only | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2160","2026-12-01",FALSE
 "K-12","missoula county public schools | noon duty - hawthorne elementary school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2159","2026-12-01",FALSE
@@ -908,7 +874,6 @@
 "K-12","missoula county public schools | noon duty - lowell elementary school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2117","2026-09-29",FALSE
 "K-12","missoula county public schools | noon duty - meadow hill middle school - (2) positions | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2132","2026-10-13",FALSE
 "K-12","missoula county public schools | noon duty - washington middle school - (4) positions | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2026","2026-08-18",FALSE
-"K-12","missoula county public schools | paraeducator 1 - title - 2026-2027 cyo - lowell elementary school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2162","2026-12-03",FALSE
 "K-12","missoula county public schools | paraeducator 2 - mcps district - current year only | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2167","2026-12-10",FALSE
 "K-12","missoula county public schools | robotics advisor - cs porter middle school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2071","2026-09-01",FALSE
 "K-12","missoula county public schools | sign language interpreter | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2000","2026-08-18",FALSE
@@ -916,6 +881,7 @@
 "K-12","missoula county public schools | substitute school bus driver | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=1817","2026-08-18",FALSE
 "K-12","missoula county public schools | substitute secretary | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2126","2026-10-06",FALSE
 "K-12","missoula county public schools | substitute teacher / para 2026-27 | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2034","2026-08-18",FALSE
+"K-12","missoula county public schools | wrestling coach - cs porter middle school | https://www.applitrack.com/mcpsmt/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=2168","2026-12-14",FALSE
 "K-12","monforton school district #27 | business manager | https://monfortonschool.org/contact-us/job-openings/","2026-10-27",TRUE
 "K-12","monforton school district #27 | district clerk | https://monfortonschool.org/contact-us/job-openings/","2026-10-27",TRUE
 "K-12","monforton school district #27 | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
@@ -945,7 +911,6 @@
 "K-12","opheim public schools | substitute teacher | https://sites.google.com/site/opheimschool/office","2026-10-27",TRUE
 "K-12","park city schools | substitute teachers | https://www.parkcityschools.org/page/employment-information","2026-09-01",TRUE
 "K-12","park city schools | various substitutes | https://www.parkcityschools.org/page/employment-information","2026-09-01",TRUE
-"K-12","philipsburg school district | elementary school music teacher (primary school and early childhood) / tch00446 | https://www.applitrack.com/pburgsd/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=1957","2026-12-01",FALSE
 "K-12","philipsburg school district | guidance counselor - phillipsburg middle school gr. 6-8- leave replacement (1/4/27-4/30/2027) /gud00010 | https://www.applitrack.com/pburgsd/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=1958","2026-12-03",FALSE
 "K-12","philipsburg school district | school bus aide / bua00007 | https://www.applitrack.com/pburgsd/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=1956","2026-11-26",FALSE
 "K-12","philipsburg school district | substitute bus drivers | https://www.applitrack.com/pburgsd/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=1802","2026-08-25",FALSE
@@ -964,6 +929,7 @@
 "K-12","plevna school district #55 | track coach - high school - head | https://www.plevnacougars.com/o/plevna/page/employment-plevna","2026-11-03",FALSE
 "K-12","plevna school district #55 | track coach - jr. high - asst. | https://www.plevnacougars.com/o/plevna/page/employment-plevna","2026-11-03",FALSE
 "K-12","plevna school district #55 | track coach - jr. high - head | https://www.plevnacougars.com/o/plevna/page/employment-plevna","2026-11-03",FALSE
+"K-12","polson school district | coach - ms basketball girls (7th & 8th grade) | https://polsonschooldistrict23mt.tylerportico.com/tess/citizen/jobs/job-list/cc4e47c0-6f90-4b7b-802c-b52000a10749","2026-12-14",FALSE
 "K-12","polson school district | food services cook | https://polsonschooldistrict23mt.tylerportico.com/tess/citizen/jobs/job-list/d08ca8e2-e40e-4110-a28f-b4eb00ee5a5e","2026-11-03",FALSE
 "K-12","polson school district | speech/language therapist | https://polsonschooldistrict23mt.tylerportico.com/tess/citizen/jobs/job-list/783abd55-07a4-4d3f-a12c-b49b00ab3754","2026-11-03",FALSE
 "K-12","polson school district | substitute | https://polsonschooldistrict23mt.tylerportico.com/tess/citizen/jobs/job-list/7180f91a-01c7-41ec-a88a-b50400a82f1b","2026-11-17",FALSE
@@ -1046,6 +1012,7 @@
 "K-12","roundup school district | assistant track coach | https://www.roundup.k12.mt.us/page/roundup-public-schools-employment","2026-09-22",FALSE
 "K-12","roundup school district | bus aide | https://www.roundup.k12.mt.us/page/roundup-public-schools-employment","2026-09-01",TRUE
 "K-12","roundup school district | custodian/housekeeping | https://www.roundup.k12.mt.us/page/roundup-public-schools-employment","2026-09-01",TRUE
+"K-12","roundup school district | head football coach and staff | https://www.roundup.k12.mt.us/page/roundup-public-schools-employment","2026-12-14",FALSE
 "K-12","roundup school district | kitchen helper - elementary school | https://www.roundup.k12.mt.us/page/roundup-public-schools-employment","2026-10-27",FALSE
 "K-12","roundup school district | pep club advisor | https://www.roundup.k12.mt.us/page/roundup-public-schools-employment","2026-09-01",TRUE
 "K-12","roundup school district | play director & assistant play director | https://www.roundup.k12.mt.us/page/roundup-public-schools-employment","2026-09-01",TRUE
@@ -1094,10 +1061,18 @@
 "K-12","shodair specialty hosp | special education | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
 "K-12","shodair specialty hosp | teacher | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-17",FALSE
 "K-12","sidney public schools | afterschool bus driver | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=514","2026-08-18",FALSE
+"K-12","sidney public schools | boys and girls varsity tennis coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=436","2026-12-14",FALSE
+"K-12","sidney public schools | boys and girls varsity track coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=432","2026-12-14",FALSE
+"K-12","sidney public schools | boys modified track coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=434","2026-12-14",FALSE
 "K-12","sidney public schools | cte – industrial technology education | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-07",FALSE
 "K-12","sidney public schools | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
+"K-12","sidney public schools | girls modified track coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=435","2026-12-14",FALSE
 "K-12","sidney public schools | girls varsity wrestling assistant coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=263","2026-09-15",FALSE
+"K-12","sidney public schools | jv baseball coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=486","2026-12-14",FALSE
+"K-12","sidney public schools | jv softball coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=430","2026-12-14",FALSE
 "K-12","sidney public schools | library media specialist | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=321","2026-08-18",TRUE
+"K-12","sidney public schools | modified baseball coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=427","2026-12-14",FALSE
+"K-12","sidney public schools | modified softball coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=431","2026-12-14",FALSE
 "K-12","sidney public schools | modified wrestling coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=413","2026-09-15",FALSE
 "K-12","sidney public schools | school psychologist | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-09-29",FALSE
 "K-12","sidney public schools | special education | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-09-29",FALSE
@@ -1105,11 +1080,15 @@
 "K-12","sidney public schools | substitute bus driver | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=247","2026-08-18",TRUE
 "K-12","sidney public schools | substitute school nurse rn/lpn | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=509","2026-08-18",FALSE
 "K-12","sidney public schools | substitute teacher /substitute aide/substitute nurse | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=392","2026-08-18",TRUE
+"K-12","sidney public schools | track and field varsity assistant coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=433","2026-12-14",FALSE
+"K-12","sidney public schools | varsity baseball assistant coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=426","2026-12-14",FALSE
+"K-12","sidney public schools | varsity baseball coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=425","2026-12-14",FALSE
+"K-12","sidney public schools | varsity softball assistant coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=429","2026-12-14",FALSE
+"K-12","sidney public schools | varsity softball coach | https://www.applitrack.com/sidney/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=428","2026-12-14",FALSE
 "K-12","smith valley school district #8 | substitute teacher | https://www.smithvalleyschool.org/employment-opportunities","2026-10-27",TRUE
 "K-12","somers lakeside school district 29 | kitchen help team member | https://www.somersdist29.org/page/human-resources","2026-12-10",TRUE
 "K-12","st andrews h s | english | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
 "K-12","st andrews h s | science (broadfield) | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
-"K-12","st charles mission school | cook ii | https://stlabre.hire.trakstar.com/jobs/fk0z286/","2026-11-26",FALSE
 "K-12","st charles mission school | elementary school teacher | https://stlabre.hire.trakstar.com/jobs/fk0p11b/","2026-11-26",FALSE
 "K-12","st charles mission school | scms academic reading intervention specialist | https://stlabre.hire.trakstar.com/jobs/fk0zr2t/","2026-11-26",FALSE
 "K-12","st charles mission school | scms math teacher | https://stlabre.hire.trakstar.com/jobs/fk0zrxl/","2026-11-26",FALSE
@@ -1118,7 +1097,7 @@
 "K-12","st charles mission school | sub teacher - scms | https://stlabre.hire.trakstar.com/jobs/fk0p1ut/","2026-11-26",FALSE
 "K-12","st charles mission school | vocal music instructor | https://stlabre.hire.trakstar.com/jobs/fk0zrxj/","2026-11-26",FALSE
 "K-12","st jude thaddeus school | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
-"K-12","st jude thaddeus school | physical ed | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
+"K-12","st labre indian h s | administrative assistant - major & planned giving | https://stlabre.hire.trakstar.com/jobs/fk0z4on/","2026-12-14",FALSE
 "K-12","st labre indian h s | administrative assistant | https://stlabre.hire.trakstar.com/jobs/fk0ztgo/","2026-11-26",FALSE
 "K-12","st labre indian h s | band teacher hs/ms | https://stlabre.hire.trakstar.com/jobs/fk0pyyo/","2026-11-26",FALSE
 "K-12","st labre indian h s | campus ministry coordinator | https://stlabre.hire.trakstar.com/jobs/fk0p1mn/","2026-11-26",FALSE
@@ -1161,6 +1140,7 @@
 "K-12","st. ignatius school district | salish teacher | https://jobs.redroverk12.com/org/2261/opening/181322","2026-09-01",FALSE
 "K-12","st. ignatius school district | special ed k-12 | https://jobs.redroverk12.com/org/2261/opening/114712","2026-09-01",TRUE
 "K-12","stanford public schools | substitute teachers | https://www.stanfordmtschool.com/page/employment","2026-09-01",TRUE
+"K-12","stevensville public schools | administrative - superintendent | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-14",FALSE
 "K-12","stevensville public schools | athletic coach - high school assistant basketball coach | https://www.applitrack.com/stevensville/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=252","2026-08-18",TRUE
 "K-12","stevensville public schools | custodian - night shift | https://www.applitrack.com/stevensville/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=404","2026-10-13",FALSE
 "K-12","stevensville public schools | elementary paraprofessional | https://www.applitrack.com/stevensville/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=414","2026-12-10",FALSE
@@ -1179,6 +1159,7 @@
 "K-12","stevensville public schools | volunteer middle school assistant coach | https://www.applitrack.com/stevensville/onlineapp/default.aspx?AppliTrackLayoutMode=detail&AppliTrackJobId=285","2026-08-18",FALSE
 "K-12","stillwater/swt grass coop | speech-language pathologist | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
 "K-12","sun river valley school district #24 | administrative - superintendent | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-03",FALSE
+"K-12","sun river valley school district #24 | nurse | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-14",FALSE
 "K-12","sunburst schools | bus drivers | https://www.sunburst.k12.mt.us/page/employment-opportunities","2026-09-01",TRUE
 "K-12","sunburst schools | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-03",FALSE
 "K-12","sunburst schools | substitute teachers | https://www.sunburst.k12.mt.us/page/employment-opportunities","2026-09-01",TRUE
@@ -1227,7 +1208,6 @@
 "K-12","trego school district 53 | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-08-18",FALSE
 "K-12","trego school district 53 | snow removal | https://www.tregoschool.org/about-us/our-staff/employment","2026-08-25",TRUE
 "K-12","trout creek school district #6 | business manager/clerk | https://www.troutcreekeagles.org/apps/pages/index.jsp?uREC_ID=4449487&type=d&pREC_ID=2751220","2026-10-27",TRUE
-"K-12","trout creek school district #6 | elementary curriculum | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-12-10",FALSE
 "K-12","trout creek school district #6 | para-professional | https://www.troutcreekeagles.org/apps/pages/index.jsp?uREC_ID=4449487&type=d&pREC_ID=2751220#cook","2026-10-27",TRUE
 "K-12","trout creek school district #6 | substitute teachers | https://www.troutcreekeagles.org/apps/pages/index.jsp?uREC_ID=4449487&type=d&pREC_ID=2751291&tota11y=true","2026-10-27",TRUE
 "K-12","troy elem / troy h s | coach | https://apps.opi.mt.gov/mtjobsforteachers/frmJobListingPublic.aspx","2026-11-19",FALSE
@@ -1304,8 +1284,11 @@
 "HE","aaniiih nakoda college | kgva 88.1 radio station programmer | https://www.ancollege.edu/_files/ugd/4d0d84_312d6c1231b9438f8267cae1f19c0c1a.pdf","2026-10-06",FALSE
 "HE","aaniiih nakoda college | nactep project assistant | https://www.ancollege.edu/_files/ugd/4d0d84_a118e61e43444d9f8a4fc01ca97752a4.pdf","2026-08-11",TRUE
 "HE","aaniiih nakoda college | nurse education instructor | https://www.ancollege.edu/_files/ugd/4d0d84_2fd55e72abe44861b601a436cf8c636e.pdf","2026-10-06",FALSE
+"HE","blackfeet community college | mental health support specialist | https://bfcc.isolvedhire.com/jobs/1920602","2026-12-14",FALSE
+"HE","blackfeet community college | procurement and asset management specialist | https://bfcc.isolvedhire.com/jobs/1920597","2026-12-14",FALSE
 "HE","carroll college | academic instructional technologist | https://www.carroll.edu/faculty-staff-positions","2026-10-27",FALSE
 "HE","carroll college | area coordinator | https://www.carroll.edu/faculty-staff-positions","2026-08-11",TRUE
+"HE","carroll college | campaign project manager | https://www.carroll.edu/faculty-staff-positions","2026-12-14",FALSE
 "HE","carroll college | collections librarian | https://www.carroll.edu/faculty-staff-positions","2026-10-13",FALSE
 "HE","carroll college | custodian | https://www.carroll.edu/faculty-staff-positions","2026-08-11",TRUE
 "HE","carroll college | founding director, master of educational leadership program | https://www.carroll.edu/faculty-staff-positions","2026-08-11",TRUE
@@ -1318,53 +1301,22 @@
 "HE","carroll college | tenure track position in nursing | https://www.carroll.edu/faculty-staff-positions","2026-10-13",FALSE
 "HE","carroll college | visiting professor of psychology | https://www.carroll.edu/faculty-staff-positions","2026-12-07",FALSE
 "HE","chief dull knife college | human resources manager | https://www.cdkc.edu/wp-content/uploads/HR-Job-Posting-9-2026.docx","2026-09-22",TRUE
-"HE","dawson community college | assistant i track coach | https://www.dawson.edu/file_download/inline/922ccec6-e4bb-4551-a5b8-b5543f01e848","2026-08-11",TRUE
 "HE","dawson community college | bus drivers | https://www.dawson.edu/file_download/9bbae0bf-9a7b-4bfb-9834-20d74e7d82cd","2026-08-11",TRUE
 "HE","dawson community college | faculty - animal-agricultural instructor | https://www.dawson.edu/file_download/e81d06fe-554f-4795-aeab-d9a525d92a9d","2026-08-11",TRUE
 "HE","dawson community college | head coach - volleyball | https://www.dawson.edu/file_download/inline/0bf4f02d-f25e-4d8f-8a02-28b4390081d5","2026-12-07",FALSE
 "HE","dawson community college | hr generalist | https://www.dawson.edu/file_download/inline/335069a2-10e4-4a7d-9b39-95083fb7fa7d","2026-12-10",FALSE
-"HE","flathead valley community college | adjunct instructor, ceramics | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/136900","2026-12-03",FALSE
-"HE","flathead valley community college | adjunct instructor, chemistry | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/38339","2026-08-11",TRUE
-"HE","flathead valley community college | adjunct instructor, clinical skills instructor, medical assisting | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/59644","2026-08-11",TRUE
-"HE","flathead valley community college | adjunct instructor, commercial driver's license | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/133820","2026-11-23",FALSE
-"HE","flathead valley community college | adjunct instructor, communication | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/6749","2026-08-11",TRUE
-"HE","flathead valley community college | adjunct instructor, culinary | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/61479","2026-08-11",TRUE
-"HE","flathead valley community college | adjunct instructor, electrical | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/6759","2026-08-11",TRUE
-"HE","flathead valley community college | adjunct instructor, industrial machine technology | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/50048","2026-08-11",TRUE
-"HE","flathead valley community college | adjunct instructor, lincoln county campus, general education | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/7152","2026-08-11",TRUE
-"HE","flathead valley community college | adjunct instructor, lincoln county campus, history | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/111127","2026-10-06",FALSE
-"HE","flathead valley community college | adjunct instructor, native american studies | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/6838","2026-08-11",TRUE
-"HE","flathead valley community college | adjunct instructor, spanish | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/24751","2026-08-11",TRUE
-"HE","flathead valley community college | adjunct instructor, surveying | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/104735","2026-09-29",FALSE
-"HE","flathead valley community college | adjunct instructor, welding | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/105485","2026-09-29",FALSE
-"HE","flathead valley community college | concurrent enrollment only from any montana high school | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/6727","2026-08-11",TRUE
-"HE","flathead valley community college | custodian iii | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/121271","2026-10-27",FALSE
-"HE","flathead valley community college | executive director of college relations, communications and marketing | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/127049","2026-11-03",FALSE
-"HE","flathead valley community college | executive director, human resources | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/125040","2026-11-03",FALSE
-"HE","flathead valley community college | faculty, arts, jewelry and metalsmithing | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/110695","2026-10-27",FALSE
-"HE","flathead valley community college | faculty, medical laboratory technology | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/139289","2026-12-10",FALSE
-"HE","flathead valley community college | manager, tools | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/132519","2026-11-17",FALSE
-"HE","flathead valley community college | mechanic | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/132644","2026-11-19",FALSE
-"HE","flathead valley community college | proctor | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/133510","2026-11-23",FALSE
-"HE","flathead valley community college | temp, culinary assistant | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/7318","2026-08-11",TRUE
-"HE","flathead valley community college | temp, sign language interpreter | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/7348","2026-08-11",TRUE
-"HE","flathead valley community college | temp, stage tech ii, non-specialized | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/7394","2026-08-11",TRUE
-"HE","flathead valley community college | temp, stage tech iii, specialized | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/7386","2026-08-11",TRUE
-"HE","flathead valley community college | vice president/chief financial officer | https://www.paycomonline.net/v4/ats/web.php/portal/23D9610C7FF62DF6DF80223B0B1ED6E3/jobs/92204","2026-09-01",FALSE
 "HE","fort peck community college | agriculture assistant | https://cdn.prod.website-files.com/68de85d9627927ed05698b64/69160b4cf0be390b6b317f44_Ag-Assistant-Job-Description.pdf","2026-08-11",TRUE
 "HE","fort peck community college | rhtp/chap program coordinator | https://cdn.prod.website-files.com/68de85d9627927ed05698b64/6b11cdb2da1644e26f687999_RHTP%20CHAP%20Coordinator.pdf","2026-12-07",FALSE
 "HE","great falls college msu | adjunct faculty pool - music & art | https://jobs.gfcmsu.edu/postings/2585","2026-10-06",FALSE
 "HE","great falls college msu | adjunct faculty pool | https://jobs.gfcmsu.edu/postings/2561","2026-08-25",FALSE
 "HE","great falls college msu | bookstore & cafe cashier | https://jobs.gfcmsu.edu/postings/2616","2026-11-23",FALSE
 "HE","great falls college msu | clinical adjunct instructor nursing pool | https://jobs.gfcmsu.edu/postings/2552","2026-08-18",FALSE
-"HE","great falls college msu | dental hygiene faculty | https://jobs.gfcmsu.edu/postings/2611","2026-11-19",FALSE
 "HE","great falls college msu | dental hygiene program adjunct (part-time) faculty **updated** | https://jobs.gfcmsu.edu/postings/2551","2026-08-18",FALSE
 "HE","great falls college msu | early learning center teachers pool **updated** | https://jobs.gfcmsu.edu/postings/2558","2026-08-18",FALSE
 "HE","great falls college msu | native american studies adjunct instructor | https://jobs.gfcmsu.edu/postings/2555","2026-08-18",FALSE
-"HE","great falls college msu | nursing faculty | https://jobs.gfcmsu.edu/postings/2599","2026-11-10",FALSE
-"HE","great falls college msu | veterinary technician faculty | https://jobs.gfcmsu.edu/postings/2615","2026-11-23",FALSE
+"HE","great falls college msu | nursing faculty | https://jobs.gfcmsu.edu/postings/2617","2026-12-14",FALSE
+"HE","great falls college msu | vet tech faculty | https://jobs.gfcmsu.edu/postings/2620","2026-12-14",FALSE
 "HE","helena college | aviation maintenance adjunct instructor | https://www.schooljobs.com/careers/ummissoula/jobs/5463983/aviation-maintenance-adjunct-instructor","2026-09-01",FALSE
-"HE","helena college | cosmetology instructor | https://www.schooljobs.com/careers/ummissoula/jobs/5543174/cosmetology-instructor","2026-11-10",FALSE
 "HE","helena college | tutor | https://www.schooljobs.com/careers/ummissoula/jobs/5569106/tutor","2026-12-07",FALSE
 "HE","little big horn college | ag instructor | http://lbhc.edu/sites/default/files/lbhc/humanresources/Ag_Instructor.pdf","2026-08-11",TRUE
 "HE","little big horn college | computer science instructor | http://lbhc.edu/sites/default/files/lbhc/humanresources/Computer_Science_Instructor_Position.pdf","2026-10-20",FALSE
@@ -1373,11 +1325,12 @@
 "HE","miles community college | adjunct faculty opportunities | https://www.milescc.edu/employment/","2026-08-11",TRUE
 "HE","miles community college | learning center instructor – adult education | https://www.milescc.edu/employment/","2026-12-07",FALSE
 "HE","montana state university | academic advisor i or ii | https://jobs.montana.edu/postings/53842","2026-12-03",FALSE
-"HE","montana state university | academic services lead | https://jobs.montana.edu/postings/53895","2026-12-07",FALSE
+"HE","montana state university | academic services lead | https://jobs.montana.edu/postings/53958","2026-12-14",FALSE
 "HE","montana state university | accessible technology support specialist | https://jobs.montana.edu/postings/52989","2026-09-22",FALSE
 "HE","montana state university | accounting instructors for the jake jabs college of business & entrepreneurship non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/53231","2026-10-06",FALSE
 "HE","montana state university | activity class for credit non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/49959","2026-08-11",FALSE
 "HE","montana state university | administrative associate iii | https://jobs.montana.edu/postings/53709","2026-11-17",FALSE
+"HE","montana state university | administrative associate iv, buffalo nations | https://jobs.montana.edu/postings/53950","2026-12-14",FALSE
 "HE","montana state university | admissions evaluator | https://jobs.montana.edu/postings/53761","2026-11-23",FALSE
 "HE","montana state university | agricultural and technology education non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/53378","2026-10-20",FALSE
 "HE","montana state university | agricultural economics & economics non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/50002","2026-08-11",FALSE
@@ -1410,8 +1363,8 @@
 "HE","montana state university | assistant professor of statistics | https://jobs.montana.edu/postings/53663","2026-11-10",FALSE
 "HE","montana state university | assistant professor of structural biology or quantum biochemistry | https://jobs.montana.edu/postings/53315","2026-10-13",FALSE
 "HE","montana state university | assistant professor, cropping system agronomist *havre, mt* | https://jobs.montana.edu/postings/53496","2026-11-03",FALSE
+"HE","montana state university | assistant to the avp of student wellness | https://jobs.montana.edu/postings/53945","2026-12-14",FALSE
 "HE","montana state university | assistant/associate/full professor - nursing | https://jobs.montana.edu/postings/53124","2026-09-29",FALSE
-"HE","montana state university | associate curator of indigenous history | https://jobs.montana.edu/postings/52923","2026-09-15",FALSE
 "HE","montana state university | aviation non-tenure track faculty - gallatin college (applicant pool) | https://jobs.montana.edu/postings/49996","2026-08-11",FALSE
 "HE","montana state university | bookkeeping and business management non-tenure track faculty - gallatin college (applicant pool) | https://jobs.montana.edu/postings/49995","2026-08-11",FALSE
 "HE","montana state university | business operations manager | https://jobs.montana.edu/postings/53833","2026-12-03",FALSE
@@ -1444,7 +1397,7 @@
 "HE","montana state university | developmental math non-tenure track faculty - gallatin college (applicant pool) | https://jobs.montana.edu/postings/49987","2026-08-11",FALSE
 "HE","montana state university | developmental writing non-tenure track faculty - gallatin college (applicant pool) | https://jobs.montana.edu/postings/49988","2026-08-11",FALSE
 "HE","montana state university | director of marketing | https://jobs.montana.edu/postings/53772","2026-11-26",FALSE
-"HE","montana state university | director of master of science in science education and cls teacher programs | https://jobs.montana.edu/postings/53883","2026-12-07",FALSE
+"HE","montana state university | director of master of science in science education and cls teacher programs | https://jobs.montana.edu/postings/53947","2026-12-14",FALSE
 "HE","montana state university | director of office of fellowship advising | https://jobs.montana.edu/postings/53940","2026-12-10",FALSE
 "HE","montana state university | director, mcnair scholars program | https://jobs.montana.edu/postings/53795","2026-11-26",FALSE
 "HE","montana state university | director, writing center | https://jobs.montana.edu/postings/52849","2026-09-07",FALSE
@@ -1454,6 +1407,7 @@
 "HE","montana state university | ehhd grant support coordinator | https://jobs.montana.edu/postings/53898","2026-12-10",FALSE
 "HE","montana state university | electrical & computer engineering non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/50006","2026-08-11",FALSE
 "HE","montana state university | equine ntt instructor/assistant foreman | https://jobs.montana.edu/postings/52182","2026-08-11",FALSE
+"HE","montana state university | executive assistant to the office of the vp for extension and state relations | https://jobs.montana.edu/postings/53961","2026-12-14",FALSE
 "HE","montana state university | executive director, qcore | https://jobs.montana.edu/postings/53482","2026-10-27",FALSE
 "HE","montana state university | executive vice president for academic affairs and provost | https://jobs.montana.edu/postings/53481","2026-10-27",FALSE
 "HE","montana state university | extension agent - family and consumer sciences and 4-h youth development - lewis and clark county | https://jobs.montana.edu/postings/53936","2026-12-10",FALSE
@@ -1469,7 +1423,6 @@
 "HE","montana state university | farm operations manager - western triangle agricultural research center (conrad, mt) | https://jobs.montana.edu/postings/53801","2026-11-26",FALSE
 "HE","montana state university | field research assistant ii | https://jobs.montana.edu/postings/53666","2026-11-17",FALSE
 "HE","montana state university | fill-in clinical laboratory scientist | https://jobs.montana.edu/postings/53921","2026-12-10",FALSE
-"HE","montana state university | finance director | https://jobs.montana.edu/postings/53732","2026-11-19",FALSE
 "HE","montana state university | finance instructors for the jake jabs college of business & entrepreneurship non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/53244","2026-10-13",FALSE
 "HE","montana state university | financial associate | https://jobs.montana.edu/postings/53623","2026-11-10",FALSE
 "HE","montana state university | fire alarm technician | https://jobs.montana.edu/postings/53927","2026-12-10",FALSE
@@ -1500,7 +1453,6 @@
 "HE","montana state university | interior design non-tenure track faculty - gallatin college (applicant pool) | https://jobs.montana.edu/postings/49985","2026-08-11",FALSE
 "HE","montana state university | japanese non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/50038","2026-08-11",FALSE
 "HE","montana state university | lab manager | https://jobs.montana.edu/postings/53640","2026-11-10",FALSE
-"HE","montana state university | laborer | https://jobs.montana.edu/postings/53703","2026-11-17",FALSE
 "HE","montana state university | land resources & environmental sciences non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/50050","2026-08-11",FALSE
 "HE","montana state university | law enforcement academy, non-tenure track faculty - gallatin college (applicant pool) | https://jobs.montana.edu/postings/50145","2026-08-11",FALSE
 "HE","montana state university | leadership fellows non-tenure track faculty | https://jobs.montana.edu/postings/51221","2026-08-11",FALSE
@@ -1535,10 +1487,9 @@
 "HE","montana state university | postdoctoral research associate - winter pea agronomic research *huntley/billings, mt* | https://jobs.montana.edu/postings/53789","2026-11-26",FALSE
 "HE","montana state university | postdoctoral researcher - thin film deposition & characterization for quantum applications | https://jobs.montana.edu/postings/53926","2026-12-10",FALSE
 "HE","montana state university | postdoctoral researcher | https://jobs.montana.edu/postings/53156","2026-10-06",FALSE
-"HE","montana state university | postdoctoral researcher | https://jobs.montana.edu/postings/53250","2026-10-13",FALSE
 "HE","montana state university | postdoctoral researcher | https://jobs.montana.edu/postings/53923","2026-12-10",FALSE
+"HE","montana state university | postdoctoral researcher | https://jobs.montana.edu/postings/53954","2026-12-14",FALSE
 "HE","montana state university | preschool teacher (fixed term) | https://jobs.montana.edu/postings/53726","2026-11-19",FALSE
-"HE","montana state university | program and operations coordinator | https://jobs.montana.edu/postings/53776","2026-11-26",FALSE
 "HE","montana state university | program coordinator | https://jobs.montana.edu/postings/53605","2026-11-10",FALSE
 "HE","montana state university | program coordinator ii– health professions resource center | https://jobs.montana.edu/postings/53583","2026-11-10",FALSE
 "HE","montana state university | project engineer i | https://jobs.montana.edu/postings/53808","2026-11-26",FALSE
@@ -1546,8 +1497,7 @@
 "HE","montana state university | psychologist | https://jobs.montana.edu/postings/53884","2026-12-07",FALSE
 "HE","montana state university | psychology non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/50011","2026-08-11",FALSE
 "HE","montana state university | registered dietitian nutritionist | https://jobs.montana.edu/postings/53942","2026-12-10",FALSE
-"HE","montana state university | registered nurse | https://jobs.montana.edu/postings/53599","2026-11-10",FALSE
-"HE","montana state university | research associate - sustainable cropping systems | https://jobs.montana.edu/postings/53931","2026-12-10",FALSE
+"HE","montana state university | research associate - sustainable cropping systems | https://jobs.montana.edu/postings/53948","2026-12-14",FALSE
 "HE","montana state university | research associate | https://jobs.montana.edu/postings/53786","2026-11-26",FALSE
 "HE","montana state university | senior employee relations specialist | https://jobs.montana.edu/postings/53922","2026-12-10",FALSE
 "HE","montana state university | senior technology manager | https://jobs.montana.edu/postings/53588","2026-11-10",FALSE
@@ -1566,7 +1516,6 @@
 "HE","montana state university | weekend assistant customer service manager | https://jobs.montana.edu/postings/53854","2026-12-07",FALSE
 "HE","montana state university | welding technology non-tenure track faculty - gallatin college (applicant pool) | https://jobs.montana.edu/postings/49989","2026-08-11",FALSE
 "HE","montana state university | women’s gender and sexuality studies non-tenure track faculty (applicant pool) | https://jobs.montana.edu/postings/50012","2026-08-11",FALSE
-"HE","montana state university billings | assistant director of conferencing & events | https://employment.msubillings.edu/postings/7859","2026-11-17",FALSE
 "HE","montana state university billings | assistant or associate professor of criminal justice | https://employment.msubillings.edu/postings/7841","2026-11-03",FALSE
 "HE","montana state university billings | assistant professor of communication | https://employment.msubillings.edu/postings/7834","2026-11-03",FALSE
 "HE","montana state university billings | assistant professor of english, writing, and composition | https://employment.msubillings.edu/postings/7821","2026-10-06",FALSE
@@ -1583,10 +1532,8 @@
 "HE","montana state university billings | financial aid specialist ii | https://employment.msubillings.edu/postings/7875","2026-12-07",FALSE
 "HE","montana state university billings | head women's volleyball coach | https://employment.msubillings.edu/postings/7871","2026-12-03",FALSE
 "HE","montana state university billings | housing and residence life - night watch | https://employment.msubillings.edu/postings/7860","2026-11-17",FALSE
-"HE","montana state university billings | lead custodian | https://employment.msubillings.edu/postings/7879","2026-12-10",FALSE
-"HE","montana state university billings | parking enforcement officer | https://employment.msubillings.edu/postings/7851","2026-11-17",FALSE
+"HE","montana state university billings | parking enforcement officer | https://employment.msubillings.edu/postings/7883","2026-12-14",FALSE
 "HE","montana state university billings | part time faculty | https://employment.msubillings.edu/postings/7601","2026-08-11",FALSE
-"HE","montana state university billings | police patrol officer | https://employment.msubillings.edu/postings/7856","2026-11-17",FALSE
 "HE","montana state university billings | transportation instructor | https://employment.msubillings.edu/postings/7426","2026-08-11",TRUE
 "HE","montana state university-northern | adjunct instructor of nursing | https://jobs.msun.edu/postings/2635","2026-08-11",FALSE
 "HE","montana state university-northern | assistant or associate professor of nursing, tenure track | https://jobs.msun.edu/postings/2698","2026-09-01",FALSE
@@ -1615,6 +1562,7 @@
 "HE","montana tech | groundwater modeler hydrogeologist | https://montanatechuniversity.applytojob.com/apply/xB4QiY4x1M/Groundwater-Modeler-Hydrogeologist","2026-08-11",TRUE
 "HE","montana tech | head golf coach | https://montanatechuniversity.applytojob.com/apply/qNlL4s9c5g/Head-Golf-Coach","2026-10-13",FALSE
 "HE","montana tech | interdisciplinary postdoctoral opportunities (open pool) | https://montanatechuniversity.applytojob.com/apply/AXgZ48saLG/Interdisciplinary-Postdoctoral-Opportunities-Open-Pool","2026-08-11",TRUE
+"HE","montana tech | personnel officer | https://montanatechuniversity.applytojob.com/apply/C53a3i2a7r/Personnel-Officer","2026-12-14",FALSE
 "HE","montana tech | trio talent search coordinator | https://montanatechuniversity.applytojob.com/apply/gHMzNxeyUU/TRIO-Talent-Search-Coordinator","2026-11-19",FALSE
 "HE","rocky mountain college | admissions counselor | https://rocky.edu/employment/opportunities/admissions-counselor/","2026-08-11",TRUE
 "HE","rocky mountain college | airframe & powerplant certified mechanic with (i/ a) inspection authorization | https://rocky.edu/employment/opportunities/airframe-powerplant-certified-mechanic-with-i-a-inspection-authorization/","2026-08-11",TRUE
@@ -1661,6 +1609,7 @@
 "HE","university of montana | client partner, human resource services | https://www.schooljobs.com/careers/ummissoula/jobs/5569718/client-partner-human-resource-services","2026-12-07",FALSE
 "HE","university of montana | clinical assistant or associate professor of medicine, family medicine residency of western montana | https://apply.interfolio.com/184653","2026-11-23",FALSE
 "HE","university of montana | clinical lab specialist i (on-call), curry health center | https://www.schooljobs.com/careers/ummissoula/jobs/5136995/clinical-lab-specialist-i-on-call-curry-health-center","2026-09-22",FALSE
+"HE","university of montana | clinical physical therapist (musculoskeletal emphasis), college of health | https://www.schooljobs.com/careers/ummissoula/jobs/5575479/clinical-physical-therapist-musculoskeletal-emphasis-college-of-health","2026-12-14",FALSE
 "HE","university of montana | communications coordinator and program manager, mansfield center | https://www.schooljobs.com/careers/ummissoula/jobs/5564733/communications-coordinator-and-program-manager-mansfield-center","2026-12-03",FALSE
 "HE","university of montana | dean, mansfield library | https://apply.interfolio.com/193510","2026-11-23",FALSE
 "HE","university of montana | dental assistant, curry health center | https://www.schooljobs.com/careers/ummissoula/jobs/5545938/dental-assistant-curry-health-center","2026-11-10",FALSE
@@ -1672,13 +1621,13 @@
 "HE","university of montana | director of technical assistance, independent living training and technical assistance center | https://www.schooljobs.com/careers/ummissoula/jobs/5479374/director-of-technical-assistance-independent-living-training-and-technical-assis","2026-09-15",FALSE
 "HE","university of montana | dishwasher, um campus dining | https://www.schooljobs.com/careers/ummissoula/jobs/5558186/dishwasher-um-campus-dining","2026-11-23",FALSE
 "HE","university of montana | grant and contract officer, office of sponsored programs | https://www.schooljobs.com/careers/ummissoula/jobs/5357486/grant-and-contract-officer-office-of-sponsored-programs","2026-09-22",FALSE
+"HE","university of montana | head coach, women's soccer | https://www.schooljobs.com/careers/ummissoula/jobs/5578221/head-coach-womens-soccer","2026-12-14",FALSE
 "HE","university of montana | human resource associate, human resource services | https://www.schooljobs.com/careers/ummissoula/jobs/5546703/human-resource-associate-human-resource-services","2026-12-07",FALSE
 "HE","university of montana | hvac journeyman, um housing | https://www.schooljobs.com/careers/ummissoula/jobs/5518608/hvac-journeyman-um-housing","2026-10-20",FALSE
 "HE","university of montana | hvac technician, facilities services | https://www.schooljobs.com/careers/ummissoula/jobs/5222674/hvac-technician-facilities-services","2026-08-11",TRUE
 "HE","university of montana | journeyman plumber, um housing | https://www.schooljobs.com/careers/ummissoula/jobs/5220991/journeyman-plumber-um-housing","2026-08-18",FALSE
 "HE","university of montana | lodge facilities manager, um campus dining | https://www.schooljobs.com/careers/ummissoula/jobs/5530950/lodge-facilities-manager-um-campus-dining","2026-10-27",FALSE
 "HE","university of montana | membership and volunteer manager, broadcast media-montana public radio | https://www.schooljobs.com/careers/ummissoula/jobs/5564872/membership-and-volunteer-manager-broadcast-media-montana-public-radio","2026-12-03",FALSE
-"HE","university of montana | middle school program manager, mt aims | https://www.schooljobs.com/careers/ummissoula/jobs/5566370/middle-school-program-manager-mt-aims","2026-12-07",FALSE
 "HE","university of montana | museum program coordinator, spectrum | https://www.schooljobs.com/careers/ummissoula/jobs/5551816/museum-program-coordinator-spectrum","2026-11-17",FALSE
 "HE","university of montana | post-award services manager, office of sponsored programs | https://www.schooljobs.com/careers/ummissoula/jobs/5564537/post-award-services-manager-office-of-sponsored-programs","2026-12-03",FALSE
 "HE","university of montana | postdoctoral research associate in aquatic and fire ecology | https://apply.interfolio.com/197221","2026-12-03",FALSE
