@@ -185,7 +185,10 @@ test_that("Data_Coverage is carried through to combined_map_data, Full for real-
   # carry their own label instead.
   # A district whose board refused automated requests carries edjobs::BLOCKED_COVERAGE (edjobs 0.160.0;
   # first seen in the rehearsal of 2026-12-05, so the 12-07 run would have failed here).
-  expect_true(all(k12$Data_Coverage %in% c("Full", "Partial", env$OPI_ONLY_COVERAGE, edjobs::BLOCKED_COVERAGE)))
+  # A board whose robots.txt disallows readers carries MT_ROBOTS_COVERAGE (state_config.R, edjobs 0.201.0; first in
+  # the 12-14 run's data).
+  expect_true(all(k12$Data_Coverage %in% c("Full", "Partial", env$OPI_ONLY_COVERAGE, edjobs::BLOCKED_COVERAGE,
+                                           MT_ROBOTS_COVERAGE)))
   # A registry district carries it only when it has no board of its own (Platform "OPIOnly", e.g. Ulm).
   opi_only <- k12[k12$Data_Coverage == env$OPI_ONLY_COVERAGE, ]
   reg <- read.csv(here::here("k12_district_registry.csv"), stringsAsFactors = FALSE)

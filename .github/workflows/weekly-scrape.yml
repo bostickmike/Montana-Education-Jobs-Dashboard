@@ -41,7 +41,7 @@ permissions:
 
 jobs:
   weekly:
-    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.202.0
+    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.202.1
     with:
       # presence.yml runs only by hand since December 2026: don't flag its branch as stale.
       presence_scheduled: false
