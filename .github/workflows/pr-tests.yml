@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   test:
-    uses: bostickmike/edjobs/.github/workflows/pr-tests.yml@v0.202.1
+    uses: bostickmike/edjobs/.github/workflows/pr-tests.yml@v0.203.0
