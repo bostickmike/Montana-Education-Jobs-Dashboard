@@ -223,7 +223,7 @@ tryCatch({
                                         read_k12_registry(),
                                         MT_CCD_LEA_MAP)
   xw_new$CCD_Year <- rep(as.character(ccd_latest$year), nrow(xw_new))
-  write_reference_file(xw_new, crosswalk_path, retrieved_source = "Urban CCD")
+  write_reference_file(xw_new, crosswalk_path, retrieved_source = "NCES CCD")
 }, error = function(e) message("District crosswalk refresh failed: ", conditionMessage(e)))
 district_crosswalk <- read.csv(crosswalk_path, stringsAsFactors = FALSE, colClasses = c(LEAID = "character"))
 ```
