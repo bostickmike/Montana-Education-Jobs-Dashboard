@@ -3,7 +3,7 @@
 "Winnett Public Schools","^Certified Positions Open:$","^Teacher Application Requirements:$","","","^(Certified|Classified|Coaching) Positions Open:$|Application( Form)?$|^[0-9]{4}-[0-9]{4} School Year$|^#block-"," - .*$","",""
 "Gallatin Gateway School","ALWAYS HIRING FOR THE FOLLOWING","^EMPLOYMENT APPLICATION$","","","","","",""
 "Jefferson High School","^For .* School Year$|^Open Positions","^Questions[?]|^Employment Information","","","\.docx?\b|\.pdf\b|Informational Page|Open Coaching Positions","^[* ]+","",""
-"Brockton School District","^Current Job Openings","^Employment Applications|^To apply for any of the job openings above","^(?:Position:\s*)?(.+?)(?:\s+Duties:.*)?$","","","","",""
+"Brockton School District","^Current Job Openings","^Employment Applications|^To apply for any of the job openings above","^(?:Position:\s*(?=\S)|(?=[^:]*\b(?:teachers?|drivers?|maintenance|custodians?|cooks?|food service|aides?|para\w*|coach(?:es)?|secretary|clerk|principal|superintendent|counselor|librarian|nurse|tutors?|substitutes?)\b[^:]*$)(?!Business Manager/District Clerk$))(.+?)(?:\s+Duties:.*)?$","","","","",""
 "Hysham Public Schools","^See below for current openings","^To apply, fill out","","^Lightbox Page$","","","",""
 "Bigfork School District 38","^Certified Job Openings","^EEO:","","^BIGFORK SCHOOL DISTRICT NO\. 38$","","","^Salary ranging|^Rate of pay",""
 "Clinton School District #32","","","^Clinton School is looking for (?:an? )?(.+?)(?= for | to |[.]|$)","","","","Daily rate",""

@@ -34,6 +34,8 @@ Each dataset is accessible via the **Data** tab in the interactive web dashboard
 | **Recent Postings (every role)** | `k12_recent_postings.csv`, `he_recent_postings.csv` | Every role's postings in the latest update of each of the last two weeks, only the columns compared; the dashboard's New This Week. | Posting level | Weekly |
 | **County Public School Pay** | `qcew_county_school_pay.csv` | Average annual pay and employment of public school (local government, NAICS 6111) employees by county, all roles together. | County level | Annual |
 | **District Towns** | `district_towns.csv` | The town of each district's office and of its schools, from CCD; gives a posting with no stated place its district's town when all its schools are in one town. | District | Annual |
+| **Job Boards Not Read** | `boards_not_read.csv` | Job boards the dashboard does not read, or reads in part, with the reason and a link. Shown on the Data tab. | Board | Weekly |
+| **NCES District Directory** | `ccd_districts.csv` | The state's school districts and agencies from NCES's district files: office location, enrollment and teacher FTE. | District | Annual |
 | **Source Retrieval Dates** | `source_retrieved_dates.csv` | When each outside data source was last fetched successfully. | Source level | Weekly |
 | **Listing Durations** | `listing_durations_k12.csv`, `listing_durations_he.csv` | One row per posting with how long it was listed: start, end, days listed, how the listing stands, and whether it counts toward the Kaplan-Meier medians. Read by the Listing Duration tabs once they show durations. | Posting level | Weekly |
 | **Data Dictionary & Codebook** | `data_dictionary.csv` | Machine-readable column definitions, types, and primary source authorities across all files. | Variable level | Static / Maintained |
@@ -534,3 +536,35 @@ One row per posting with how long it was listed: start, end, days listed, how th
 | `Listing` | Categorical | This dashboard: posting spells | How the listing stands: still listed, no longer listed, filled/canceled/under review (board says), closed (its page says), or an ending not counted. |
 | `Standing` | Logical | This dashboard: posting spells | TRUE for standing ads and pools (always-open listings such as substitute or adjunct pools); hidden in the tab's table unless asked. |
 | `In_Durations` | Logical | This dashboard: posting spells | TRUE when the posting counts toward the Kaplan-Meier medians (not a standing ad or pool, not on a board unchanged 12+ weeks, not already up when its board was first read, not an indistinguishable same-title posting). |
+
+### Z. Job Boards Not Read (`boards_not_read.csv`)
+
+Job boards the dashboard does not read, or reads in part, with the reason and a link. Shown on the Data tab.
+
+| Column Name | Data Type | Source Authority | Description |
+| :--- | :--- | :--- | :--- |
+| `Name` | String | This dashboard: source registries | District, school or college whose job board is not read, or is read in part. |
+| `Sector` | Categorical | This dashboard: source registries | K-12 or Higher education. |
+| `Reason` | String | This dashboard: source registries | Why the board is not read, or which part of it is read. |
+| `Link` | String | This dashboard: source registries | The employer's own job page; blank when there is none. |
+
+### [. NCES District Directory (`ccd_districts.csv`)
+
+The state's school districts and agencies from NCES's district files: office location, enrollment and teacher FTE.
+
+| Column Name | Data Type | Source Authority | Description |
+| :--- | :--- | :--- | :--- |
+| `leaid` | String (7 digits) | NCES Common Core of Data (nces.ed.gov/ccd) | NCES district id; matches the registry's NCES_LEAID. |
+| `lea_name` | String | NCES Common Core of Data (nces.ed.gov/ccd) | District or agency name as NCES lists it. |
+| `fips` | Integer | NCES Common Core of Data (nces.ed.gov/ccd) | State FIPS code the agency is filed under (59 for Bureau of Indian Education schools). |
+| `state_location` | String | NCES Common Core of Data (nces.ed.gov/ccd) | State the agency is located in. |
+| `agency_type` | Integer | NCES Common Core of Data (nces.ed.gov/ccd) | NCES agency type code (LEA_TYPE). |
+| `number_of_schools` | Numeric | NCES Common Core of Data (nces.ed.gov/ccd) | Operational schools in the agency. |
+| `city_location` | String | NCES Common Core of Data (nces.ed.gov/ccd) | Town of the agency's office. |
+| `county_name` | String | NCES EDGE district geocodes | County of the agency's office; blank when the geocode file has no row for it. |
+| `latitude` | Numeric | NCES EDGE district geocodes | Latitude of the agency's office. |
+| `longitude` | Numeric | NCES EDGE district geocodes | Longitude of the agency's office. |
+| `enrollment` | Numeric | NCES Common Core of Data (nces.ed.gov/ccd) | Students enrolled, adult education left out. |
+| `teachers_total_fte` | Numeric | NCES Common Core of Data (nces.ed.gov/ccd) | Teachers, in full-time equivalents. |
+| `CCD_Year` | Integer | NCES Common Core of Data (nces.ed.gov/ccd) | First calendar year of the school year the rows describe (2025 is 2025-26). |
+| `CCD_Files` | String | NCES Common Core of Data (nces.ed.gov/ccd) | NCES file names the rows were built from; a new download happens only when NCES lists different files. |

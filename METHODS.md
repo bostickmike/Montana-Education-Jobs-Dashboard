@@ -8,7 +8,7 @@ covers the choices behind them and their limits.
 
 - **Postings, not vacancies.** A posting is one job advertisement listed on a board when the dashboard read it. A
   district can advertise one job twice, or keep an ad up after the job is filled; a vacancy can go unadvertised.
-- **K-12:** the job boards of 202 Montana public school districts, read directly, plus the Office of Public
+- **K-12:** the job boards of 186 Montana public school districts, read directly, plus the Office of Public
   Instruction's statewide board, [Jobs for Teachers](https://apps.opi.mt.gov/mtjobsforteachers/). Montana has about 398 districts; many small ones have no job
   board of their own and post only on OPI.
 - **Higher education:** the job boards of 23 colleges and universities. Four of them (Highlands College, Helena
@@ -170,8 +170,8 @@ and their HE counterparts), not yet on the dashboard:
   otherwise the first update that found it. A posting already listed the first time the dashboard read its board has
   an unknown start (*left-censored*).
 - **End:** a posting counts as ended only when its board was read successfully in the next update and it was gone. If
-  the board failed or moved, the end is unknown (*censored*). From December 2026, on boards the daily presence check
-  reads (AppliTrack, SchoolSpring, Red Rover, Tyler Portico), the end is dated to the day: between the last day the
+  the board failed or moved, the end is unknown (*censored*). Where the daily check that
+  ran until December 2026 covered the board (AppliTrack, SchoolSpring, Red Rover, Tyler Portico), the end is dated to the day: between the last day the
   daily check saw the posting and the next day it read the board (`End_Precision`).
 - **Left out of the medians, but kept in the files:** standing ads and pools ("Substitute Teachers", always
   hiring), boards that stopped changing (frozen), same-title postings that can't be told apart, unknown starts, and
@@ -191,8 +191,8 @@ District and college context comes from public sources, joined by NCES or IPEDS 
 - [IPEDS](https://nces.ed.gov/ipeds/): faculty pay and count, enrollment, staff pay; Federal Student Aid: Pell share.
 - BLS [OEWS](https://www.bls.gov/oes/) and [QCEW](https://www.bls.gov/cew/): regional pay by role, county school pay.
 
-CCD, IPEDS and Federal Student Aid figures come through the
-[Urban Institute Education Data Portal](https://educationdata.urban.org). The Data tab lists when each was last retrieved.
+District staff and enrollment are read from NCES's own files. School lunch, IPEDS and Federal Student Aid figures come
+through the [Urban Institute Education Data Portal](https://educationdata.urban.org). The Data tab lists when each was last retrieved.
 
 A blank means the source has no figure (suppressed for small districts, or not reported), not that the dashboard
 skipped it. When a source fails in a update, the previous update's values are kept rather than blanked.

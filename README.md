@@ -19,7 +19,7 @@ A port of the [Wyoming Education Jobs Dashboard](https://github.com/bostickmike/
 
 ## Data sources
 
-K-12 reads 202 district job boards directly, plus OPI's statewide feed. The registry lists 206 districts: 4 of them have no board of their own, so their postings come from OPI. Montana has about 398 legally separate districts, many of them elementary and high-school districts that share one board (see `RESEARCH_NOTES.md`). Higher ed covers 23 institutions (19 independently scraped, plus Highlands College, Helena College, University of Montana Western, and Missoula College, which ride a parent institution's shared job board and are attributed per-posting to their own real institution rather than getting their own scrape target). The job-board platforms (`k12_district_registry.csv` / `he_institution_registry.csv`) are AppliTrack, SchoolSpring, Red Rover, TedK12, Tyler Portico, Paycom, BambooHR, JazzHR, NEOGOV, PeopleAdmin, Interfolio (University of Montana's faculty jobs), ADP Workforce Now and isolved Hire. Districts and colleges with no job-board platform are read from their own websites (`misc_district_scrapers.R` / `misc_college_scrapers.R`).
+K-12 reads 186 district job boards directly, plus OPI's statewide feed. The registry lists 206 districts. The other 20 are covered only through OPI: 4 have no board of their own, 13 have boards that refused the dashboard's requests and are no longer requested, and 3 have sites whose robots.txt asks automated readers not to read them. The Data tab lists every board not read, or read in part. Since December 2026, Judith Gap's own board (one of the 186) and Flathead Valley Community College's Paycom board have returned nothing, because robots.txt disallows the requests their readers make; Judith Gap's postings on OPI are still counted. Montana has about 398 legally separate districts, many of them elementary and high-school districts that share one board (see `RESEARCH_NOTES.md`). Higher ed covers 23 institutions (19 independently scraped, plus Highlands College, Helena College, University of Montana Western, and Missoula College, which ride a parent institution's shared job board and are attributed per-posting to their own real institution rather than getting their own scrape target). Four of them (Montana State University, MSU Billings, MSU-Northern and Great Falls College) are read in part: their public PeopleAdmin feed gives titles, links and dates, but not pay or closing dates. The job-board platforms (`k12_district_registry.csv` / `he_institution_registry.csv`) are AppliTrack, SchoolSpring, Red Rover, TedK12, Tyler Portico, Paycom, BambooHR, JazzHR, NEOGOV, PeopleAdmin, Interfolio (University of Montana's faculty jobs), ADP Workforce Now and isolved Hire. Districts and colleges with no job-board platform are read from their own websites (`misc_district_scrapers.R` / `misc_college_scrapers.R`).
 
 Many small districts run their websites on a school website system. Of the registry's 206 districts, 53 are on Apptegy (44 `Apptegy`, 7 `ApptegyPageBuilder`, 2 `ApptegyBespoke` with readers of their own), as is one college (Stone Child College); 19 are on Google Sites, 12 on CyberSchool (`CyberSchool`, `CyberSchoolText`), 12 on Finalsite, 7 on WordPress, 5 on Edlio and 5 on Joomla. Apptegy pages show no postings to a plain web request, so a headless Chrome opens them during each update. Each website family has one reader in edjobs (for example `fetch_apptegy_postings()`), and each district's list rules are in the registry's `List_Start` / `List_Stop` / `List_Skip` columns.
 
@@ -28,7 +28,7 @@ Many small districts run their websites on a school website system. Of the regis
 | K-12 job postings | Each covered district's own job board, plus OPI's statewide "Jobs for Teachers" feed; direct-board duplicates are reconciled at the posting level |
 | Higher ed job postings | Each institution's own job board (see platform list above) |
 | K-12 teacher salary | Montana Dept. of Labor & Industry's annual "Teacher Compensation Report" (9 regional PDFs) — reports average salary and 10th/90th percentile bands, not a base-salary figure; Montana has no public source for superintendent salaries (Wyoming's WSBA publishes them) |
-| K-12 teacher staffing (for vacancy rate) | NCES Common Core of Data (CCD), via the [Urban Institute Education Data Portal](https://educationdata.urban.org) |
+| K-12 teacher staffing (for vacancy rate) | NCES Common Core of Data (CCD), from [NCES's own files](https://nces.ed.gov/ccd/files.asp) |
 | K-12 per-district finance | OPI's own published financial data files — real General Fund (day-to-day operating budget) expenditure per district, a data category Montana has that Wyoming's dashboard doesn't |
 | Higher ed faculty salary | IPEDS (federal Integrated Postsecondary Education Data System), via the Urban Institute Education Data Portal |
 | Higher ed faculty staffing (for vacancy rate) | IPEDS, same source |
@@ -41,7 +41,7 @@ MT DLI publishes only the current year's Teacher Compensation Report with no pub
 
 ### K-12 coverage and scope
 
-The K-12 Jobs Table combines 202 district job boards read directly with OPI's statewide Jobs for Teachers feed. Its `Source` column/export explicitly labels OPI rows. OPI is a valuable statewide source, but this project has not independently established its publication rules or coverage as a complete census of Montana vacancies. An absent posting therefore does not establish that no vacancy exists.
+The K-12 Jobs Table combines 186 district job boards read directly with OPI's statewide Jobs for Teachers feed. Its `Source` column/export explicitly labels OPI rows. OPI is a valuable statewide source, but this project has not independently established its publication rules or coverage as a complete census of Montana vacancies. An absent posting therefore does not establish that no vacancy exists.
 
 Each OPI posting's own page names its district, so OPI postings at districts this dashboard doesn't scrape directly also appear on the Map and in the Districts directory, badged "Postings via OPI's statewide board", with the same CCD, salary, finance and Census context where those sources cover them. Private and tribal schools, co-ops and other employers outside the public district list appear in the Jobs table only.
 
@@ -65,7 +65,7 @@ These only report (in a rolling "Scraper drift check" GitHub issue), so one find
 - OPI cross-check: OPI postings the district scrapes missed, empty scrapes, and districts worth adopting.
 - A rebuild from the raw archives must reproduce the committed files; the run is checked against `run_expectations.csv`; and a meta-check reports any of these steps that crashed.
 
-Two smaller workflows: `presence.yml` records once a day which postings the platform boards and OPI's list carry (list pages only): it gives the Jobs table's "Last seen on its board" and, from December 2026, dates a posting's end to the day on the boards it reads (see METHODS.md), and `upkeep.yml` keeps the schedule from being switched off by GitHub's 60-day inactivity rule and warns before a token expires.
+Two smaller workflows: `presence.yml` records which postings the platform boards and OPI's list carry (list pages only). It ran daily from 2026-11-14 to December 2026 and now runs only when started by hand; its records still date some postings' last sighting and end to the day (see METHODS.md). `upkeep.yml` keeps the schedule from being switched off by GitHub's 60-day inactivity rule and warns before a token expires.
 
 ## Repository layout
 
@@ -137,8 +137,12 @@ testthat::test_dir("tests/testthat")
 | Wyoming | [live](https://bostickmike-wyoming-education-jobs-dashboard.share.connect.posit.cloud) | [bostickmike/Wyoming-Education-Jobs-Dashboard](https://github.com/bostickmike/Wyoming-Education-Jobs-Dashboard) |
 | Utah | [live](https://bostickmike-utah-education-jobs-dashboard.share.connect.posit.cloud) (since 2026-12-10) | [bostickmike/Utah-Education-Jobs-Dashboard](https://github.com/bostickmike/Utah-Education-Jobs-Dashboard) |
 
-All three run on [edjobs](https://github.com/bostickmike/edjobs). The plan is to add more Mountain West states, then
-work toward national coverage.
+All three run on [edjobs](https://github.com/bostickmike/edjobs). Day-to-day upkeep is described in edjobs's
+[MAINTAINING.md](https://github.com/bostickmike/edjobs/blob/main/MAINTAINING.md).
+
+## How to cite
+
+> Bostick, M. (2026). *Montana Education Jobs Dashboard: Longitudinal Staffing Demand, Compensation, and Socioeconomic Context.* https://github.com/bostickmike/Montana-Education-Jobs-Dashboard
 
 ## Licensing
 

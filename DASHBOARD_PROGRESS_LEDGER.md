@@ -2157,6 +2157,15 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   check. Dashboard, README and METHODS text say weekly; "Last seen" says the daily check ran until December 2026.
   Data-quality test: `MT_ROBOTS_COVERAGE` added to the allowed Data_Coverage values (the 12-14 run, 49380874887,
   failed there: 0.201.0's tier for Broadview, Canyon Creek and Sun River Valley wasn't in the list).
+- [x] Docs brought up to date (2026-12-16): README counts checked against the registries: 186 K-12 boards read directly (was 202: 13 Paused, 3 RobotsTxt and 4 OPI-only rows counted as read). Weekly updates, presence
+  check by hand only, and district CCD data from NCES's own files. Expansion plans removed; "How to cite" added. Also
+  the Data tab's data dictionary and its manifest checksum, METHODS, CLAUDE.md. Upkeep guide: edjobs `MAINTAINING.md`. Dictionary rows for `boards_not_read.csv` and `ccd_districts.csv`, which the 12-21 run
+  will first commit (`pending_files` in test-data-dictionary.R until then); undocumented, they would have stopped the 12-28 run.
+- [x] Pin edjobs 0.203.1 (2026-12-16; https://github.com/bostickmike/edjobs/pull/225): rvest 1.1.0's `html_text2()`
+  spaces and breaks lines differently; the shared title reader handles both. 0.204.0 (CCD school directory) is not
+  included. Montana's Brockton rule (`text_board_rules.csv`) reads the new
+  layout too: the page's postings now arrive as separate lines, which gave 36 titles instead of 3. The README notes the
+  two boards whose requests robots.txt now refuses (Flathead Valley CC, Judith Gap). Manifest edjobs entry by hand.
 - [x] Pin edjobs 0.203.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/222): the CCD district directory
   comes from NCES's own files (Urban Institute's robots.txt disallows `/api/`; Mike 12-14, decision 1 of
   `claude-notes/2026-12-14_robots-gaps-from-mt-run.md`). On 2024-25 the NCES build matched the committed Urban-built
