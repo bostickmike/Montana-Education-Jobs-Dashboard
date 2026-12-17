@@ -31,9 +31,12 @@ test_that("every column in every public research CSV is documented in data_dicti
   # Empty since 2026-11-27: every run since 11-16 has written the SAIPE range, ACS MOE and CCD/IPEDS link columns.
   # Board_Unchanged_Since (edjobs 0.170.0) was written by the MT run of 2026-12-07 and left this list then.
   pending <- list()
+  # Files documented ahead of the run that first commits them (edjobs 0.202.1 and 0.203.0; first MT run 2026-12-21).
+  pending_files <- c("boards_not_read.csv", "ccd_districts.csv")
 
   for (f in documented_files) {
     file_path <- file.path(app_dir, f)
+    if (f %in% pending_files && !file.exists(file_path)) next
     expect_true(file.exists(file_path), info = paste("Documented file does not exist:", f))
 
     actual_cols <- if (grepl("\\.xlsx$", f)) names(readxl::read_excel(file_path, n_max = 1)) else
