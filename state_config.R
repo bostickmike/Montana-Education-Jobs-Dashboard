@@ -53,6 +53,8 @@ MT_PAUSED_PLATFORM <- "Paused"
 # (Mike 2026-12-13: obey robots.txt; measured 12-13: Broadview, Canyon Creek and Sun River Valley's Edlio sites,
 # `User-agent: *  Disallow: /`). Not requested; like a paused board its OPI postings still count (MT_ROBOTS_COVERAGE),
 # and the drift and silent-source checks skip it. Broadview's own reader (BroadviewHeuristic) stays, unused.
+# From 2026-12-16 also Judith Gap (its job list's path is disallowed) and Flathead Valley CC (Paycom's API host
+# disallows the posting list and allows no other way to list jobs); their readers and parser tests stay, unused.
 MT_ROBOTS_PLATFORM <- edjobs::ROBOTS_PLATFORM
 MT_ROBOTS_COVERAGE <- "Board asks automated readers not to read it (robots.txt); OPI postings only"
 MT_DIRECT_BOARD_PLATFORMS <- list(
@@ -61,7 +63,6 @@ MT_DIRECT_BOARD_PLATFORMS <- list(
   westvalley = "WestValleyHeuristic", cssboard_k12 = "CSSBoard", cyberschool = c("CyberSchool", "CyberSchoolText"), googlesites = "GoogleSites",
   wordpress = "WordPress", edlio = "Edlio", joomla = "Joomla",
   smithvalley = "SmithValleyHeuristic", moore = "MooreHeuristic", boulder = "BoulderHeuristic",
-  judithgap = "JudithGapHeuristic",
   monforton = "MonfortonHeuristic", grassrange = "GrassRangeHeuristic", heartbutte = "HeartButteHeuristic",
   jordan = "JordanHeuristic",
   pioneer = "PioneerHeuristic", opheim = "OpheimHeuristic",
@@ -76,7 +77,7 @@ MT_DIRECT_BOARD_PLATFORMS <- list(
 # University of Providence runs ADP Workforce Now and packs "cid:ccId" in Feed_URL; isolved Hire boards pack
 # "subdomain:domain_id" there (domain_id is per-institution and not derivable from the subdomain).
 MT_HE_PLATFORMS <- list(
-  peopleadmin = "PeopleAdmin", jazzhr = "JazzHR", paycom = "Paycom", milescc = "MilesCCHeuristic",
+  peopleadmin = "PeopleAdmin", jazzhr = "JazzHR", milescc = "MilesCCHeuristic",
   dawsoncc = "DawsonCCHeuristic", isolvedhire = "IsolvedHire", neogov = "Neogov", cssboard = "CSSBoard",
   adp = "AdpWorkforceNow", stonechild = "Apptegy", ancollege = "AnCollegeHeuristic", cdkc = "CDKCHeuristic"
 )
@@ -209,7 +210,7 @@ MT_HE_CONFIG <- he_config(
   expected_cols = list(JazzHR = c("Title", "Location", "Posted_Date", "Link", "Institution")),
   after = list(Neogov = function(df, row) assign_shared_board_institutions(df, row$Feed_URL, read_he_registry())),
   extra_sources = list(interfolio = mt_interfolio_frame),
-  frame_order = c("peopleadmin", "jazzhr", "paycom", "milescc", "dawsoncc", "isolvedhire", "neogov", "interfolio",
+  frame_order = c("peopleadmin", "jazzhr", "milescc", "dawsoncc", "isolvedhire", "neogov", "interfolio",
                   "cssboard", "adp", "stonechild", "ancollege", "cdkc"),
   campus_departments = "he_campus_departments.csv",
   canonicalize = function(x) canonicalize_he_institution(x),

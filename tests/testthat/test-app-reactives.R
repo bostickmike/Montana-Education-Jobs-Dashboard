@@ -197,7 +197,8 @@ test_that("Data_Coverage is carried through to combined_map_data, Full for real-
 
   he <- env$combined_map_data[env$combined_map_data$Type == "Higher Ed Institution", ]
   skip_if(nrow(he) == 0, "no HE rows in committed data -- skipping")
-  expect_true(all(is.na(he$Data_Coverage)))
+  # NA, except a college whose board robots.txt disallows (boards_not_read.csv; Flathead Valley CC, 2026-12-16).
+  expect_true(all(is.na(he$Data_Coverage) | he$Data_Coverage == edjobs::ROBOTS_COVERAGE))
 
   k12_partial <- k12[k12$Data_Coverage == "Partial", ]
   skip_if(nrow(k12_partial) == 0, "no partial-coverage K-12 rows in committed data -- skipping")
@@ -478,7 +479,8 @@ test_that("Map multi-dimensional filters and reset reactive controls function wi
     )
     initial_df <- map_filtered()
     expect_true(nrow(initial_df) > 0)
-    expect_true(all(initial_df$CurrentCount > 0))
+    # A college not read (robots.txt) stays on the map with no figures: NA, not 0.
+    expect_true(all(initial_df$CurrentCount > 0 | (is.na(initial_df$CurrentCount) & initial_df$Data_Coverage %in% edjobs::ROBOTS_COVERAGE)))
     expect_no_error(output$map_filter_count)
 
     # Employer Type filter: K-12 only
@@ -537,7 +539,7 @@ test_that("Map multi-dimensional filters and reset reactive controls function wi
     v_all <- map_filtered()
     session$setInputs(map_urgency = "has_new")
     v_new <- map_filtered()
-    expect_setequal(v_new$Name, v_all$Name[v_all$WeeklyNew > 0])
+    expect_setequal(v_new$Name, v_all$Name[which(v_all$WeeklyNew > 0)])
     expect_true(all(v_new$WeeklyNew > 0))
 
     # Empty match state

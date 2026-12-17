@@ -8,10 +8,10 @@ covers the choices behind them and their limits.
 
 - **Postings, not vacancies.** A posting is one job advertisement listed on a board when the dashboard read it. A
   district can advertise one job twice, or keep an ad up after the job is filled; a vacancy can go unadvertised.
-- **K-12:** the job boards of 186 Montana public school districts, read directly, plus the Office of Public
+- **K-12:** the job boards of 185 Montana public school districts, read directly, plus the Office of Public
   Instruction's statewide board, [Jobs for Teachers](https://apps.opi.mt.gov/mtjobsforteachers/). Montana has about 398 districts; many small ones have no job
   board of their own and post only on OPI.
-- **Higher education:** the job boards of 23 colleges and universities. Four of them (Highlands College, Helena
+- **Higher education:** the job boards of 22 colleges and universities. Four of them (Highlands College, Helena
   College, University of Montana Western, Missoula College) share a parent institution's board; their postings are
   credited to them one by one.
 - **When:** every board is read once a week, on Mondays (twice a week, Mondays and Thursdays, from 2026-11-17 to December 2026). Each reading is an
@@ -20,7 +20,7 @@ covers the choices behind them and their limits.
 
 ## Boards not read
 
-Since 2026-12-16 the dashboard obeys each site's robots.txt (edjobs 0.200.0). PeopleAdmin, the hiring system several colleges use, asks automated readers not to read its sites; the dashboard still reads each college's public PeopleAdmin job feed once per update (a feed is published for programs to read), but not the posting pages, so a new posting from these colleges has its title, link, posting date and department but no pay or closing date. Pay read from a posting page before then is kept. The Data tab lists every board not read, or read in part, with a link to it. Montana: Montana State University, MSU Billings, MSU-Northern and Great Falls College are read from their feeds. The school boards of Broadview, Canyon Creek and Sun River Valley ask automated readers not to read them (robots.txt), and thirteen boards that refused the dashboard's requests from 2026-12-03 are not requested; for all of these only postings on OPI's statewide board are counted.
+Since 2026-12-16 the dashboard obeys each site's robots.txt (edjobs 0.200.0). PeopleAdmin, the hiring system several colleges use, asks automated readers not to read its sites; the dashboard still reads each college's public PeopleAdmin job feed once per update (a feed is published for programs to read), but not the posting pages, so a new posting from these colleges has its title, link, posting date and department but no pay or closing date. Pay read from a posting page before then is kept. The Data tab lists every board not read, or read in part, with a link to it. Montana: Montana State University, MSU Billings, MSU-Northern and Great Falls College are read from their feeds. The school boards of Broadview, Canyon Creek, Sun River Valley and (from 2026-12-16) Judith Gap ask automated readers not to read them (robots.txt), and thirteen boards that refused the dashboard's requests from 2026-12-03 are not requested; for all of these only postings on OPI's statewide board are counted. Flathead Valley Community College is not read from 2026-12-14: Paycom's robots.txt disallows its job list, so its postings are not counted and its map dot shows no figures.
 
 ## One posting, one ID
 
