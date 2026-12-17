@@ -102,7 +102,7 @@ test_that("every real registered HE platform except the known gaps resolves to a
   he <- read.csv(here::here("he_institution_registry.csv"), stringsAsFactors = FALSE)
   for (i in seq_len(nrow(he))) {
     call <- resolve_scraper_call(he$Institution[i])
-    if (he$Platform[i] %in% "SharesBoard") {
+    if (he$Platform[i] %in% c("SharesBoard", "RobotsTxt")) {
       expect_null(call, info = he$Platform[i])
     } else {
       expect_false(is.null(call), info = he$Platform[i])

@@ -388,6 +388,13 @@ map_k12 <- k12_map_rows(mapdata2_k12, k12_current_counts, k12_sample_titles, k12
 # their current posting is on.
 list2env(he_map_counts(ccdata, he_new_this_week), environment())  # he_current_counts, _sample_titles, _weekly_new
 
+# A college whose board robots.txt disallows (boards_not_read.csv, written each update) gets the not-read badge and no
+# posting figures.
+if (!is.null(boards_not_read)) {
+  robots_he <- boards_not_read$Name[boards_not_read$Sector == "Higher education" &
+                                      boards_not_read$Reason == BOARD_NOT_READ_REASONS[["RobotsTxt"]]]
+  mapdata2_he$Data_Coverage <- ifelse(mapdata2_he$Name %in% robots_he, ROBOTS_COVERAGE, NA_character_)
+}
 # Data_Coverage NA, not "Full": some Montana colleges are read by page scrapers (misc_college_scrapers.R), and the
 # popup shows no badge for NA.
 map_he <- he_map_rows(mapdata2_he, he_current_counts, he_sample_titles, he_weekly_new, he_faculty_current_counts,
@@ -407,6 +414,12 @@ list2env(add_he_campus_dots(map_he, map_he_campus), environment())  # he_other_s
 list2env(map_scales(map_k12, map_he), environment())  # combined_map_data, vacancy_rate_domain, vacancy_rate_palette
 
 map_county_choices <- county_choices(combined_map_data, "Montana")
+
+# Districts whose own board is read: not the OPI-only ones, the boards that refused requests, or those whose robots.txt
+# asks automated readers not to read them (all three keep their OPI postings).
+k12_boards_read <- sum(!map_k12$Data_Coverage %in% c(OPI_ONLY_COVERAGE, BLOCKED_COVERAGE) &
+                         !grepl("robots.txt", map_k12$Data_Coverage, fixed = TRUE) & !is.na(map_k12$Data_Coverage))
+k12_boards_unread <- sum(map_k12$Data_Coverage %in% BLOCKED_COVERAGE | grepl("robots.txt", map_k12$Data_Coverage, fixed = TRUE))
 
 #--------------------------------------------------
 # UI (bslib / Bootstrap 5)
@@ -433,7 +446,7 @@ ui <- dashboard_page(
     extra = dash_card(
       "Montana K-12 coverage", class = "border-warning",
       tags$p(
-        "The K-12 Jobs Table combines postings from the job boards of ", sum(map_k12$Data_Coverage != OPI_ONLY_COVERAGE, na.rm = TRUE),
+        "The K-12 Jobs Table combines postings from the job boards of ", k12_boards_read,
         " directly tracked districts and schools with Montana OPI's statewide Jobs for Teachers feed. ",
         "A job on both counts once: an OPI posting is checked, posting by posting, against the district's own board, and one that is the same opening ",
         "isn't counted again (the district's posting is marked \u201calso on OPI\u201d). OPI postings the district's board doesn't list count from OPI \u2014 ",
@@ -462,7 +475,8 @@ ui <- dashboard_page(
   map_tab_panel(
     "Montana",
     about = list(
-      p("The map shows the ", sum(map_k12$Data_Coverage != OPI_ONLY_COVERAGE, na.rm = TRUE), " districts and schools whose job boards this dashboard reads, ",
+      p("The map shows the ", k12_boards_read, " districts and schools whose job boards this dashboard reads, ", k12_boards_unread,
+        " whose boards it can't read (listed on the Data tab; their postings on OPI's statewide board count), ",
         sum(map_k12$Data_Coverage == OPI_ONLY_COVERAGE, na.rm = TRUE), " districts and other employers it doesn't read that posted on OPI's statewide board in the latest update, and ",
         n_distinct(mapdata2_he$Name), " colleges (a branch campus or site with current postings gets its own marker)."),
       p("The K-12 Jobs Table also includes OPI's statewide \"Jobs for Teachers\" feed, but OPI coverage is not independently verified as a complete census of Montana vacancies. OPI postings are matched to districts through the district each posting's OPI page names; districts this dashboard doesn't read directly are mapped from those postings."),
@@ -558,7 +572,7 @@ ui <- dashboard_page(
       data_provenance_row(layer = "K-12 Active Vacancies",
                           source = "District job boards (AppliTrack, SchoolSpring, TedK12, Tyler Portico, Red Rover, district websites) + Montana OPI Jobs for Teachers",
                           cadence = "Weekly", badge = "success",
-                          description = paste0("Postings on the job boards of ", sum(map_k12$Data_Coverage != OPI_ONLY_COVERAGE, na.rm = TRUE),
+                          description = paste0("Postings on the job boards of ", k12_boards_read,
                                                " Montana districts and schools and on OPI's statewide board (which also covers districts without a board, co-ops and private and tribal schools), with a job listed on both counted once, board ads from before the previous school year left out (except substitute pools and jobs advertised all year), categorized, and linked to the posting.")),
       data_provenance_row(layer = "K-12 Historical Archive", source = "This project's archive (August 2026 onward)", cadence = "Weekly",
                           description = "Every update's postings, kept as raw snapshots and as the history files on this tab, for hiring over the school year by subject and place."),

@@ -31,7 +31,8 @@ test_that("every higher-ed registry platform is read once, by scrape_registry_pl
   listed <- unlist(MT_HE_PLATFORMS, use.names = FALSE)
   expect_false(anyDuplicated(listed) > 0)
   # SharesBoard: rows whose postings come from another institution's board (assign_shared_board_institutions()).
-  expect_setequal(setdiff(unique(he$Platform), "SharesBoard"), listed)
+  # RobotsTxt (Flathead Valley CC since 2026-12-16): not requested (state_config.R).
+  expect_setequal(setdiff(unique(he$Platform), c("SharesBoard", MT_ROBOTS_PLATFORM)), listed)
   rows <- he[he$Platform %in% listed, ]
   for (i in rows$Institution) expect_false(is.null(resolve_scraper_call(i)), info = i)
 })

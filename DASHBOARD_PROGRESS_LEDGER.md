@@ -2161,6 +2161,11 @@ Unlike ephemeral conversation logs or local scratch handoffs, this document live
   check by hand only, and district CCD data from NCES's own files. Expansion plans removed; "How to cite" added. Also
   the Data tab's data dictionary and its manifest checksum, METHODS, CLAUDE.md. Upkeep guide: edjobs `MAINTAINING.md`. Dictionary rows for `boards_not_read.csv` and `ccd_districts.csv`, which the 12-21 run
   will first commit (`pending_files` in test-data-dictionary.R until then); undocumented, they would have stopped the 12-28 run.
+- [x] Judith Gap and Flathead Valley CC marked not read (2026-12-16; registry Platform `RobotsTxt`): robots.txt disallows
+  Judith Gap's job-list path and Paycom's posting list (its allowed paths list no jobs), so both had returned nothing
+  since the 12-14 run. Judith Gap's OPI postings still count. The first college marked so: app.R gives it the not-read
+  badge from `boards_not_read.csv`. The coverage card and map text now count only boards read (they had counted the
+  paused and robots.txt boards too). README and METHODS: 185 boards.
 - [x] Pin edjobs 0.203.1 (2026-12-16; https://github.com/bostickmike/edjobs/pull/225): rvest 1.1.0's `html_text2()`
   spaces and breaks lines differently; the shared title reader handles both. 0.204.0 (CCD school directory) is not
   included. Montana's Brockton rule (`text_board_rules.csv`) reads the new
