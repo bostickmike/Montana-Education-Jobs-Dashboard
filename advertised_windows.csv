@@ -1,28 +1,28 @@
 "Segment","Position","Postings","Median_Days"
-"HE","All",69,32
-"HE","Professional",17,31
+"HE","All",68,32
 "HE","Instructor/Teacher/Faculty",16,43
-"HE","Management",7,31
+"HE","Professional",16,30
+"HE","Management",8,32.5
 "HE","Advising and Student Services",6,21.5
 "HE","Culinary",4,22
+"HE","Maintenance & Service",4,33
 "HE","Coaching or Athletics",3,37
 "HE","Healthcare",3,41
-"HE","Maintenance & Service",3,5
-"HE","Staff",3,17
 "HE","Technical",2,23
 "HE","Accounting/Finance",1,146
 "HE","Administration",1,38
 "HE","Research & Science",1,65
+"HE","Staff",1,36
 "HE","Support Services",1,14
 "HE","Temporary Position",1,41
-"K-12","All",97,212
+"K-12","All",100,205.5
 "K-12","Athletics",23,203
 "K-12","Paraprofessional",23,268
-"K-12","Teacher",11,24
+"K-12","Teacher",12,21.5
 "K-12","Administration",10,48.5
-"K-12","Custodial/Maintenance",8,189.5
+"K-12","Custodial/Maintenance",9,189
 "K-12","Support Services",8,269.5
 "K-12","Food Services",7,225
-"K-12","Staff",5,9
+"K-12","Staff",6,11.5
 "K-12","Activities/Extracurricular",1,364
 "K-12","Other",1,267
